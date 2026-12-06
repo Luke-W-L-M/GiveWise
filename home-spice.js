@@ -1,18 +1,13 @@
-// Homepage hero extras (6 Dec 2026, Luke: "spice it up"). Three small things, one after another, once per visit:
-//   1. a hand-drawn line draws itself under "Every donation" as the hero settles;
+// Homepage hero extras (6 Dec 2026, Luke: "spice it up"). Two small things, once per visit
+// (a pen underline under "Every donation" was tried and removed the same day):
 //   2. four facts under the search bar: live experts, then demo outcomes (charities funded, hours of advice, £ donated);
 //   3. the search bar's placeholder types example searches, so people see what they can look for.
-// With reduced motion, the line is simply there and the placeholder stays still.
+// With reduced motion, the figures show straight away and the placeholder stays still.
 (function(){
   const hero=document.querySelector('.hero'); if(!hero) return;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. the underline: one pen stroke, slightly uneven, under the orange words
-  const pop=hero.querySelector('h1 .pop');
-  if(pop){
-    pop.classList.add('pen');
-    pop.insertAdjacentHTML('beforeend','<svg class="pen-l" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 60 7, 120 6, 180 9 S 270 14, 296 6" pathLength="1"/></svg>');
-  }
+  // 1. (removed 6 Dec 2026 at Luke's request) a hand-drawn pen line under "Every donation"
 
   // 2. four facts under the search bar, in the style of the four labels further down the page (the yellow sticker
   //    was tried first and dropped the same day). The expert count is live from the store. The other three are

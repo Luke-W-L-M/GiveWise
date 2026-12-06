@@ -1,7 +1,7 @@
 // Homepage product films (4 Dec 2026). Two short films in an app frame: the search (hero) and the booking (How it works).
 // Each film is a pure function of one clock: draw(t) sets every moving part from t, so pause, loop and resize never drift.
 // The stage is drawn at a fixed size and scaled to fit; narrow screens get a portrait stage. The camera is a transform on .cam;
-// the cursor sits outside the camera so it never grows with a zoom. Reduced motion: no autoplay, the film rests on its end frame.
+// the films have no cursor (removed 6 Dec 2026 at Luke's request; the CUR svg is kept below, unused). Reduced motion: no autoplay, the film rests on its end frame.
 (function(){
   const DS=window.DS; if(!DS) return;
   const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,7 +29,7 @@
   const I_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z" fill="currentColor"/></svg>';
 
   function Film(root,spec){
-    root.innerHTML='<div class="film-st" aria-hidden="true"><div class="cam">'+spec.html()+'</div>'+CUR+'</div><div class="film-veil" aria-hidden="true"></div>'+
+    root.innerHTML='<div class="film-st" aria-hidden="true"><div class="cam">'+spec.html()+'</div></div><div class="film-veil" aria-hidden="true"></div>'+
       '<p class="sr">'+esc(spec.alt)+'</p>';
     root.insertAdjacentHTML('beforeend','<div class="film-ctl"><button type="button" class="hb ghost" data-pp></button>'+(spec.link?'<a class="hb ghost" href="'+spec.link[1]+'">'+spec.link[0]+'</a>':'')+'</div>');
     const st=root.querySelector('.film-st'), cam=st.querySelector('.cam'), cur=st.querySelector('.cur'), veil=root.querySelector('.film-veil'), pp=root.querySelector('.film-ctl [data-pp]');
@@ -54,7 +54,7 @@
       const p=track(spec.cur,t,(n,tt)=>{ const q=M.p[n]; return typeof q==='function'?q(tt):q; },E.move);
       const pr=spec.clicks.reduce((m,a)=>Math.min(m,press(t,a)),1);
       const co=RM.matches&&!playing?0:Math.min(seg(t,150,450),1-seg(t,spec.dur-1100,spec.dur-700));
-      cur.style.opacity=co; cur.style.transform='translate('+(tx+s*p.x-4).toFixed(1)+'px,'+(ty+s*p.y-2).toFixed(1)+'px) scale('+pr+')';
+      if(cur){ cur.style.opacity=co; cur.style.transform='translate('+(tx+s*p.x-4).toFixed(1)+'px,'+(ty+s*p.y-2).toFixed(1)+'px) scale('+pr+')'; }
       veil.style.opacity=once?Math.max(1-seg(t,0,350),seg(t,spec.dur-500,spec.dur)):seg(t,spec.dur-500,spec.dur);
     }
     function label(){ pp.innerHTML=(playing?I_PAUSE+'<span class="lt">Pause</span>':I_PLAY+'<span class="lt">'+(RM.matches?'Play film':'Play')+'</span>'); pp.setAttribute('aria-label',(playing?'Pause':(RM.matches?'Play film':'Play'))+': '+spec.name); }
