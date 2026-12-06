@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Mentorship and advisory is folded into Find an expert (6 Dec 2026). This page only forwards old links:
+     mentorship.html?offer=advisory opens find.html?offer=advisory; anything else opens the mentorship filter.
+     The 5 Dec page is kept as mentorship-5dec.html. -->
+<title>Mentorship and advisory · GiveWise</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#CDEBDC">
+<script>
+(function(){
+  var o=new URLSearchParams(location.search).get('offer');
+  if(['call','advisory','mentorship','talk'].indexOf(o)<0) o='mentorship';
+  location.replace('find.html?offer='+o);
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#CDEBDC;color:#0F2A20;font:17.5px/1.55 Barlow,Arial,sans-serif}a{color:#0F2A20;font-weight:700}</style>
+</head><body>
+<p>Mentorship and advisory is now part of <a href="find.html?offer=mentorship">Find an expert</a>.</p>
+</body></html>

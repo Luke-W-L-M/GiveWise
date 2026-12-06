@@ -1,351 +1,61 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Nestorly: Specialise for charity">
-<meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta property="og:url" content="https://luke-w-l-m.github.io/nestorly-prototype/find.html">
+<meta property="og:title" content="Find an expert · GiveWise">
+<meta property="og:description" content="Search senior experts from every industry. Your organisation donates to the charity each expert has chosen.">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/find.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nestorly: Specialise for charity">
-<meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta name="twitter:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
-<meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
-<title>Find an expert · Nestorly</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<title>Find an expert · GiveWise</title>
+<meta name="description" content="Search senior experts from every industry. Your organisation donates to the charity each expert has chosen.">
+<meta name="theme-color" content="#CDEBDC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<style>
-/* Layout: cream top bar with centred logo; big outlined search bar + industry chips; then a two-pane catalogue: scrolling list of expert cards (left) and the selected expert's full profile (right). Card-shuffle loader while searching. */
-:root{
-  --paper:#F5F0E6; --ink:#141414; --navy:#14254F; --cobalt:#2251FF; --green:#1F9D55; --white:#ffffff; --muted:#4A5675; --soft:#E9E2D3;
-  --head:'DM Serif Display', Georgia, serif; --body:'Source Sans 3', Arial, sans-serif; --ui:'Outfit', Arial, sans-serif;
-  color-scheme: light;
-}
-[hidden]{display:none!important}
-body{background:var(--paper);color:var(--navy);font-family:var(--body);font-size:20px;line-height:1.55}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.gut{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
-.logo{display:block;height:56px;width:auto}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
-
-h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1;text-transform:uppercase}
-.search{display:flex;gap:14px;flex-wrap:wrap}
-.search input{flex:1 1 380px;min-width:0;font:inherit;font-size:21px;color:var(--navy);background:var(--white);border:3px solid var(--ink);border-radius:14px;padding:18px 20px 18px 58px;box-shadow:5px 5px 0 var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='11' cy='11' r='8' fill='none' stroke='%23141414' stroke-width='3.4'/%3E%3Cpath d='M17 17l6 6' stroke='%23141414' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:20px center}
-.btn{font-family:var(--ui);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase;padding:18px 34px;border-radius:14px;border:3px solid var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink);background:var(--cobalt);color:var(--white)}
-.btn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{font-family:var(--ui);font-weight:600;font-size:16px;border:3px solid var(--ink);border-radius:999px;padding:8px 16px;background:var(--white);color:var(--navy);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--white)}
-.count{font-family:var(--ui);font-weight:600;font-size:17px;color:var(--muted);margin:0}
-
-.cat{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start}
-.list{display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 150px);overflow-y:auto;padding:4px 12px 12px 4px;position:sticky;top:110px}
-.ec{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink);transition:transform .3s ease, box-shadow .3s ease}
-.ec:hover{transform:translateY(-4px);box-shadow:6px 9px 0 var(--ink)}
-.ec:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
-.ec[aria-current="true"]{background:var(--soft);box-shadow:inset 0 0 0 3px var(--cobalt),4px 4px 0 var(--ink)}
-.ec .nm{font-family:var(--head);font-size:25px;line-height:1.1}
-.ec .rl{font-weight:700;font-size:17px;line-height:1.35}
-.ec .mt{font-size:16px;color:var(--muted);line-height:1.4}
-.ec .chr{margin-top:8px;font-family:var(--ui);font-weight:600;font-size:15px;border-top:2px solid var(--soft);padding-top:8px}
-
-.prof{background:var(--white);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);padding:40px;display:flex;flex-direction:column;gap:30px;min-width:0}
-.ph{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.pic{width:150px;height:150px;border-radius:20px;border:3px solid var(--ink);background:var(--soft);display:grid;place-items:end center;overflow:hidden;flex:none}
-.pic svg{width:116px;height:116px}
-.pt{flex:1 1 300px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.pt h2{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(32px,3vw,44px);line-height:1.05}
-.pt .hl{font-weight:700;font-size:21px}
-.pt .mt{color:var(--muted);font-size:18px}
-.pt a{color:var(--cobalt);font-weight:700;font-size:17px}
-.prof h3{margin:0 0 10px;font-family:var(--ui);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.prof section{border-top:2px solid var(--navy);padding-top:22px}
-.prof p{margin:0;max-width:70ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-family:var(--ui);font-weight:600;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
-.tags span.ind{background:var(--ink);color:var(--white)}
-.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
-.tl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px}
-.tl li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:7px}
-.tl b{font-family:var(--ui);font-size:19px;display:block}
-.tl .w{color:var(--muted);font-size:17px}
-.tl p{font-size:18px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.charity{border:3px solid var(--ink);border-radius:18px;padding:22px 24px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
-.charity b{font-family:var(--ui);font-size:22px}
-.charity q{font-style:italic;quotes:"“" "”"}
-.charity a{color:var(--cobalt);font-weight:700;font-size:17px;align-self:flex-start}
-.don{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.don .amt{font-family:var(--head);font-size:34px;line-height:1}
-.don small{display:block;color:var(--muted);font-size:16px}
-.req{align-self:flex-start}
-
-.empty{background:var(--white);border:3px dashed var(--ink);border-radius:18px;padding:24px;font-size:18px}
-
-/* card-shuffle loader */
-.loader{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:60px;grid-column:1/-1}
-.shuffle{position:relative;width:320px;height:150px;max-width:100%}
-.hand{position:absolute;bottom:0;width:70px;height:46px;background:var(--ink);border-radius:26px 26px 18px 18px}
-.hand.l{left:10px}.hand.r{right:10px}
-.fly{position:absolute;left:28px;bottom:30px;width:36px;height:52px;background:var(--white);border:3px solid var(--ink);border-radius:6px;animation:flick 1.1s cubic-bezier(.45,.05,.35,1) infinite}
-.fly:nth-child(4){animation-delay:.14s}.fly:nth-child(5){animation-delay:.28s}.fly:nth-child(6){animation-delay:.42s}.fly:nth-child(7){animation-delay:.56s}
-.fly::after{content:"";position:absolute;inset:7px;border-radius:3px;background:var(--cobalt)}
-@keyframes flick{0%{transform:translate(0,0) rotate(-14deg)}50%{transform:translate(120px,-90px) rotate(0deg)}100%{transform:translate(236px,0) rotate(14deg)}}
-.loader p{margin:0;font-family:var(--head);font-size:30px;text-transform:uppercase}
-
-@media (max-width:960px){
-  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .cat{grid-template-columns:1fr}
-  .list{position:static;max-height:none;overflow:visible;padding:0}
-  .prof{padding:24px}
-  .two{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  .fly{animation:none;opacity:0}.fly:nth-child(3){opacity:1;transform:translate(120px,-60px)}
-  .ec,.ec:hover{transition:none;transform:none}
-}
-.firmhow{display:flex;flex-direction:column;gap:24px}
-.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.fsteps li{background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px}
-.fsteps .n{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-family:var(--head);font-size:26px}
-.fsteps b{font-family:var(--ui);font-size:20px;line-height:1.25}
-.fsteps p{margin:0;font-size:17px}
-.ffaq{display:flex;flex-direction:column;gap:12px}
-.ffaq details{background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:16px 20px}
-.ffaq summary{font-family:var(--ui);font-weight:700;font-size:19px;cursor:pointer}
-.ffaq details p{margin:10px 0 0;max-width:70ch}
-.tstrip.mid{margin-block:6px}
-@media (max-width:960px){.fsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.fsteps{grid-template-columns:1fr}}
-/* Find page buttons (30 Oct): tangerine with navy text (white failed contrast at 2.6:1; navy is 5.7:1); text links stay navy */
-#sform .btn,.prof .btn,.ec .go,#gate .btn:not(.ghost){background:#FF7A1A;color:#14254F}
-#sform .btn:hover,.prof .btn:hover,.ec:hover .go,#gate .btn:not(.ghost):hover{background:#E86A0C}
-#sform .btn:focus-visible,.prof .btn:focus-visible,#gate .btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-/* signed out (30 Oct): preview cards only, in a grid; a card opens the sign-up prompt */
-.cat.out{grid-template-columns:1fr}
-.cat.out .list{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding:4px}
-.cat.out .prof{display:none}
-.ec .go{margin-top:12px;align-self:flex-start}
-.pacts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.savebtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;gap:8px;align-items:center;min-height:48px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-family:var(--ui);font-weight:700;font-size:17px;color:var(--navy);box-shadow:4px 4px 0 var(--ink)}
-.savebtn svg{width:22px;height:22px;color:#fff}
-.savebtn[aria-pressed="true"] svg{color:#FF7A1A}
-.savebtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-/* ===== Find an expert (2 Nov): the Join page system in tangerine. Navy header with search, apricot results, navy closing band; snap scrolling ===== */
-:root{--topbar:86px}
-html{scroll-snap-type:y mandatory}
-#site-foot{scroll-snap-align:end}
-@media (max-width:900px),(max-height:700px){html{scroll-snap-type:y proximity}}
-.snap{box-sizing:border-box;min-height:calc(100svh - var(--topbar));scroll-snap-align:start;scroll-margin-top:var(--topbar)}
-.apr{background:#F4B183}
-.navy{background:var(--navy);color:var(--paper)}
-.hero + .pwave{display:none} /* straight edges */
-.fhero{background:var(--navy);color:var(--paper);display:flex;flex-direction:column;justify-content:center}
-.fhero .inner{width:100%;max-width:1180px;margin-inline:auto;padding-block:36px;display:flex;flex-direction:column;align-items:center;gap:24px}
-.fhero h1.lbl{font-size:clamp(40px,4.4vw,64px);line-height:1.1;color:var(--paper)}
-.fhero .firmlead{margin:0;max-width:82ch;font-size:20px;line-height:1.6;color:var(--paper);text-wrap:pretty}
-.fhero .search{width:100%;max-width:980px}
-.fhero .chips{justify-content:center;gap:10px}
-/* industry chips: the illustration palette in rotation, black outline, navy or cream text (19px bold, so emerald + navy at 4.3:1 passes as large text) */
-.fhero .chip{font-weight:700;font-size:19px;border:2px solid var(--ink);padding:7px 16px;transition:transform .2s ease,box-shadow .2s ease}
-.fhero .chip:nth-child(6n+1){background:#F7C21A;color:#14254F}
-.fhero .chip:nth-child(6n+2){background:#1F9D55;color:#14254F}
-.fhero .chip:nth-child(6n+3){background:#E09A3A;color:#14254F}
-.fhero .chip:nth-child(6n+4){background:#9B1236;color:#F5F0E6}
-.fhero .chip:nth-child(6n+5){background:#2251FF;color:#F5F0E6}
-.fhero .chip:nth-child(6n){background:#F5F0E6;color:#14254F}
-.fhero .chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-.fhero .chip[aria-pressed="true"]{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);outline:3px solid var(--paper);outline-offset:2px}
-.fhero .chip[aria-pressed="true"]::before{content:"✓ "}
-.fhero .chip:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.fhero #sform .btn:focus-visible{outline-color:var(--paper)}
-/* results on apricot; the list and the profile scroll inside, so the page stays at this snap point */
-.fres{padding-block:28px;display:flex;flex-direction:column}
-.fres > .inner{width:100%;max-width:1280px;margin-inline:auto;flex:1;display:flex;flex-direction:column;gap:16px}
-.fres .count{color:var(--navy);font-size:18px}
-.rbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.totop{all:unset;cursor:pointer;font-family:var(--ui);font-weight:700;font-size:17px;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
-.totop:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-.fres .cat{height:calc(100svh - var(--topbar) - 110px);min-height:460px}
-.fres .list{position:static;max-height:100%;overflow-y:auto;padding:4px 14px 14px 4px;overscroll-behavior:contain}
-.fres .prof{max-height:100%;overflow-y:auto;box-sizing:border-box;overscroll-behavior:contain}
-.fres .list,.fres .prof{scrollbar-width:thin;scrollbar-color:#14254F transparent}
-.fres .ec{box-shadow:5px 5px 0 var(--ink)}
-.fres .ec[aria-current="true"]{background:#FFF6EC;box-shadow:inset 0 0 0 3px #FF7A1A,5px 5px 0 var(--ink)}
-.fres .ec .chr{border-top-color:#F4B183}
-.fres .empty{background:var(--white);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.cat.out .list{max-height:100%}
-.cat.out .ec[aria-current="true"]{background:var(--white);box-shadow:5px 5px 0 var(--ink)} /* signed out: no selected card */
-.fres .loader{flex:1;justify-content:center}
-.fres .fly::after{background:#FF7A1A}
-.empty0{margin:auto;max-width:620px;background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.empty0 svg{width:64px;height:64px}
-.empty0 h2{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.15;text-transform:uppercase;text-wrap:balance}
-.empty0 p{margin:0;font-size:19px}
-.empty0 .btn{background:#FF7A1A;color:#14254F}
-.empty0 .btn:hover{background:#E86A0C}
-.empty0 .btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-/* closing band: the one cobalt button on the page, since it leads to Join */
-.fclose{min-height:0;padding-block:88px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
-.fclose h2.sec,.fclose h2.sec > span.l{color:var(--paper)!important}
-.fclose p{margin:0;font-size:20px;max-width:46ch}
-.fclose .btn{background:#2251FF;color:#fff}
-.fclose .btn:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-@media (max-width:600px){
-  .fhero .inner{gap:20px;padding-block:28px}
-  .fhero .firmlead{font-size:18px;text-align:left}
-  .fhero .search{flex-wrap:nowrap;gap:10px}
-  .fhero .search input{flex:1 1 auto;font-size:18px;padding:14px 12px 14px 46px;background-position:14px center;background-size:22px}
-  .fhero .search .btn{padding:14px 16px;font-size:16px}
-  .fhero .chips{gap:8px}
-  .fhero .chip{padding:6px 13px}
-}
-@media (max-width:960px){
-  .fres .cat{height:auto;min-height:0}
-  .fres .list,.fres .prof{max-height:none;overflow:visible}
-  .empty0{padding:28px 22px}
-}
-</style>
-</head><body>
-
+<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="results.css">
+</head><body class="home">
+<!-- Find an expert, rebuilt 6 Dec 2026 in the mint world: search, filters and a list of expert cards with big portraits.
+     Each card opens the full profile on its own page (expert.html). The 5 Dec page is kept as find-5dec.html. -->
 <header id="site-head"></header>
 
-<section class="snap hero fhero gut" id="top" aria-labelledby="find-h"><div class="inner">
-  <h1 class="page" id="find-h">Find an expert</h1>
-  <p class="firmlead">Nestorly gives your organisation direct access to people from any industry who know their field inside out. Search for the expertise you need using the filters below, find an expert who suits your needs, and send a request with your goals and questions. Meet in person or online. Instead of paying the expert, you donate to the charity they have chosen, so every conversation builds your knowledge and shows your organisation backing good causes. All of it reaches the charity, and you get the receipt for your reporting.</p>
-  <form class="search" id="sform" role="search">
-    <label for="q" class="sr" style="position:absolute;left:-9999px">Search experts</label>
-    <input type="search" id="q" placeholder="Search by industry, job, speciality or any keyword">
-    <button class="btn" type="submit">Search</button>
+<main>
+<section class="rs-top gut" aria-labelledby="find-h"><div class="wrap">
+  <h1 id="find-h">Find an expert</h1>
+  <form class="hs" id="sform" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="#0F2A20" stroke-width="2.4"/><path d="M16 16l5 5" stroke="#0F2A20" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <label for="q" class="sr">Search experts</label>
+    <input type="search" id="q" name="q" placeholder="Industry, job or keyword" autocomplete="off">
+    <button class="hb" type="submit">Search</button>
   </form>
-  <div class="chips" id="chips" aria-label="Quick industry filters"></div>
+  <ul class="rs-act" id="act" aria-label="Your filters" hidden></ul>
+  <div class="rs-f">
+    <div class="rs-offers" role="group" aria-label="What you need" id="offers"></div>
+    <div class="rs-sel rs-sort"><label for="sort">Sort by</label><select id="sort"><option value="match">Best match</option><option value="reply">Replies fastest</option><option value="yrs">Most experience</option></select></div>
+  </div>
 </div></section>
 
-<main class="snap apr gut fres" id="results" aria-label="Search results"><div class="inner">
-  <div class="empty0" id="empty0">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="5"/><path d="M41 41l15 15" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg>
-    <h2>Your experts will appear here</h2>
-    <p>Type a job, an industry or any keyword in the search bar, or pick an industry. Only experts who match are shown.</p>
-    <button type="button" class="btn" data-totop>Start searching ↑</button>
+<section class="rs gut" aria-label="Search results"><div class="wrap">
+  <div class="rs-h"><p class="rs-n" id="count" aria-live="polite"></p><button type="button" class="tl rs-clear" id="clear" hidden>Clear search</button></div>
+  <ol class="rs-l" id="list"></ol>
+  <div class="rs-empty" id="empty" hidden>
+    <h2>No experts match yet</h2>
+    <p>Try a broader word, or clear the filters.</p>
+    <button type="button" class="hb ghost" id="clear2">Clear search</button>
   </div>
-  <div class="rbar" id="rbar" hidden><p class="count" id="count" aria-live="polite"></p><button type="button" class="link totop" data-totop>Change search ↑</button></div>
-  <div class="cat" id="cat">
-    <div class="list" id="list" aria-label="Experts"></div>
-    <article class="prof" id="prof" aria-live="polite"></article>
-  </div>
-  <div class="loader" id="loader" hidden>
-    <div class="shuffle" aria-hidden="true"><span class="hand l"></span><span class="hand r"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span></div>
-    <p>Finding your specialist</p>
-  </div>
-</div></main>
+</div></section>
 
-<section class="snap navy fclose gut" id="share" aria-labelledby="share-h">
-  <h2 class="sec" id="share-h">Have knowledge to share?</h2>
-  <p>Join as an expert and every conversation becomes a donation to the charity you choose.</p>
-  <a class="btn" href="join.html">Join as an expert →</a>
-</section>
-
-<dialog class="enldlg" id="gate" aria-labelledby="gate-h">
-    <div class="enldlg-in">
-      <button type="button" class="enldlg-x" id="gatex" aria-label="Close"><span aria-hidden="true">×</span></button>
-      <div class="gatecard">
-        <h2 id="gate-h">Create a free firm account to see full profiles and send requests</h2>
-        <p>It takes a couple of minutes with your work email. Searching and preview cards stay open to everyone.</p>
-        <div class="acts"><a class="btn" href="firm-signup.html?from=expert">Create a firm account</a><a class="btn ghost" href="signin.html?next=find.html">Sign in</a></div>
-      </div>
-    </div>
-  </dialog>
+<section class="rs-join gut" aria-labelledby="join-h"><div class="wrap">
+  <h2 id="join-h">Have knowledge to share?</h2>
+  <p>Join as an expert, and every conversation becomes a donation to the charity you choose.</p>
+  <a class="hb ghost" href="join.html">Join as an expert</a>
+</div></section>
+</main>
 
 <footer id="site-foot"></footer>
 <script src="store.js"></script>
 <script src="site.js"></script>
-<script>
-const IND=['Finance & Investment','Energy & Natural Resources','Shipping, Transport & Logistics','Food, Agriculture & Fisheries','Health & Life Sciences','Technology & Telecoms','Manufacturing & Construction','Property & Infrastructure','Consumer, Retail & Hospitality','Media, Entertainment & Games','Environment & Sustainability','Government, Policy & Defence','Law & Professional Services','Education, Charities & Social Impact'];
-// experts come from the shared store (2 Nov), so newly published profiles appear here too
-const E=DS.get().experts.filter(e=>e.status==='live');
-function keep(){try{sessionStorage.setItem('dapper-expert',String(sel))}catch(e){}}
-let ind=null, sel=0, shown=[];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const person='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#141414"/></svg>';
-IND.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.id='ind'+i;b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{ind=ind===t?null:t;$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===ind));run();};$('chips').appendChild(b);});
-function match(e,q){ if(ind&&!e.ind.includes(ind)) return false; if(!q) return true; const hay=[e.n,e.top,e.cur,e.loc,e.about,e.spec.join(' '),e.ind.join(' '),e.jobs.flat().join(' ')].join(' ').toLowerCase(); return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)); }
-function list(){
-  $('list').innerHTML='';
-  if(!shown.length){ $('list').innerHTML='<div class="empty">No experts match yet. Try a broader word, or clear the industry filter.</div>'; $('prof').hidden=true; return; }
-  $('prof').hidden=false;
-  shown.forEach(i=>{const e=E[i];const b=document.createElement('button');b.className='ec';b.type='button';b.id='e'+i;b.setAttribute('aria-current',i===sel);
-    b.innerHTML='<span class="nm">'+esc(e.n)+'</span><span class="rl">'+esc(e.top)+'</span>'+(e.cur&&e.cur!==e.top?'<span class="mt">Now: '+esc(e.cur)+'</span>':'')+'<span class="mt">Based in '+esc(e.loc)+'</span><span class="mt">'+esc(e.ind.join(' · '))+'</span><span class="chr">Supports: '+esc(e.ch)+'</span>'+(OUT?'<span class="btn sm go" aria-hidden="true">Request a conversation</span>':'');
-    b.onclick=()=>{sel=i;keep();if(OUT) return gate(b);list();prof();if(innerWidth<960)$('prof').scrollIntoView({behavior:'smooth'});};$('list').appendChild(b);});
-}
-// signed-in firms can save experts (2 Nov): a bookmark, kept in the shared store
-const ME=DS.me(), FIRM=ME&&ME.role==='firm'?ME.ref:null;
-const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" stroke="#141414" stroke-width="2" stroke-linejoin="round"/></svg>';
-const isSaved=id=>!!FIRM&&((DS.get().saved[FIRM]||[]).includes(id));
-function saveBtn(e){ return FIRM?'<button type="button" class="savebtn" data-save="'+esc(e.id)+'" aria-pressed="'+isSaved(e.id)+'">'+BM+'<span>'+(isSaved(e.id)?'Saved':'Save')+'</span></button>':''; }
-function wireSave(){ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); const id=b.dataset.save;
-  DS.update(s=>{ const l=s.saved[FIRM]=s.saved[FIRM]||[]; const k=l.indexOf(id); if(k<0) l.push(id); else l.splice(k,1); });
-  const on=isSaved(id); document.querySelectorAll('[data-save="'+id+'"]').forEach(x=>{ x.setAttribute('aria-pressed',on); x.querySelector('span').textContent=on?'Saved':'Save'; }); }); }
-function prof(){
-  const e=E[sel];
-  $('prof').innerHTML='<div class="ph"><div class="pic">'+person+'</div><div class="pt"><h2>'+esc(e.n)+'</h2><span class="hl">'+esc(e.cur)+'</span><span class="mt">Based in '+esc(e.loc)+' · '+e.yrs+' years\' experience</span><a class="link" style="font-size:17px" href="https://www.linkedin.com/" target="_blank" rel="noopener">View LinkedIn profile ↗</a></div><div class="pacts"><a class="btn req" href="request.html?expert='+encodeURIComponent(e.id)+'" onclick="keep()">Request a conversation</a>'+saveBtn(e)+'</div></div>'
-  +'<section><h3>Industries and specialities</h3><div class="tags">'+e.ind.map(t=>'<span class="ind">'+esc(t)+'</span>').join('')+e.spec.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></section>'
-  +'<section><h3>About</h3><p>'+esc(e.about)+'</p></section>'
-  +'<section><h3>Career</h3><ol class="tl">'+e.jobs.map(j=>'<li><div><b>'+esc(j[0])+'</b><span class="w">'+esc(j[1])+'</span><p>'+esc(j[2])+'</p></div></li>').join('')+'</ol></section>'
-  +'<section class="two"><div><h3>Education</h3><p>'+esc(e.edu)+'</p></div><div><h3>Languages</h3><p>'+esc(e.lang)+'</p></div></section>'
-  +'<section><h3>Chosen charity</h3><div class="charity"><b>'+esc(e.ch)+'</b><p>'+esc(e.chd)+'</p>'+(e.why?'<p><q>'+esc(e.why)+'</q></p>':'')+'</div></section>'
-  +'<section class="don"><div><h3>Suggested donation</h3><span class="amt">'+esc(e.don)+'</span><small>'+esc(e.donk)+' · 100% goes to '+esc(e.ch)+'</small></div><a class="btn" href="request.html?expert='+encodeURIComponent(e.id)+'" onclick="keep()">Request a conversation</a></section>'; wireSave();
-}
-function render(){ $('count').textContent=shown.length+(shown.length===1?' expert':' experts')+(ind?' in '+ind:''); list(); if(shown.length&&!OUT) prof(); }
-// Signed-out visitors (30 Oct): search and preview cards are open to all; full profiles and requests need a verified firm account
-let OUT=!DapperFirm.signedIn();
-$('cat').classList.toggle('out',OUT);
-let gateFrom=null;
-const G=$('gate');
-function gate(from){ gateFrom=from; try{ sessionStorage.setItem('dapper-signup-expert',JSON.stringify({i:sel,n:E[sel].n})); }catch(e){} if(!G.showModal){ location.href='firm-signup.html?from=expert'; return; } document.documentElement.style.overflow='hidden'; G.showModal(); $('gatex').focus(); }
-function ungate(){ if(!G.open) return; G.close(); document.documentElement.style.overflow=''; if(gateFrom) gateFrom.focus(); }
-$('gatex').onclick=ungate;
-G.addEventListener('cancel',e=>{e.preventDefault();ungate();});
-G.addEventListener('click',e=>{ if(e.target===G) ungate(); });
-let t=null;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bar=()=>$('site-head').offsetHeight;
-(function(){ const set=()=>document.documentElement.style.setProperty('--topbar',bar()+'px'); set(); if('ResizeObserver' in window) new ResizeObserver(set).observe($('site-head')); addEventListener('resize',set); })();
-function toResults(now){ const y=$('results').getBoundingClientRect().top+scrollY-bar(); if(Math.abs(scrollY-y)>4) window.scrollTo({top:y,behavior:(now||reduce)?'instant':'smooth'}); }
-function state(k){ $('empty0').hidden=k!=='empty'; $('loader').hidden=k!=='load'; $('cat').hidden=k!=='cat'; $('rbar').hidden=k!=='cat'; }
-function run(){
-  clearTimeout(t);
-  if(!$('q').value.trim() && !ind){ state('empty'); return; }
-  const q=$('q').value.trim();
-  shown=E.map((_,i)=>i).filter(i=>match(E[i],q));
-  if(shown.length && !shown.includes(sel)) sel=shown[0];
-  state('load'); toResults();
-  t=setTimeout(()=>{ state('cat'); render(); $('list').scrollTop=0; $('prof').scrollTop=0; }, 1800);
-}
-$('sform').addEventListener('submit',e=>{e.preventDefault();run();});
-document.querySelectorAll('[data-totop]').forEach(b=>b.onclick=()=>{ window.scrollTo({top:0,behavior:reduce?'instant':'smooth'}); $('q').focus({preventScroll:true}); });
-state('empty');
-// an expert previewing their own profile (?preview=e1): shown exactly as firms see it, even when paused
-const pv=new URLSearchParams(location.search).get('preview'), pme=DS.me();
-if(pv && pme && pme.role==='expert' && pme.ref===pv){
-  let i=E.findIndex(e=>e.id===pv); if(i<0){ E.push(DS.expert(pv)); i=E.length-1; }
-  OUT=false; $('cat').classList.remove('out'); sel=i; shown=[i]; state('cat'); render();
-  $('count').innerHTML='Preview: this is how firms see your profile. <a class="link" href="expert-dashboard.html#profile">Back to my dashboard</a>';
-  $('prof').querySelectorAll('a.btn').forEach(a=>{ a.removeAttribute('href'); a.setAttribute('aria-disabled','true'); a.title='Firms see this button'; a.style.cursor='default'; });
-  if('scrollRestoration' in history) history.scrollRestoration='manual';
-  requestAnimationFrame(()=>toResults(true)); addEventListener('load',()=>toResults(true));
-}
-// back from the firm sign-up (#expert-N): open that expert's full profile straight away
-const back=/^#expert-([\w-]+)$/.exec(location.hash);
-const backI=back?(/^\d+$/.test(back[1])?+back[1]:E.findIndex(e=>e.id===back[1])):-1;
-if(back && E[backI] && !OUT){
-  sel=backI; shown=E.map((_,i)=>i); state('cat'); render();
-  $('count').textContent='Showing all '+E.length+' experts';
-  const c=$('e'+sel); if(c) $('list').scrollTop=c.getBoundingClientRect().top-$('list').getBoundingClientRect().top-4;
-  if('scrollRestoration' in history) history.scrollRestoration='manual';
-  requestAnimationFrame(()=>toResults(true)); addEventListener('load',()=>toResults(true));
-}
-</script>
+<script src="gw-experts.js"></script>
+<script src="gw-search.js"></script>
+<script src="results.js"></script>
 </body></html>

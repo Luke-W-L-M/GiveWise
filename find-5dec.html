@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="GiveWise: Specialise for charity">
+<meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/find.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GiveWise: Specialise for charity">
+<meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
+<meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<title>Find an expert · GiveWise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="find.css">
+</head><body>
+
+<header id="site-head"></header>
+
+<section class="snap hero fhero gut" id="top" aria-labelledby="find-h"><div class="inner">
+  <h1 class="page" id="find-h">Find an expert</h1>
+  <p class="firmlead">GiveWise gives your organisation direct access to people from any industry who know their field inside out. Search for the expertise you need using the filters below, find an expert who suits your needs, and send a request with your goals and questions. Meet in person or online. Instead of paying the expert, you donate to the charity they have chosen, so every conversation builds your knowledge and shows your organisation backing good causes. All of it reaches the charity, and you get the receipt for your reporting.</p>
+  <form class="search" id="sform" role="search">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Search experts</label>
+    <input type="search" id="q" placeholder="Search by industry, job, speciality or any keyword">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="chips" id="chips" aria-label="Quick industry filters"></div>
+</div></section>
+
+<main class="snap apr gut fres" id="results" aria-label="Search results"><div class="inner">
+  <div class="empty0" id="empty0">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="5"/><path d="M41 41l15 15" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg>
+    <h2>Your experts will appear here</h2>
+    <p>Type a job, an industry or any keyword in the search bar, or pick an industry. Only experts who match are shown.</p>
+    <button type="button" class="btn" data-totop>Start searching ↑</button>
+  </div>
+  <div class="rbar" id="rbar" hidden><p class="count" id="count" aria-live="polite"></p><button type="button" class="link totop" data-totop>Change search ↑</button></div>
+  <div class="cat" id="cat">
+    <div class="list" id="list" aria-label="Experts"></div>
+    <article class="prof" id="prof" aria-live="polite"></article>
+  </div>
+  <div class="loader" id="loader" hidden>
+    <div class="shuffle" aria-hidden="true"><span class="hand l"></span><span class="hand r"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span><span class="fly"></span></div>
+    <p>Finding your specialist</p>
+  </div>
+</div></main>
+
+<section class="snap navy fclose gut" id="share" aria-labelledby="share-h">
+  <h2 class="sec" id="share-h">Have knowledge to share?</h2>
+  <p>Join as an expert and every conversation becomes a donation to the charity you choose.</p>
+  <a class="btn" href="join.html">Join as an expert →</a>
+</section>
+
+<dialog class="enldlg" id="gate" aria-labelledby="gate-h">
+    <div class="enldlg-in">
+      <button type="button" class="enldlg-x" id="gatex" aria-label="Close"><span aria-hidden="true">×</span></button>
+      <div class="gatecard">
+        <h2 id="gate-h">Create a free firm account to see full profiles and send requests</h2>
+        <p>It takes a couple of minutes with your work email. Searching and preview cards stay open to everyone.</p>
+        <div class="acts"><a class="btn" href="firm-signup.html?from=expert">Create a firm account</a><a class="btn ghost" href="signin.html?next=find.html">Sign in</a></div>
+      </div>
+    </div>
+  </dialog>
+
+<footer id="site-foot"></footer>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="find.js"></script>
+</body></html>

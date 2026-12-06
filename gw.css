@@ -1,0 +1,194 @@
+/* GiveWise shared mint world (6 Dec 2026): tokens, type, buttons, links, top bar, footer and the sign-up prompt.
+   Split out of home.css so every rebuilt page shares one look. Pages opt in with <body class="home">. */
+:root{
+  --mint:#CDEBDC; --mint-2:#BDE2CE; --ink:#0F2A20; --ink-2:#2B4639; --lemon:#F7E26B; --field:#F6FCF8; --coral:#FFB7A1; --pop:#D9480F; --pop-2:#FF7A45; --rule:rgba(15,42,32,.16);
+  --disp:'Barlow Condensed', 'Arial Narrow', sans-serif; --txt:'Barlow', Arial, sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --edge:max(24px, min(56px, 4vw));
+}
+body.home{
+  background-color:var(--mint);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink); font-family:var(--txt); font-size:17.5px; line-height:1.55;
+  caret-color:var(--ink);
+  scrollbar-color:var(--ink) var(--mint-2);
+}
+body.home::before{background:var(--mint)}
+.home ::selection{background:var(--lemon);color:var(--ink)}
+.home :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.home .wrap{max-width:1328px;margin-inline:auto}
+.home .gut{padding-left:var(--edge);padding-right:var(--edge)}
+.home h1,.home h2,.home h3{font-family:var(--disp);font-weight:700;letter-spacing:0;color:var(--ink);text-wrap:balance;margin:0}
+.home h2{font-size:clamp(29px,3.2vw,48px);line-height:1}
+.home h3{font-size:clamp(19px,1.6vw,24px);line-height:1.1;letter-spacing:0}
+.home p{text-wrap:pretty}
+.home em{font-style:normal}
+.hi{background:var(--lemon);border-radius:.18em;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec{padding-block:clamp(72px,9vw,128px)}
+.rows+.off,.off+.tru{box-shadow:inset 0 1px 0 var(--rule)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
+.sec-h p{margin:0;max-width:46ch;font-size:18.5px;color:var(--ink-2)}
+
+/* buttons and links: lift on hover, press on click */
+.hb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border-radius:16px;background:var(--ink);color:var(--mint);font:700 17.5px/1 var(--txt);text-align:center;transition:transform .2s var(--ease-out),background-color .2s ease,box-shadow .2s ease}
+.hb:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(15,42,32,.55)}
+.hb:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.hb.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.hb.ghost:hover{background:var(--lemon)}
+.hb svg{width:22px;height:22px;flex:none}
+.tl{color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 2px no-repeat;padding-bottom:3px;transition:background-size .25s var(--ease-out)}
+.tl:hover{background-size:0 2px;background-position:100% 100%}
+
+/* top bar in the mint world; the name is a placeholder wordmark until the new name and logo are chosen */
+
+/* footer */
+.home .foot .inner{max-width:1328px}
+.home .foot{background:var(--ink);color:var(--mint);border-top:0}
+.home .foot .mark{display:none}
+.home .foot .inner>div:first-child::before{content:"GiveWise";display:block;font:700 32px/1 var(--disp);letter-spacing:0;color:var(--mint)}
+.home .foot p,.home .foot .base{color:#B9DCC9}
+.home .foot h4{font-family:var(--txt);letter-spacing:.02em;text-transform:none;font-size:15px;color:#B9DCC9}
+.home .foot a,.home .foot button{color:var(--mint)}
+.home .foot :focus-visible{outline-color:var(--lemon)}
+
+/* the sign-up prompt that opens from a card */
+.home .enldlg::backdrop{background:rgba(15,42,32,.72)}
+.home .gatecard{border-radius:24px;box-shadow:0 30px 80px -20px rgba(15,42,32,.6);background:var(--field);font-family:var(--txt)}
+.home .gatecard h2{font-family:var(--disp);font-weight:700;text-transform:none;letter-spacing:0}
+.home .gatecard .btn{font-family:var(--txt);text-transform:none;letter-spacing:0;background:var(--ink);color:var(--mint);box-shadow:none;border:3px solid var(--ink);border-radius:14px}
+.home .gatecard .btn.ghost{background:transparent;color:var(--ink)}
+.home .gatecard .btn:hover{transform:translateY(-2px);box-shadow:none}
+.home .enldlg-x{border-color:var(--ink)}
+.home .enldlg-x:hover{background:var(--lemon)}
+
+@media (prefers-reduced-motion:reduce){ .hb,.tl{transition:none} .hb:hover{transform:none} }
+/* the page button left of Sign in ("Create a firm account" on Find, "Start your profile" on Join), in the mint world */
+/* the search bar (homepage hero and Find an expert) */
+.hs{display:flex;gap:8px;align-items:center;background:var(--field);border-radius:18px;box-shadow:inset 0 0 0 3px var(--ink);padding:6px 6px 6px 20px}
+.hs:focus-within{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 5px var(--lemon)}
+.hs svg{width:24px;height:24px;flex:none}
+.hs input{all:unset;flex:1;min-width:0;padding:14px 4px;font:400 17.5px var(--txt);color:var(--ink)}
+.hs input::placeholder{color:#4D6A5C}
+.hs .hb{min-height:54px;padding:0 24px;border-radius:13px}
+.hs{box-shadow:inset 0 0 0 2px var(--ink)}
+.hs:focus-within{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 5px var(--lemon)}
+/* signed-in account button and bell in the mint world: no hard offset shadow */
+
+/* ---------- Top bar (6 Dec 2026): one solid dark-green band, plain links, one lemon button ----------
+   Replaces the frosted mint bar with outlined pills. The wordmark, links and Sign in are plain text;
+   "Sign up as an expert" is the only button. Signed in: the bell and the account name sit as plain text too. */
+body.home .top{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;padding-left:var(--edge);padding-right:var(--edge);padding-block:12px;color:var(--mint)}
+body.home .tb-home{display:flex;align-items:center;text-decoration:none;color:var(--mint);min-height:44px}
+body.home .tb-home .logo{display:none}
+body.home .tb-home::after{content:"GiveWise";font:700 27px/1 var(--disp);letter-spacing:0;color:var(--mint)}
+body.home .top nav a{font:600 15.5px/1 var(--txt);letter-spacing:0;text-transform:none;color:var(--mint);text-decoration:none;text-underline-offset:7px}
+body.home .top nav a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--lemon)}
+body.home .top nav a.here{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--lemon)}
+body.home .top nav.r{gap:26px}
+body.home .top nav a.tb-signup{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--lemon);color:var(--ink);font-weight:700;text-decoration:none;transition:background-color .2s ease,transform .2s var(--ease-out)}
+body.home .top nav a.tb-signup:hover{background:#fff;color:var(--ink);text-decoration:none;transform:translateY(-1px)}
+body.home .top nav a.tb-signup:active{transform:scale(.97)}
+body.home .top :focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+body.home .tb-bell{border-radius:10px}
+body.home .tb-bell:hover{background:rgba(205,235,220,.12)}
+body.home .tb-bell svg path:first-child{fill:var(--mint)}
+body.home .tb-bell svg path:last-child{stroke:var(--mint)}
+body.home .tb-count{background:var(--pop);border-color:var(--ink);font-family:var(--txt)}
+body.home .tb-acct{border:0;background:transparent;box-shadow:none;color:var(--mint);font:600 15.5px var(--txt);padding:4px 10px 4px 4px;border-radius:10px;transition:background-color .2s ease}
+body.home .tb-acct:hover{transform:none;box-shadow:none;background:rgba(205,235,220,.12)}
+body.home .tb-av{background:var(--lemon);color:var(--ink);font-family:var(--txt)}
+body.home .tb-caret path{stroke:var(--mint)}
+body.home .tb-menubtn{border:0;border-radius:10px;background:transparent;color:var(--mint);font-family:var(--txt)}
+body.home .tb-menubtn svg path{stroke:var(--mint)}
+@media (max-width:900px){
+  body.home .top.nb .tb-links nav a{border-top-color:rgba(205,235,220,.18)}
+  body.home .top.nb .tb-links nav a.tb-signup{margin-top:12px;justify-content:center;min-height:52px;border-top:0}
+}
+
+/* The request as a letter (6 Dec 2026): shown on the request form's preview, and to the expert and the firm on their dashboards */
+.gw-letter{border-radius:18px;background:#fff;padding:clamp(22px,3vw,36px) clamp(22px,3.2vw,40px);box-shadow:0 1px 0 var(--rule),0 24px 44px -38px rgba(15,42,32,.55);color:var(--ink);max-width:720px}
+.gw-letter header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--rule);font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.gw-letter h3{margin:0 0 14px;font:700 clamp(22px,2vw,27px)/1.1 var(--disp)}
+.gw-letter p,.home .gw-letter p{margin:0 0 14px;font-size:17.5px;line-height:1.6;max-width:64ch}
+.home .gw-letter p:last-child{margin-bottom:0}
+.home .gw-letter .gw-sig{margin-top:20px}
+.gw-letter .gw-sig{margin-top:20px;font-weight:700}
+.gw-letter .gw-sig span{font-weight:500;color:var(--ink-2)}
+
+/* Search drop-down (6 Dec 2026): sectors and roles under the search bar (gw-search.js) */
+.sd-host{position:relative;z-index:30}
+.sd{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:30;max-height:min(66vh,580px);display:flex;flex-direction:column;overflow:hidden;
+  border-radius:20px;background:var(--field);box-shadow:0 0 0 2px var(--ink),0 30px 60px -24px rgba(15,42,32,.45);padding:14px 14px 0;
+  opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .22s var(--ease-out);text-align:left}
+.sd[hidden]{display:none}
+.sd.in{opacity:1;transform:none}
+.sd a{color:var(--ink);text-decoration:none}
+.sd svg{width:18px;height:18px;flex:none}
+:where(.sd) button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--ink)}
+.sd-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--mint);margin-bottom:10px;flex:none}
+.sd-tabs button{flex:1;text-align:center;min-height:42px;border-radius:10px;font:700 15.5px/42px var(--txt)}
+.sd-tabs button:hover{background:rgba(255,255,255,.6)}
+.sd-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--mint)}
+.sd button:focus-visible,.sd a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sd ul{list-style:none;margin:0;padding:0}
+.sd-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -14px;padding:2px 14px 12px}
+/* the tick box used by every choice */
+.sd-bx{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);transition:background .12s ease}
+.sd-bx svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .12s ease,transform .16s var(--ease-out)}
+[aria-pressed="true"]>.sd-bx{background:var(--ink);color:var(--lemon)}
+[aria-pressed="true"]>.sd-bx svg{opacity:1;transform:none}
+.sd-hint{margin:0 2px 10px;font-size:14.5px;font-weight:600;color:var(--ink-2);flex:none}
+/* by sector: the row opens its specialities; the tick box, top right, chooses the whole sector */
+.sd-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sd-sec li{position:relative}
+.sd-op{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:8px 48px 8px 8px;border-radius:12px}
+.sd-op:hover{background:var(--lemon)}
+.sd-sec img{width:48px;height:48px;border-radius:10px;object-fit:cover;display:block}
+.sd-sec b{display:block;font:700 16px/1.15 var(--txt)}
+.sd-sec small{display:inline-flex;align-items:center;gap:2px;margin-top:2px;font-size:13.5px;color:var(--ink-2)}
+.sd-sec small svg{width:15px;height:15px}
+.sd-sec small.on{font-weight:700;color:var(--ink)}
+.sd-tk{position:absolute;top:0;right:0;display:grid;place-items:start end;width:48px;height:48px;padding:7px;border-radius:10px}
+.sd-tk:hover .sd-bx{background:var(--lemon)}
+.sd-tk[aria-pressed="true"]:hover .sd-bx{background:var(--ink)}
+/* by role, and the specialities: tick-on, tick-off choices */
+.sd-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sd-roles .sd-t{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:0 12px;border-radius:12px;font-weight:700;font-size:16px}
+.sd-roles .sd-t:hover{background:var(--lemon)}
+.sd-roles .sd-t[aria-pressed="true"]{background:var(--mint)}
+.sd-sph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sd-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:10px;font-weight:700;font-size:15.5px}
+.sd-back:hover{background:var(--mint)}
+.sd-k{display:flex;align-items:center;gap:12px;margin:8px 0 12px;font:700 24px/1.1 var(--disp)}
+.sd-k img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.sd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sd-chips .sd-t{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 10px 0 15px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600;font-size:15px}
+.sd-chips .sd-t .sd-bx{width:20px;height:20px;border-radius:6px}
+.sd-chips .sd-t:hover{background:var(--lemon)}
+.sd-chips .sd-t[aria-pressed="true"]{background:var(--ink);color:#fff}
+.sd-chips .sd-t[aria-pressed="true"] .sd-bx{background:var(--lemon);color:var(--ink);box-shadow:none}
+.sd-chips .sd-whole{font-weight:800}
+/* typing: matching sectors, specialities and roles */
+.sd-sug button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border-radius:12px;font-size:16.5px}
+.sd-sug .sd-s>span{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sd-sug button:hover,.sd-sug button:focus-visible{background:var(--lemon)}
+.sd-sug b{font-weight:800}
+.sd-sug small{font-size:13.5px;color:var(--ink-2);text-align:right}
+.sd-sug .sd-go{font-weight:700}
+/* the footer: clear and show */
+.sd-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 -14px;padding:12px 14px;border-top:2px solid var(--ink);background:var(--field)}
+.sd-n{margin-right:auto;white-space:nowrap;font-weight:700;font-size:15.5px}
+.sd-clr{min-height:44px;padding:0 12px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:4px}
+.sd-clr:hover{background:var(--mint)}
+.sd .sd-show{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:700 16px/1 var(--txt)}
+.sd .sd-show:hover{background:var(--pop)}
+.sd .sd-show:active{transform:scale(.97)}
+@media (max-width:620px){
+  .sd{padding:10px 10px 0;max-height:min(74vh,600px)}
+  .sd-body,.sd-foot{margin:0 -10px;padding-left:10px;padding-right:10px}
+  .sd-sec,.sd-roles{grid-template-columns:1fr}
+  .sd .sd-show{flex:1;justify-content:center;padding:0 14px}
+  .sd-n{display:none}
+  .sd-foot{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){ .sd,.sd-bx,.sd-bx svg{transition:none;transform:none} }

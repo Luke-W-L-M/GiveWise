@@ -1,0 +1,142 @@
+/* GiveWise forms in the mint world (6 Dec 2026): Request a conversation, Sign in, Create a firm account, Create your profile and the video call.
+   Load after gw.css on a <body class="home"> page. Field cards in --field with a 22px radius and a soft shadow, white fields with a
+   1.5px ink inset outline and a lemon focus ring (like the search bar), pill chips, thin --rule dividers. No hard shadows or thick frames. */
+
+/* ---------- page head: back link, title, one line under it ---------- */
+.fm-top{padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(20px,2.4vw,32px)}
+.fm-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;margin-bottom:10px}
+.fm-back svg{width:20px;height:20px;flex:none;transition:transform .2s var(--ease-out)}
+.fm-back:hover svg{transform:translateX(-3px)}
+.fm-top h1,.fm-h1{font-size:clamp(34px,3.6vw,54px);line-height:1;margin:0}
+.home .lead{margin:12px 0 0;max-width:60ch;font-size:18.5px;line-height:1.5;color:var(--ink-2)}
+.home .lead b{color:var(--ink)}
+.fm-main{padding-bottom:clamp(64px,8vw,112px)}
+
+/* ---------- the card a form sits in ---------- */
+.fm-card,.home .card{background:var(--field);border:0;border-radius:22px;box-shadow:0 1px 0 var(--rule),0 24px 44px -36px rgba(15,42,32,.5);padding:clamp(22px,3vw,36px);min-width:0;color:var(--ink)}
+.home .card h2{font-size:clamp(26px,2.4vw,34px);line-height:1.05}
+.home .eyebrow{font:700 14px/1.3 var(--txt);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+
+/* ---------- fields ---------- */
+.home .f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.home .f label,.home .lab{font:700 16.5px/1.3 var(--txt);color:var(--ink)}
+.home .opt{font-weight:400;color:var(--ink-2);font-size:15.5px}
+.home .f small,.home .hint{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.home .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.home input[type=text],.home input[type=email],.home input[type=url],.home input[type=tel],.home input[type=number],.home input[type=search],.home input[type=date],.home input[type=time],.home textarea,.home select{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:12px 16px;border:0;border-radius:13px;background:#fff;
+  box-shadow:inset 0 0 0 1.5px var(--ink);font:400 17.5px/1.4 var(--txt);color:var(--ink);transition:box-shadow .15s ease}
+.home input[type=date],.home input[type=time]{min-height:52px}
+.home textarea{min-height:140px;resize:vertical;line-height:1.5}
+.home select{padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230F2A20' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/18px;font-weight:600}
+.home input::placeholder,.home textarea::placeholder{color:#5C7869}
+.home input[readonly]{background:var(--mint);box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink-2)}
+.home input:focus-visible,.home textarea:focus-visible,.home select:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 5px var(--lemon)}
+.home input[type=file]{font:400 16px var(--txt);color:var(--ink-2);max-width:100%}
+.home input[type=file]::file-selector-button{font:700 15px var(--txt);color:var(--ink);background:#fff;border:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ink);padding:10px 14px;margin-right:12px;cursor:pointer}
+.home input[type=file]::file-selector-button:hover{background:var(--lemon)}
+.home [aria-invalid="true"]{box-shadow:inset 0 0 0 2px #A3202F!important}
+.home .err,.home .terr{color:#A3202F;font-weight:700;font-size:15.5px}
+.fm-err{margin:0;padding:12px 16px;border-radius:12px;background:#FBE3E1;color:#8E1B28;font-weight:700;font-size:16px}
+
+/* chips: pill with a thin ink outline, filled ink when chosen */
+.home .chips{display:flex;flex-wrap:wrap;gap:8px}
+.home label.chip{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15.5px/1.2 var(--txt);color:var(--ink);transition:background-color .2s ease}
+.home label.chip:hover{background:var(--lemon)}
+.home label.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.home label.chip:has(input:checked){background:var(--ink);color:var(--mint)}
+.home label.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.home label.chip.off{opacity:.4;cursor:not-allowed}
+.home label.chip.off:hover{background:#fff}
+
+/* ticks: a white row per statement */
+.home .tick{display:flex;gap:14px;align-items:flex-start;cursor:pointer;margin:0;padding:14px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font-size:16.5px;line-height:1.45;font-weight:400;color:var(--ink);transition:box-shadow .15s ease}
+.home .tick:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.home .tick:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.home .tick:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.home .tick input,.home .radio input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink);cursor:pointer}
+.home .tick input:focus-visible{outline:none}
+
+/* notes and the signed pledge */
+.home .note{margin:0;padding:16px 18px;border:0;border-radius:14px;background:var(--mint);font-size:16px;line-height:1.5;color:var(--ink)}
+.home .note p{margin:0 0 6px}.home .note p:last-child{margin:0}
+.home .signed{background:#fff;border:0;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.home .signed q{font:italic 400 17px/1.55 var(--txt);color:var(--ink)}
+.home .signed .by{font:700 15px/1.4 var(--txt);color:var(--ink)}
+.home .signed .by span{font-weight:600;color:var(--ink-2)}
+.home .fbadge{border:0;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-family:var(--txt)}
+.home .fbadge svg circle[fill="#14254F"]{fill:var(--ink)}
+.home .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* smaller buttons inside forms */
+.hb.sm{min-height:48px;padding:0 18px;border-radius:12px;font-size:16px}
+.hb.wide{width:100%}
+.hb[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.hb.ghost.sm{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.home .isdone{background:var(--mint-2)!important;color:var(--ink)!important}
+
+/* a prototype-only helper: quiet and dashed, so it never reads as part of the real page */
+.fm-proto{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;display:inline-flex;flex-direction:column;gap:2px;min-height:44px;justify-content:center;padding:8px 14px;border-radius:12px;border:1.5px dashed rgba(15,42,32,.45);font:700 15px/1.3 var(--txt);color:var(--ink);transition:background-color .2s ease}
+.fm-proto:hover{background:var(--lemon)}
+.fm-proto:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fm-proto small{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-2)}
+
+/* done and sent states: a round tick, then the message */
+.fm-ok{width:72px;height:72px;flex:none}
+
+/* ---------- step forms (Create your profile, Create a firm account) ---------- */
+.st-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}
+.st-saved{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;color:var(--ink)}
+.st-saved svg{width:20px;height:20px;flex:none}
+.st-bar{position:relative;height:10px;margin-top:22px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:inherit;background:var(--ink);transition:width .6s var(--ease-out)}
+.st-lay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start;margin-top:clamp(22px,2.6vw,32px)}
+.st-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;position:sticky;top:calc(var(--topbar,80px) + 20px)}
+.st-steps button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 10px;border-radius:14px;font:600 16.5px/1.25 var(--txt);color:var(--ink-2);transition:background-color .2s ease}
+.st-steps button:not([disabled]){cursor:pointer}
+.st-steps button:not([disabled]):hover{background:rgba(255,255,255,.6)}
+.st-steps button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.st-steps .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15px/1 var(--txt);color:var(--ink)}
+.st-steps .done .n{background:var(--mint-2);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.st-steps .cur{background:var(--field);color:var(--ink);font-weight:700;box-shadow:0 1px 0 var(--rule),0 14px 24px -20px rgba(15,42,32,.5)}
+.st-steps .cur .n{background:var(--ink);color:var(--mint);box-shadow:none}
+.st-card{display:flex;flex-direction:column;gap:24px;padding:clamp(22px,3vw,40px) clamp(22px,3.2vw,44px) 0}
+.st-card [data-step]{display:flex;flex-direction:column;gap:22px}
+.st-card [data-step] > h2{font-size:clamp(28px,2.6vw,38px);line-height:1.02}
+.st-card [data-step] > h2:focus{outline:none}
+.st-card [data-step] > h2:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.st-card .lead{margin:-12px 0 0}
+.st-card:has(#navrow[hidden]){padding-bottom:clamp(22px,3vw,40px)}
+/* Back and Continue stay in reach at the bottom of the screen while a long step scrolls */
+.st-nav{position:sticky;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:auto calc(clamp(22px,3.2vw,44px) * -1) 0;padding:18px clamp(22px,3.2vw,44px) 22px;border-top:1px solid var(--rule);background:var(--field);border-radius:0 0 22px 22px}
+.st-nav .hb{min-height:56px}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .st-lay{grid-template-columns:1fr;gap:16px}
+  .st-steps{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}
+  .st-steps li{flex:0 0 auto}
+  .st-steps button{padding:4px;min-height:44px;gap:8px}
+  .st-steps .t{display:none}
+  .st-steps .cur{padding-right:14px}
+  .st-steps .cur .t{display:inline}
+}
+@media (max-width:640px){
+  .home .row{grid-template-columns:1fr}
+  .home input[type=text],.home input[type=email],.home input[type=url],.home input[type=tel],.home input[type=number],.home input[type=search],.home input[type=date],.home input[type=time],.home textarea,.home select{font-size:17px}
+  .st-nav{position:static;margin-top:4px}
+  .st-nav .hb{flex:1 1 auto}
+}
+@media (max-width:480px){
+  .st-steps{gap:2px}
+  .st-steps button{padding:2px}
+  .st-steps .cur .t{display:none}
+  .st-steps .cur{padding-right:2px}
+}
+@media (prefers-reduced-motion:reduce){ .st-bar i,.fm-back svg,.home .tick,.home label.chip{transition:none} }
+
+/* Colour (6 Dec 2026, Luke: "add a bit of colour"): a solid band of brand colour behind the top of each form page;
+   the form card sits over its lower edge. Lemon on the expert pages, coral on the firm pages. */
+main.band{background-repeat:no-repeat;background-size:100% clamp(240px,26vw,340px);background-position:0 0}
+main.band-lemon{background-image:linear-gradient(var(--lemon),var(--lemon))}
+main.band-coral{background-image:linear-gradient(var(--coral),var(--coral))}

@@ -1,14 +1,12 @@
-// Shared header and footer for every Nestorly prototype page.
+// Shared header and footer for every GiveWise prototype page.
 (function(){
-  // Nestorly envelope-owl wordmark (2 Nov): navy on light backgrounds, cream on navy and dark ones
-  const LOGO = function(tone){ return '<img class="logo" src="images/nestorly-logo-'+(tone==='cream'?'cream':'navy')+'.svg" alt="Nestorly">'; };
+  // GiveWise wordmark (5 Dec 2026, interim): the name set in Barlow Condensed until the new logo is designed (PENDING).
+  // The old Nestorly owl files stay in images/ but are no longer used. Navy on light backgrounds, cream on dark ones.
+  const LOGO = function(tone){ return '<span class="logo wm'+(tone==='cream'?' wm-cream':'')+'" role="img" aria-label="GiveWise">GiveWise</span>'; };
   window.DAPPER_LOGO = LOGO;
-  // the same navy logo inlined, for downloaded certificate SVG files (x, y, height in the file's units)
-  let svgText='';
-  fetch('images/nestorly-logo-navy.svg').then(r=>r.text()).then(t=>{ svgText=t.replace(/<metadata>[\s\S]*?<\/metadata>/,'').replace(/<svg[^>]*>/,''); }).catch(()=>{});
-  window.NESTORLY_LOGO_SVG = function(cx,y,h){ const w=Math.round(h*681/628);
-    return svgText ? '<svg x="'+(cx-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="267 203 681 628" role="img" aria-label="Nestorly">'+svgText
-      : '<text x="'+cx+'" y="'+(y+h*.7)+'" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="40" fill="#14254F" letter-spacing="4">NESTORLY</text>'; };
+  // the same wordmark for downloaded certificate SVG files (centre x, top y, height in the file's units)
+  window.NESTORLY_LOGO_SVG = function(cx,y,h){
+    return '<text x="'+cx+'" y="'+(y+h*.72)+'" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="'+Math.round(h*.62)+'" fill="#14254F">GiveWise</text>'; };
   const here = (location.pathname.split('/').pop() || 'index.html');
   const cls = f => here===f ? ' class="here"' : '';
   const DS = window.DS, me = DS ? DS.me() : null;
@@ -20,39 +18,51 @@
   }
   // page-specific button left of Sign in (30 Oct): Join gets "Start your profile", Find gets "Create a firm account"; signed-in visitors never see them
   const cta = ()=>{
+    if(document.body.classList.contains('home')) return here==='find.html'||here==='expert.html'?'<a href="firm-signup.html">Create a firm account</a>':''; // mint pages (6 Dec): plain link; the sign-up button sits beside Sign in
     if(here==='join.html') return '<a class="topcta" href="create-profile.html">Start your profile</a>';
-    if(here==='find.html') return '<a class="topcta tang" href="firm-signup.html">Create a firm account</a>';
+    if(here==='find.html'||here==='mentorship.html') return '<a class="topcta tang" href="firm-signup.html">Create a firm account</a>';
     return '';
   };
   const esc = t => String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.3 16.5h15.4L18 13.2V9a6 6 0 0 0-6-6z" fill="#14254F"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0" fill="none" stroke="#14254F" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const head = document.getElementById('site-head');
+  // phones (28 Nov): the links fold into a simple Menu button
+  const MENU='<button type="button" class="tb-menubtn" id="tb-menubtn" aria-expanded="false" aria-controls="tb-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#14254F" stroke-width="2.4" stroke-linecap="round"/></svg><span>Menu</span></button>';
+  const wireMenu=()=>{ const b=document.getElementById('tb-menubtn'); if(!b) return;
+    b.addEventListener('click',e=>{ e.stopPropagation(); const open=!head.classList.contains('open'); head.classList.toggle('open',open); b.setAttribute('aria-expanded',String(open)); b.querySelector('span').textContent=open?'Close':'Menu'; });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&head.classList.contains('open')){ b.click(); b.focus(); } });
+    head.querySelectorAll('.tb-links a').forEach(a=>a.addEventListener('click',()=>{ if(head.classList.contains('open')) b.click(); })); };
   if(head && !me){
-    head.className='top gut';
-    head.innerHTML = '<a href="index.html" aria-label="Nestorly home">'+LOGO('navy')+'</a>'+
-      '<nav aria-label="Main left"><a href="join.html"'+cls('join.html')+'>Join as an expert</a><a href="find.html"'+cls('find.html')+'>Find an expert</a></nav>'+
-      '<nav class="r" aria-label="Main right">'+cta()+'<a href="signin.html"'+cls('signin.html')+'>Sign in</a></nav>';
+    // signed out (5 Dec): logo · Join as an expert · Sign in. Find an expert and Mentorship and advisory left the bar:
+    // the homepage search and offer cards lead to both pages, and the footer still lists them.
+    head.className='top gut nb';
+    head.innerHTML = '<a href="index.html" class="tb-home" aria-label="GiveWise home">'+LOGO('navy')+'</a>'+MENU+
+      '<div class="tb-links" id="tb-links"><nav aria-label="Main"><a href="join.html"'+cls('join.html')+'>For experts</a></nav>'+
+      '<nav class="r" aria-label="Account">'+cta()+'<a href="signin.html"'+cls('signin.html')+'>Sign in</a>'+
+      (here==='create-profile.html'?'':'<a class="tb-signup" href="create-profile.html">Sign up as an expert</a>')+'</nav></div>';   // 6 Dec (Luke): "Sign up as an expert" in the bar
+    wireMenu();
   } else if(head){
     // signed in (2 Nov): role-aware links, the bell and the account menu
     const ex = me.role==='expert', dash = DS.home(me);
     const left = ex
       ? '<a href="expert-dashboard.html"'+(here===dash&&location.hash!=='#questions'?' class="here"':'')+'>Dashboard</a><a href="expert-dashboard.html#questions"'+(here===dash&&location.hash==='#questions'?' class="here"':'')+'>Open questions</a>'
-      : '<a href="find.html"'+cls('find.html')+'>Find an expert</a><a href="firm-dashboard.html"'+cls('firm-dashboard.html')+'>Dashboard</a>';
+      : '<a href="firm-dashboard.html"'+cls('firm-dashboard.html')+'>Dashboard</a>';   // firm (5 Dec): Dashboard only; searching starts on the homepage
     const items = ex
       ? [['Dashboard',dash],['Donations & impact',dash+'#donations'],['Profile & settings',dash+'#profile']]
       : [['Dashboard',dash],['Donations & receipts',dash+'#donations'],['Organisation & settings',dash+'#account']];
     const org = ex ? 'Expert' : ((DS.firm(me.ref)||{}).name||'Firm');
     const initials = me.name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-    head.className='top gut tb-in';
-    head.innerHTML = '<a href="'+dash+'" aria-label="Nestorly, your dashboard">'+LOGO('navy')+'</a>'+
-      '<nav aria-label="Main left">'+left+'</nav>'+
-      '<nav class="r" aria-label="Your account">'+
+    head.className='top gut tb-in nb';
+    head.innerHTML = '<a href="index.html" class="tb-home" aria-label="GiveWise home">'+LOGO('navy')+'</a>'+MENU+   // logo goes home for everyone (5 Dec)
+      '<div class="tb-links" id="tb-links"><nav aria-label="Main">'+left+'</nav></div>'+
+      '<nav class="r tb-acc" aria-label="Your account">'+
         '<div class="tb-pop"><button type="button" class="tb-bell" id="tb-bell" aria-expanded="false" aria-controls="tb-alerts">'+BELL+'<span class="tb-count" id="tb-count" hidden></span><span class="sr">Alerts</span></button>'+
           '<div class="tb-menu tb-alerts" id="tb-alerts" hidden><div class="tb-mh"><b>Alerts</b><button type="button" id="tb-readall">Mark all read</button></div><ul id="tb-alist"></ul></div></div>'+
         '<div class="tb-pop"><button type="button" class="tb-acct" id="tb-acct" aria-expanded="false" aria-controls="tb-amenu"><span class="tb-av" aria-hidden="true">'+esc(initials)+'</span><span class="tb-nm">'+esc(me.name.split(' ')[0])+'</span><svg class="tb-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="#14254F" stroke-width="2"/></svg></button>'+
           '<div class="tb-menu" id="tb-amenu" hidden><div class="tb-who"><b>'+esc(me.name)+'</b><span>'+esc(org)+'</span><span>'+esc(me.email)+'</span></div><ul>'+
           items.map(([l,h])=>'<li><a href="'+h+'">'+esc(l)+'</a></li>').join('')+'<li><button type="button" data-signout>Sign out</button></li></ul></div></div>'+
       '</nav>';
+    wireMenu();
     const pops=[['tb-bell','tb-alerts'],['tb-acct','tb-amenu']];
     const close=(except)=>pops.forEach(([b,m])=>{ if(b===except) return; document.getElementById(m).hidden=true; document.getElementById(b).setAttribute('aria-expanded','false'); });
     pops.forEach(([b,m])=>{ const btn=document.getElementById(b), menu=document.getElementById(m);
@@ -80,15 +90,15 @@
   if(foot){
     foot.className='foot gut';
     foot.innerHTML = '<div class="inner">'+
-      '<div>'+LOGO('cream').replace('class="logo"','class="mark"')+
-      '<p>Nestorly is a community interest company. We never touch the money: 100% of every donation goes straight to the expert\'s chosen charity.</p>'+
-      '<p>Questions? <span style="color:#fff;font-weight:700">hello@nestorly.co.uk</span></p></div>'+
-      '<div><h4>Pages</h4><ul><li><a href="find.html">Find an expert</a></li><li><a href="join.html">Join as an expert</a></li><li><a href="signin.html">Sign in</a></li></ul></div>'+
-      '<div><h4>Small print</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#conduct">Code of conduct</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="emails.html">Emails</a></li><li><button type="button" class="foot-reset" id="foot-reset">Reset prototype</button></li></ul></div>'+
-      '<div class="base"><span>\u00a9 2026 Nestorly CIC</span></div></div>'+
-      '<dialog class="enldlg" id="reset-dlg" aria-labelledby="reset-h"><div class="gatecard"><h2 id="reset-h">Reset the prototype?</h2><p>This clears everything created in this browser (profiles, firm accounts, requests, messages) and puts the sample data back. You\'ll be signed out.</p><div class="acts"><button type="button" class="btn" id="reset-yes">Reset</button><button type="button" class="btn ghost" id="reset-no">Cancel</button></div></div></dialog>';
+      '<div>'+LOGO('cream').replace('class="logo ','class="mark ')+
+      '<p>GiveWise is a community interest company. We never touch the money: 100% of every donation goes straight to the expert\'s chosen charity.</p>'+
+      '<p>Questions? <span style="color:#fff;font-weight:700">hello@givewise.org.uk</span></p></div>'+
+      '<div><h4>Pages</h4><ul><li><a href="find.html">Find an expert</a></li><li><a href="mentorship.html">Mentorship and advisory</a></li><li><a href="join.html">Join as an expert</a></li><li><a href="signin.html">Sign in</a></li></ul></div>'+
+      '<div><h4>Small print</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#conduct">Code of conduct</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="emails.html">Emails</a></li></ul></div>'+
+      '<div class="base"><span>\u00a9 2026 GiveWise CIC</span></div></div>'+
+      '<dialog class="enldlg" id="reset-dlg" aria-labelledby="reset-h"><div class="gatecard"><h2 id="reset-h">Start again with the sample data?</h2><p>This clears everything created in this browser (profiles, firm accounts, requests, messages) and puts the sample data back. You\'ll be signed out.</p><div class="acts"><button type="button" class="btn" id="reset-yes">Reset</button><button type="button" class="btn ghost" id="reset-no">Cancel</button></div></div></dialog>';
     const dlg=document.getElementById('reset-dlg');
-    document.getElementById('foot-reset').onclick=()=>{ if(dlg.showModal) dlg.showModal(); else if(confirm('Reset the prototype?')) doReset(); };
+    if(/[?&]reset\b/.test(location.search)){ if(dlg.showModal) dlg.showModal(); else if(confirm('Start again with the sample data?')) doReset(); }  // the reset now opens from any page with ?reset in the address, not from the footer
     document.getElementById('reset-no').onclick=()=>dlg.close();
     dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
     const doReset=()=>{ if(window.DS) DS.reset(); location.href='index.html'; };
@@ -148,8 +158,10 @@
 (function(){
   const page=(location.pathname.split('/').pop()||'index.html');
   if(page==='index.html'||page==='') return;
+  if(document.body.classList.contains('home')) return; // rebuilt mint-world pages (6 Dec) have their own headers
   const C={
     'find.html':['#2251FF','#F5F0E6','#F5F0E6'],
+    'mentorship.html':['#2251FF','#F5F0E6','#F5F0E6'],
     'join.html':['#2251FF','#F5F0E6','#F5F0E6'],
     'signin.html':['#14254F','#F5F0E6','#F5F0E6'],
     'request.html':['#2251FF','#F5F0E6','#F5F0E6'],
@@ -208,9 +220,9 @@
   });
 })();
 
-// Owl dividers (30 Oct; logo 2 Nov): fills each empty .owl-div with a navy line broken by the small Nestorly logo.
+// Dividers (30 Oct; wordmark 5 Dec): fills each empty .owl-div with a navy line broken by the small GiveWise wordmark.
 (function(){
-  const OWL='<img src="images/nestorly-logo-navy.svg" alt="">';
+  const OWL='<span class="wm wm-sm">GiveWise</span>';
   document.querySelectorAll('.owl-div').forEach(d=>{ d.setAttribute('aria-hidden','true'); d.innerHTML='<span>'+OWL+'</span>'; });
 })();
 
@@ -283,7 +295,73 @@
     signOut(){ if(window.DS) DS.signOut(); },
     // every verified firm gets the first badge; "Reliable donor" after 3 out of 3 donations on time (no numbers shown)
     badges(reliable){ return '<span class="fbadges"><span class="fbadge">'+TICK+'Verified organisation</span>'+(reliable?'<span class="fbadge rel">'+STAR+'Reliable donor</span>':'')+'</span>'; },
-    pledgeText(p){ return 'I, '+p.name+', '+p.title+', pledge on behalf of '+p.company+' to donate £'+Number(p.amount).toLocaleString('en-GB')+' to '+p.charity+' within 48 hours of the expert pressing Send.'; },
+    pledgeText(p){ return 'I, '+p.name+', '+p.title+', pledge on behalf of '+p.company+' to donate £'+Number(p.amount).toLocaleString('en-GB')+(p.per?' '+p.per:'')+' to '+p.charity+' within 48 hours of the expert pressing Send.'; },
+    // the request as a letter (6 Dec 2026, Luke: a tailored letter feels less transactional than a form).
+    // Older requests have a goal and questions instead of a letter; they are laid out as a letter too.
+    letter(r,x,f){
+      const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const first=String(x.n).replace(/^(The Hon\.|Dr|Sir|Dame|Prof\.?)\s+/,'').split(/\s+/)[0];
+      let body=r.letter;
+      if(!body){ body='Dear '+first+',\n\n'+(r.goal||'');
+        if(r.questions&&r.questions.length) body+='\n\nWhat we would like to cover:\n'+r.questions.map((q,i)=>(i+1)+'. '+q).join('\n');
+        if(r.known) body+='\n\n'+r.known; }
+      const paras=esc(body).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+      const p=r.pledge||{};
+      return '<article class="gw-letter"><header><span>To '+esc(x.n)+'</span><span>From '+esc(p.name||'')+', '+esc((f&&f.name)||p.company||'')+'</span></header>'+
+        '<h3>'+esc(r.topic||'')+'</h3>'+paras+
+        (p.name&&body.trim().slice(-140).includes(p.name)?'':'<p class="gw-sig">'+esc(p.name||'')+'<br><span>'+esc([p.title,(f&&f.name)||p.company].filter(Boolean).join(', '))+'</span></p>')+'</article>'; },
     signedBlock(p){ return '<div class="signed"><span class="eyebrow">Signed pledge</span><q>'+this.pledgeText(p)+'</q><span class="by">Signed by '+p.name+', '+p.title+' <span>· '+p.at+'</span></span></div>'; }
+  };
+})();
+
+// Expert card (28 Nov): one component for the homepage, Find an expert and Mentorship and advisory.
+// Photo, name, most senior role and company, 2 skill tags, offers, suggested donation, and one line naming the charity.
+// Photos live in images/experts/firstname-lastname.jpg; until a file exists, a neutral placeholder with initials shows instead.
+(function(){
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const TINTS=['#E8EEFB','#EEF1E6','#F3ECE4','#ECE9F4','#E6F0EE','#F4E9EC'];
+  const plain=n=>String(n||'').replace(/^(The Hon\.|Dr\.?|Sir|Dame)\s+/i,'');
+  const slug=n=>plain(n).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const initials=n=>plain(n).split(/\s+/).filter(Boolean).map(w=>w[0]).filter((c,i,a)=>i===0||i===a.length-1).join('').toUpperCase();
+  const tint=n=>{ let h=0; for(const c of String(n)) h=(h*31+c.charCodeAt(0))>>>0; return TINTS[h%TINTS.length]; };
+  const photo=(e,cls)=>'<span class="xph'+(cls?' '+cls:'')+'" style="--tint:'+tint(e.n)+'" aria-hidden="true"><span class="xph-i">'+esc(initials(e.n))+'</span>'+
+    '<img src="images/experts/'+slug(e.n)+'.jpg" alt="" loading="lazy" onload="this.classList.add(\'ok\')" onerror="this.remove()"></span>';
+  const senior=e=>e.senior||String(e.top||e.cur||'').replace(/\s·\s.*$/,'');
+  const skills=e=>(e.skills&&e.skills.length?e.skills:(e.spec||[])).slice(0,2);
+  // which suggested donation the card shows: the preferred offer if they give it, else their first offer
+  const pick=(e,prefer)=>{ const of=DS.offersOf(e); return (prefer||[]).map(k=>of.find(o=>o[0]===k)).find(Boolean)||of[0]||['call','Open']; };
+  const body=(e,o)=>{ o=o||{}; const of=DS.offersOf(e), p=pick(e,o.prefer);
+    return photo(e)+'<span class="xc-b">'+
+      '<span class="xc-n">'+esc(e.n)+'</span>'+
+      '<span class="xc-r">'+esc(senior(e))+'</span>'+
+      '<span class="xc-tags">'+skills(e).map(t=>'<span>'+esc(t)+'</span>').join('')+'</span>'+
+      '<span class="xc-o"><span class="sr">Offers: </span>'+of.map(x=>'<span class="xc-of xo-'+x[0]+'">'+esc(DS.offerName(x[0]))+'</span>').join('')+'</span>'+
+      '<span class="xc-d"><span class="xc-dl">Suggested donation'+(of.length>1&&p[1]!=='Open'?' '+({call:'for a call',advisory:'for advisory',mentorship:'for mentorship',talk:'for a talk'}[p[0]]||''):'')+'</span><b>'+esc(DS.donText(p[0],p[1]))+'</b></span>'+
+      '<span class="xc-c">Donations go to '+esc(e.ch)+'</span>'+
+    '</span>'; };
+  window.NCard={ esc, slug, initials, photo, senior, skills, pick,
+    // a whole card as a link or a button: tag 'a' needs o.href; o.compact gives the narrow list version on Find
+    html(e,o){ o=o||{}; const tag=o.tag||'button', c='xc'+(o.compact?' xc-compact':'')+(o.cls?' '+o.cls:'');
+      const a=(o.attrs||'')+(tag==='a'?' href="'+esc(o.href||'#')+'"':' type="button"');
+      return '<'+tag+' class="'+c+'"'+a+' aria-label="'+esc(e.n+', '+senior(e))+'">'+body(e,o)+'</'+tag+'>'; } };
+})();
+
+// Signed-out prompt (28 Nov), shared: clicking an expert anywhere outside Find opens the same "create a firm account" prompt.
+// Signed-in firms go straight to the full profile on Find an expert.
+(function(){
+  window.NestorlyOpen=function(id,from){
+    const DS=window.DS, x=DS&&DS.expert(id); if(!x) return;
+    if(window.DapperFirm&&DapperFirm.signedIn()){ location.href='expert.html?id='+encodeURIComponent(id); return; }
+    try{ sessionStorage.setItem('dapper-signup-expert',JSON.stringify({i:id,n:x.n})); }catch(e){}
+    let d=document.getElementById('xgate');
+    if(!d){ d=document.createElement('dialog'); d.className='enldlg'; d.id='xgate'; d.setAttribute('aria-labelledby','xgate-h');
+      d.innerHTML='<div class="enldlg-in"><button type="button" class="enldlg-x" aria-label="Close"><span aria-hidden="true">×</span></button><div class="gatecard"><h2 id="xgate-h">Create a free firm account to see full profiles and send requests</h2><p>It takes a couple of minutes with your work email. Searching and preview cards stay open to everyone.</p><div class="acts"><a class="btn" href="firm-signup.html?from=expert">Create a firm account</a><a class="btn ghost" href="signin.html?next=find.html">Sign in</a></div></div></div>';
+      document.body.appendChild(d);
+      const close=()=>{ d.close(); document.documentElement.style.overflow=''; if(d._from) d._from.focus(); };
+      d.querySelector('.enldlg-x').onclick=close; d.addEventListener('cancel',e=>{ e.preventDefault(); close(); }); d.addEventListener('click',e=>{ if(e.target===d) close(); }); }
+    d._from=from||null;
+    d.querySelector('a.ghost').href='signin.html?next='+encodeURIComponent('expert.html?id='+id);
+    if(!d.showModal){ location.href='firm-signup.html?from=expert'; return; }
+    document.documentElement.style.overflow='hidden'; d.showModal(); d.querySelector('.enldlg-x').focus();
   };
 })();

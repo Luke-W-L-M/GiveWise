@@ -1,153 +1,286 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Nestorly: Specialise for charity">
+<meta property="og:title" content="GiveWise: Specialise for charity">
 <meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta property="og:url" content="https://luke-w-l-m.github.io/nestorly-prototype/request.html">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/request.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nestorly: Specialise for charity">
+<meta name="twitter:title" content="GiveWise: Specialise for charity">
 <meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta name="twitter:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
-<title>Request a conversation · Nestorly</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<title>Request a conversation · GiveWise</title>
+<meta name="theme-color" content="#CDEBDC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="forms.css">
 <style>
-main{max-width:1180px;margin:0 auto;padding-block:48px 90px;display:flex;flex-direction:column;gap:30px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:start}
-form.card{display:flex;flex-direction:column;gap:26px}
-fieldset{border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;border-top:2px solid var(--navy);padding-top:22px}
-legend{font-family:var(--head);font-size:30px;text-transform:uppercase;padding:0;margin-bottom:6px;float:left;width:100%}
-fieldset>*:not(legend){clear:both}
-.times{display:flex;flex-direction:column;gap:12px}
-.time{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
-.time span{font-family:var(--ui);font-weight:700;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;background:var(--white)}
-.pledge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.money{display:flex;align-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden}
-.money b{font-family:var(--head);font-size:32px;padding:0 6px 0 16px}
-.money input{border:none;background:transparent;font-family:var(--head);font-size:32px;padding:10px 12px 10px 0}
-.money input:focus-visible{outline:none}
-.money:focus-within{outline:3px solid var(--cobalt);outline-offset:3px}
-.sugg{border:3px dashed var(--ink);border-radius:14px;padding:14px 18px;background:var(--white);font-size:18px}
-.sugg b{font-family:var(--head);font-size:28px;display:block;font-weight:400}
-.side{position:sticky;top:110px;display:flex;flex-direction:column;gap:16px}
-.side .card{padding:26px;display:flex;flex-direction:column;gap:8px}
-.side h3{margin:0;font-family:var(--head);font-weight:400;font-size:26px;line-height:1.1}
-.side .meta{color:var(--muted);font-size:17px}
-.sent{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.sent svg{width:80px;height:80px}
-@media (max-width:960px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.pledge{grid-template-columns:1fr}.time{grid-template-columns:40px minmax(0,1fr)}.time input[type=time]{grid-column:2}}
-.sample{all:unset;cursor:pointer;align-self:flex-start;font-family:var(--ui);font-weight:700;font-size:16px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;border:2px dashed #C9C2B3;border-radius:10px;padding:6px 12px;text-decoration:none}
-.sample:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-#form .btn[type=submit],#sent .btn{background:#FF7A1A;color:#14254F}
-#form .btn[type=submit]:hover,#sent .btn:hover{background:#E86A0C}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-label.chip{cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-family:var(--ui);font-weight:600;font-size:17px;background:#fff}
-label.chip input{position:absolute;opacity:0;width:1px;height:1px}
-label.chip:has(input:checked){background:var(--ink);color:#fff}
-label.chip:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
+/* Request a conversation (6 Dec 2026, second pass): five coloured sections instead of one white form card.
+   1 You and your organisation (lemon) · 2 What you'd like (dark) · 3 Your letter (green, on paper) · 4 Times and donation (coral) · 5 Before you send (white).
+   The chosen expert stays in a card on the right. */
+.rq-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:clamp(24px,3vw,40px);align-items:start}
+.rq-form{display:flex;flex-direction:column;gap:18px;min-width:0}
+.rq-s{border-radius:26px;padding:clamp(24px,3.2vw,44px);display:flex;flex-direction:column;gap:22px;min-width:0;color:var(--ink)}
+.rq-h{display:flex;align-items:baseline;gap:16px;margin:0}
+.rq-h i{font:700 clamp(46px,4.6vw,68px)/.8 var(--disp);font-style:normal;letter-spacing:-.01em}
+.rq-h h2{margin:0!important;font-size:clamp(28px,2.6vw,38px)!important;line-height:1!important}
+.rq-s1{background:var(--lemon)}
+.rq-s1 .rq-h i{color:#A8360B}
+.rq-two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,2.6vw,36px)}
+.rq-two>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.rq-two h3{margin:0;font:700 21px/1.1 var(--disp)}
+.rq-form textarea.short{min-height:104px}
+.home .rq-form input[readonly]{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px rgba(15,42,32,.35)}
+
+.rq-s2{background:var(--ink);color:var(--mint)}
+.rq-s2 .rq-h i{color:var(--lemon)}
+.rq-s2 .rq-h h2{color:var(--field)!important}
+.rq-s2 .f label,.rq-s2 .lab{color:var(--mint)}
+.rq-fmt{border:0;margin:0;padding:0;min-width:0}
+.rq-fmt legend{padding:0;margin:0 0 12px;font:600 16px/1.3 var(--txt);color:#B9DCC9}
+.rq-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rq-tile{position:relative;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px;align-content:start;padding:16px;border-radius:16px;background:var(--field);color:var(--ink);transition:background-color .2s ease,transform .2s var(--ease-out)}
+.rq-tile:hover{background:#fff;transform:translateY(-2px)}
+.rq-tile input{position:absolute;opacity:0;width:1px;height:1px}
+.rq-tile .bx{grid-row:1/4;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--ink);background:#fff;display:grid;place-items:center}
+.rq-tile .bx svg{width:18px;height:18px;opacity:0}
+.rq-tile b{font:700 19px/1.1 var(--disp)}
+.rq-tile small{font-size:14px;line-height:1.35;color:var(--ink-2)}
+.rq-tile em{font-style:normal;font-size:13.5px;font-weight:700;color:#9C3B22}
+.rq-tile:has(input:checked){background:var(--lemon)}
+.rq-tile:has(input:checked) .bx{background:var(--ink)}
+.rq-tile:has(input:checked) .bx svg{opacity:1}
+.rq-tile:has(input:focus-visible){outline:3px solid var(--lemon);outline-offset:3px}
+.rq-s2 .row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+
+.rq-s3{background:#62D190}
+.rq-s3 .rq-h i{color:var(--ink)}
+.rq-paper{border-radius:18px;background:#fff;box-shadow:0 30px 50px -34px rgba(15,42,32,.55);overflow:hidden}
+.rq-ph-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--rule)}
+.rq-ph-h span{font-weight:700;font-size:15.5px;color:var(--ink-2)}
+.rq-ph-h span b{color:var(--ink)}
+.rq-draft{background:var(--lemon)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;color:var(--ink)!important}
+.rq-draft:hover{background:#fff!important}
+.rq-draft svg{width:18px;height:18px}
+.home textarea.rq-letter{display:block;width:100%;min-height:380px;border:0;border-radius:0;box-shadow:none;background:#fff;padding:22px 24px 26px;font-size:17.5px;line-height:1.65;resize:none}
+.home textarea.rq-letter:focus-visible{box-shadow:inset 0 0 0 3px var(--lemon)}
+
+.rq-s4{background:var(--coral)}
+.rq-s4 .rq-h i{color:#7A2A14}
+.rq-when{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(20px,2.6vw,36px);align-items:start}
+.rq-when>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rq-when h3{margin:0;font:700 21px/1.1 var(--disp)}
+.times{display:flex;flex-direction:column;gap:10px}
+.time{display:grid;grid-template-columns:36px minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center}
+.time span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--coral);font:700 16px/1 var(--txt)}
+.money{display:flex;align-items:center;min-height:72px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+.money:focus-within{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 5px var(--lemon)}
+.money b{font:700 38px/1 var(--disp);padding:0 4px 0 18px}
+.home .money input{min-height:70px;box-shadow:none;background:transparent;padding:8px 14px 8px 0;font:700 38px/1 var(--disp)}
+.home .money input:focus-visible{box-shadow:none}
+.sugg{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.sugg>span{font-weight:700}
+.sugg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sugg li{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);font-weight:600}
+.sugg li b{font-family:var(--disp);font-size:17px;margin-left:4px}
+.home #to{font-weight:700;color:var(--ink)}
+.rq-s4 .note{background:rgba(255,255,255,.55)}
+
+.rq-s5{background:var(--field);box-shadow:0 1px 0 var(--rule),0 24px 44px -36px rgba(15,42,32,.5)}
+.rq-s5 .rq-h i{color:#146B3A}
+.rq-s5 h3{margin:4px 0 0;font:700 21px/1.1 var(--disp)}
+.rq-more{border-radius:14px;background:var(--mint);padding:0 18px}
+.rq-more summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:54px;font-weight:700;list-style:none}
+.rq-more summary::-webkit-details-marker{display:none}
+.rq-more summary::before{content:"";width:8px;height:8px;margin:0 4px 0 2px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);transition:transform .2s var(--ease-out)}
+.rq-more[open] summary::before{transform:rotate(45deg)}
+.rq-more summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.rq-more>div{display:flex;flex-direction:column;gap:12px;padding:0 0 18px}
+.rq-ags{display:flex;flex-direction:column;gap:8px}
+.rq-send{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.rq-send .hb{min-width:260px;min-height:64px;font-size:19px}
+
+.rq-side{position:sticky;top:calc(var(--topbar,80px) + 24px);display:flex;flex-direction:column;gap:16px}
+.rq-x{border-radius:22px;background:var(--field);overflow:hidden;box-shadow:0 1px 0 var(--rule),0 24px 44px -36px rgba(15,42,32,.5)}
+.rq-phl,#xph{display:block;height:100%;text-decoration:none}
+.rq-ph{width:100%;aspect-ratio:4/3.4}
+.rq-ph img{object-position:50% 22%;transition:opacity .4s ease,transform .6s var(--ease-out)}
+.rq-phl:hover .rq-ph img.ok{transform:scale(1.03)}
+.rq-ph .xph-i{font:700 52px/1 var(--disp);color:var(--ink-2);opacity:.35}
+.rq-xb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.rq-n{font-size:clamp(25px,2.1vw,30px)!important;line-height:1.05!important;margin-top:2px!important}
+.rq-n a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease-out)}
+.rq-n a:hover{background-size:100% 2px}
+.rq-r{font-weight:700;font-size:16px;line-height:1.35}
+.rq-c{margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:15.5px;line-height:1.35;color:#9C3B22}
+.rq-c svg{width:18px;height:18px;flex:none;margin-top:1px}
+.rq-next{border-radius:22px;background:var(--ink);color:var(--mint);padding:20px 22px}
+.rq-next h2{font-size:21px!important;margin-bottom:10px!important;color:var(--field)!important}
+.rq-next ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.rq-next li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.4;counter-increment:s}
+.rq-next li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lemon);color:var(--ink);font:700 14px/1 var(--txt)}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sent{display:flex;flex-direction:column;gap:18px;align-items:flex-start;max-width:860px}
+.sent h2{font-size:clamp(30px,3vw,44px)!important}
+.sent .lead{margin:0}
+.sent .gw-letter{width:100%}
+
+@media (max-width:1100px){ .rq-tiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:960px){
+  .rq-lay{grid-template-columns:1fr}
+  .rq-side{position:static;order:-1}
+  .rq-x{display:grid;grid-template-columns:132px minmax(0,1fr)}
+  .rq-ph{aspect-ratio:auto;height:100%;min-height:150px}
+  .rq-next{display:none}
+}
+@media (max-width:700px){
+  .rq-two,.rq-when{grid-template-columns:1fr}
+  .rq-s2 .row{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .rq-s{border-radius:20px;padding:22px 18px}
+  .rq-tiles{grid-template-columns:1fr}
+  .rq-x{grid-template-columns:96px minmax(0,1fr)}
+  .rq-ph{min-height:0;height:auto;aspect-ratio:4/5;align-self:start;margin:16px 0 0 16px;border-radius:14px;width:80px}
+  .rq-xb{padding:16px 16px 16px 14px}
+  .time{grid-template-columns:36px minmax(0,1fr)}
+  .time input[type=time]{grid-column:2}
+  .rq-send .hb{width:100%}
+}
+@media (prefers-reduced-motion:reduce){ .rq-ph img,.rq-n a,.rq-tile,.rq-more summary::before{transition:none} .rq-tile:hover{transform:none} }
 </style>
-</head><body>
+</head><body class="home">
+<!-- Request a conversation, rebuilt 6 Dec 2026 in the mint world. The 5 Dec page is kept as request-5dec.html. -->
 <header id="site-head"></header>
-<main class="gut">
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <a class="link" href="find.html" style="font-size:17px">← Back to Find an expert</a>
-    <h1 class="page">Request a conversation</h1>
-    <p class="lead">Signed in as <b id="who"></b>. The expert will reply within a few days.</p>
-  </div>
-  <div class="layout">
-    <form class="card" id="form" novalidate>
-      <button type="button" class="sample" id="sample">Prototype only: fill in sample answers</button>
-      <fieldset>
-        <legend>About you</legend>
+<main class="band band-coral">
+<section class="fm-top gut"><div class="wrap">
+  <a class="fm-back" href="find.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Find an expert</a>
+  <h1>Request a conversation</h1>
+</div></section>
+
+<section class="fm-main gut"><div class="wrap">
+  <div class="rq-lay layout">
+    <form class="rq-form" id="form" novalidate>
+      <section class="rq-s rq-s1" aria-labelledby="s1-h">
+        <div class="rq-h"><i aria-hidden="true">1</i><h2 id="s1-h">You and your organisation</h2></div>
+        <div class="rq-two">
+          <div>
+            <h3>You</h3>
+            <div class="f"><label for="nm">Your name</label><input type="text" id="nm"></div>
+            <div class="f"><label for="rl">Your role</label><input type="text" id="rl"></div>
+            <div class="f"><label for="me">A little about you</label><textarea id="me" class="short" placeholder="Your background in a sentence or two, and what you look after"></textarea></div>
+          </div>
+          <div>
+            <h3>Your organisation</h3>
+            <div class="f"><label for="org">Name</label><input type="text" id="org" readonly></div>
+            <div class="f"><label for="us">What it does</label><textarea id="us" class="short" style="min-height:190px" placeholder="What you do, who for, and where you are right now"></textarea></div>
+          </div>
+        </div>
+      </section>
+      <section class="rq-s rq-s2" aria-labelledby="s2-h">
+        <div class="rq-h"><i aria-hidden="true">2</i><h2 id="s2-h">What you'd like</h2></div>
+        <fieldset class="rq-fmt"><legend>Tick as many as you need.</legend>
+        <div class="rq-tiles">
+          <label class="rq-tile" id="c-f1"><input type="checkbox" name="fmt" id="f1" value="Phone or video call" checked><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Phone or video call</b><small>A conversation to test an idea or a decision</small><em data-don="call"></em></label>
+          <label class="rq-tile" id="c-f2"><input type="checkbox" name="fmt" id="f2" value="Written advice"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Written advice</b><small>Their view in writing on a plan or a document</small><em data-don=""></em></label>
+          <label class="rq-tile" id="c-f3"><input type="checkbox" name="fmt" id="f3" value="Site visit"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Site visit</b><small>They come and see your site, project or team</small><em data-don=""></em></label>
+          <label class="rq-tile" id="c-f4"><input type="checkbox" name="fmt" id="f4" value="Talk or presentation"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Talk or presentation</b><small>A talk, a panel or a workshop at your event</small><em data-don="talk"></em></label>
+          <label class="rq-tile" id="c-f6"><input type="checkbox" name="fmt" id="f6" value="Advisory"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Advisory</b><small>A few hours a month of ongoing advice</small><em data-don="advisory"></em></label>
+          <label class="rq-tile" id="c-f5"><input type="checkbox" name="fmt" id="f5" value="Mentorship"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Mentorship</b><small>4–6 sessions over about 3 months</small><em data-don="mentorship"></em></label>
+        </div></fieldset>
         <div class="row">
-          <div class="f"><label for="nm">Your name</label><input type="text" id="nm"></div>
-          <div class="f"><label for="rl">Your role</label><input type="text" id="rl"></div>
+          <div class="f"><label for="topic">In a few words</label><input type="text" id="topic" placeholder="e.g. Choosing a site for a new seaweed farm"></div>
+          <div class="f"><label for="len" id="len-l">Length</label><select id="len"><option>30 minutes</option><option selected>1 hour</option><option>90 minutes</option><option>Half a day</option></select></div>
         </div>
-        <div class="f"><label for="org">Organisation</label><input type="text" id="org" readonly></div>
-      </fieldset>
-      <fieldset>
-        <legend>What you'd like to discuss</legend>
-        <div class="f"><label for="topic">Topic</label><input type="text" id="topic" placeholder="e.g. Choosing a site for a new seaweed farm"></div>
-        <div class="f"><label for="goal">What you hope to get out of it</label><textarea id="goal" style="min-height:100px" placeholder="The decision you're making, and by when"></textarea><small>The expert sees this first. Be specific about the decision you're making.</small></div>
-        <div class="f"><label for="qs">Questions you'd like to cover</label><textarea id="qs" placeholder="One question per line"></textarea></div>
-        <div class="f"><span class="lab">Format</span><div class="chips" role="radiogroup" aria-label="Format">
-          <label class="chip"><input type="radio" name="fmt" id="f1" checked>Phone or video call</label>
-          <label class="chip"><input type="radio" name="fmt" id="f2">Written advice</label>
-          <label class="chip"><input type="radio" name="fmt" id="f3">Site visit</label>
-          <label class="chip"><input type="radio" name="fmt" id="f4">Talk or presentation</label>
-          <label class="chip"><input type="radio" name="fmt" id="f5">Mentoring</label>
-        </div></div>
-        <div class="f"><label for="bg">What you already know <span class="opt">(optional)</span></label><textarea id="bg" style="min-height:90px"></textarea></div>
-        <div class="row"><div class="f"><label for="att">Who will attend</label><input type="text" id="att"></div><div class="f"><label for="doc">Anything for the expert to read <span class="opt">(optional)</span></label><input type="file" id="doc" style="font-size:17px"></div></div>
-        <div class="f"><label for="len">Length</label><select id="len"><option>30 minutes</option><option selected>1 hour</option><option>90 minutes</option><option>Half a day</option></select></div>
-      </fieldset>
-      <fieldset>
-        <legend>Three times that suit you</legend>
-        <p class="hint" style="margin:0">The expert picks one, or suggests another time. You'll both get a calendar invite and a video link.</p>
-        <div class="times">
-          <div class="time"><span>1</span><input type="date" id="d1" aria-label="First date"><input type="time" id="t1" value="10:00" aria-label="First time"></div>
-          <div class="time"><span>2</span><input type="date" id="d2" aria-label="Second date"><input type="time" id="t2" value="14:30" aria-label="Second time"></div>
-          <div class="time"><span>3</span><input type="date" id="d3" aria-label="Third date"><input type="time" id="t3" value="11:00" aria-label="Third time"></div>
+      </section>
+      <section class="rq-s rq-s3" aria-labelledby="s3-h">
+        <div class="rq-h"><i aria-hidden="true">3</i><h2 id="s3-h">Your letter to <span class="xfirst"></span></h2></div>
+        <div class="rq-paper">
+          <div class="rq-ph-h"><span>To <b class="xname"></b></span><button type="button" class="hb sm rq-draft" id="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Write a first draft for me</button></div>
+          <label for="letter" class="vh">Your letter</label><textarea id="letter" class="rq-letter"></textarea>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>Your donation</legend>
-        <div class="pledge">
-          <div class="f"><label for="amt">Amount you'll donate</label><div class="money"><b>£</b><input type="number" id="amt" min="0" step="10" placeholder="0" inputmode="numeric"></div><small id="to"></small></div>
-          <div class="sugg"><span class="eyebrow">The expert suggests</span><b id="sug"></b><span id="sugk"></span></div>
+      </section>
+      <section class="rq-s rq-s4" aria-labelledby="s4-h">
+        <div class="rq-h"><i aria-hidden="true">4</i><h2 id="s4-h">When, and your donation</h2></div>
+        <div class="rq-when">
+          <div>
+            <h3>Three times that suit you</h3>
+            <div class="times">
+              <div class="time"><span>1</span><input type="date" id="d1" aria-label="First date"><input type="time" id="t1" value="10:00" aria-label="First time"></div>
+              <div class="time"><span>2</span><input type="date" id="d2" aria-label="Second date"><input type="time" id="t2" value="14:30" aria-label="Second time"></div>
+              <div class="time"><span>3</span><input type="date" id="d3" aria-label="Third date"><input type="time" id="t3" value="11:00" aria-label="Third time"></div>
+            </div>
+          </div>
+          <div>
+            <h3><label for="amt">Your donation<span id="amt-per"></span></label></h3>
+            <div class="money"><b>£</b><input type="number" id="amt" min="0" step="10" placeholder="0" inputmode="numeric"></div>
+            <small id="to"></small>
+            <div class="sugg"><span><span class="xfirst"></span> suggests</span><ul id="sug"></ul></div>
+          </div>
         </div>
-        <div class="note"><p>You pay the charity directly, on its own donation page, after the conversation. Nestorly never touches the money. The amount can't be negotiated: the expert simply accepts or declines.</p></div>
-      </fieldset>
-      <fieldset>
-        <legend>Optional extras</legend>
-        <label class="tick"><input type="checkbox" id="conf">Mark this request confidential. The expert must agree to keep it private before seeing the details.</label>
-        <label class="tick"><input type="checkbox" id="comp">Add our own compliance questions for the expert to answer.</label>
-        <label class="tick"><input type="checkbox" id="rec">Ask to record the call (only if the expert agrees).</label>
-      </fieldset>
-      <fieldset>
-        <legend>Our agreement</legend>
-        <label class="tick"><input type="checkbox" class="ag">We won't ask for inside information, or for anything the expert isn't free to share.</label>
-        <label class="tick"><input type="checkbox" class="ag">We'll respect the expert's right to decline a question or end the conversation.</label>
-        <label class="tick"><input type="checkbox" class="ag">Within 48 hours of the expert pressing Send, we'll donate the agreed amount directly to the charity or flag a problem.</label>
-        <label class="tick"><input type="checkbox" class="ag">We'll use the expert's contact details only for this engagement.</label>
-        <label class="tick"><input type="checkbox" class="ag">We won't record the conversation unless the expert agrees.</label>
-        <label class="tick"><input type="checkbox" class="ag">The expert is giving a personal view, not professional advice. Our decisions are our own responsibility.</label>
-      </fieldset>
-      <fieldset>
-        <legend>Your pledge</legend>
-        <p class="hint" style="margin:0">The last step. A named person signs on behalf of your organisation, and the expert sees this signed pledge with your request.</p>
+        <div class="note"><p>You donate to the charity directly, on its own donation page, after the conversation. GiveWise never touches the money. The amount can't be negotiated: the expert simply accepts or declines.</p></div>
+      </section>
+      <section class="rq-s rq-s5" aria-labelledby="s5-h">
+        <div class="rq-h"><i aria-hidden="true">5</i><h2 id="s5-h">Before you send</h2></div>
+        <details class="rq-more"><summary>More options</summary><div>
+          <div class="row"><div class="f"><label for="att">Who will attend</label><input type="text" id="att"></div><div class="f"><label for="doc">Anything for <span class="xfirst"></span> to read</label><input type="file" id="doc"></div></div>
+          <label class="tick"><input type="checkbox" id="conf">Mark this request confidential. The expert must agree to keep it private before seeing the details.</label>
+          <label class="tick"><input type="checkbox" id="comp">Add our own compliance questions for the expert to answer.</label>
+          <label class="tick"><input type="checkbox" id="rec">Ask to record the call (only if the expert agrees).</label>
+        </div></details>
+        <h3>Our agreement</h3>
+        <div class="rq-ags">
+          <label class="tick"><input type="checkbox" class="ag">We won't ask for inside information, or for anything the expert isn't free to share.</label>
+          <label class="tick"><input type="checkbox" class="ag">We'll respect the expert's right to decline a question or end the conversation.</label>
+          <label class="tick"><input type="checkbox" class="ag">Within 48 hours of the expert pressing Send, we'll donate the agreed amount directly to the charity or flag a problem.</label>
+          <label class="tick"><input type="checkbox" class="ag">We'll use the expert's contact details only for this engagement.</label>
+          <label class="tick"><input type="checkbox" class="ag">We won't record the conversation unless the expert agrees.</label>
+          <label class="tick"><input type="checkbox" class="ag">The expert is giving a personal view, not professional advice. Our decisions are our own responsibility.</label>
+        </div>
+        <h3>Your pledge</h3>
         <div class="row">
           <div class="f"><label for="pn">Your full name</label><input type="text" id="pn" autocomplete="name"></div>
           <div class="f"><label for="pt">Your job title</label><input type="text" id="pt" autocomplete="organization-title"></div>
         </div>
         <div class="signed"><span class="eyebrow">Your pledge</span><q id="ptext"></q></div>
-        <label class="tick"><input type="checkbox" id="psign">I sign this pledge</label>
-      </fieldset>
-      <p class="hint" id="err" role="alert" style="margin:0;color:#A3202F;font-weight:700" hidden></p>
-      <button type="submit" class="btn">Send request</button>
+        <label class="tick"><input type="checkbox" id="psign"><b>I sign this pledge</b></label>
+        <div class="rq-send">
+          <p class="fm-err" id="err" role="alert" hidden></p>
+          <button type="submit" class="hb">Send request</button>
+        </div>
+      </section>
     </form>
-    <aside class="side">
-      <div class="card">
-        <span class="eyebrow">Your request to</span>
-        <h3 id="xn"></h3>
-        <span class="meta" id="xr"></span>
-        <span class="meta" id="xc"></span>
+    <aside class="rq-side" aria-label="The expert">
+      <div class="rq-x">
+        <a class="rq-phl" id="xphl" href="find.html" tabindex="-1" aria-hidden="true"><span id="xph"></span></a>
+        <div class="rq-xb">
+          
+          <h2 class="rq-n"><a id="xn" href="find.html"></a></h2>
+          <span class="rq-r" id="xr"></span>
+          <span class="rq-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z" fill="currentColor"/></svg><span id="xc"></span></span>
+        </div>
       </div>
-      <div class="note"><p><b>What happens next</b></p><p>1 The expert accepts or declines. 2 You meet. 3 They press Send. 4 You donate on the charity's page and upload your receipt.</p></div>
+      <div class="rq-next">
+        <h2>What happens next</h2>
+        <ol><li>The expert accepts or declines.</li><li>You meet.</li><li>They press Send.</li><li>You donate on the charity's page and upload your receipt.</li></ol>
+      </div>
     </aside>
   </div>
-  <div class="card sent" id="sent" hidden>
-    <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#1F9D55" stroke="#141414" stroke-width="4"/><path d="M23 41l11 11 23-25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 class="sec">Request sent</h2>
+  <div class="fm-card sent" id="sent" hidden>
+    <svg class="fm-ok" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0F2A20"/><path d="M23 41l11 11 23-25" fill="none" stroke="#CDEBDC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Request sent</h2>
     <p class="lead" id="sentmsg"></p>
     <div id="sentpledge" style="width:100%;max-width:760px"></div>
-    <div class="acts"><a class="btn" id="todash" href="firm-dashboard.html">Go to my dashboard →</a></div>
+    <div class="acts"><a class="hb" id="todash" href="firm-dashboard.html">Go to my dashboard <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
+</div></section>
 </main>
 <footer id="site-foot"></footer>
 <script src="store.js"></script>
@@ -160,52 +293,97 @@ const qp=new URLSearchParams(location.search);
 let x=DS.expert(qp.get('expert'));
 if(!x){ let i=0; try{ i=+(sessionStorage.getItem('dapper-expert')||0); }catch(e){} x=DS.get().experts.filter(e=>e.status==='live')[i]||DS.get().experts[0]; }
 const fromQ=DS.get().questions.find(q=>q.id===qp.get('q'));
-$('who').textContent=me.name+', '+firm.name;
+
 $('nm').value=me.name; $('rl').value=me.title||''; $('org').value=firm.name;
+const first=String(x.n).replace(/^(The Hon\.|Dr|Sir|Dame|Prof\.?)\s+/,'').split(/\s+/)[0];
+document.querySelectorAll('.xfirst').forEach(s=>s.textContent=first); document.querySelectorAll('.xname').forEach(s=>s.textContent=x.n);
 $('pn').value=me.name; $('pt').value=me.title||'';
 $('xn').textContent=x.n; $('xr').textContent=x.cur; $('xc').textContent='Supports: '+x.ch;
-$('sug').textContent=x.don; $('sugk').textContent=x.donk;
+// the summary card (6 Dec): portrait and name open the expert's full profile
+const xp='expert.html?id='+encodeURIComponent(x.id); $('xn').href=xp; $('xphl').href=xp; $('xph').innerHTML=NCard.photo(x,'rq-ph');
+// formats (6 Dec 2026): tick as many as you need. Each tick that matches one of the expert's offers shows its suggested donation;
+// the length choices follow the format when only one is ticked
+const FMT_OFFER={f1:'call',f4:'talk',f6:'advisory',f5:'mentorship'};
+const PER={advisory:'per month',mentorship:'per programme'};
+const LENS={advisory:['3 months','6 months','12 months'],mentorship:['4 sessions over 3 months','6 sessions over 3 months','6 sessions over 6 months'],other:['30 minutes','1 hour','90 minutes','Half a day']};
+const offers=DS.offersOf(x), has=k=>offers.some(o=>o[0]===k);
+// Advisory and Mentorship appear only when the expert offers them
+$('c-f6').hidden=!has('advisory'); $('c-f5').hidden=!has('mentorship');
+document.querySelectorAll('[data-don]').forEach(em=>{ const k=em.dataset.don, o=k&&offers.find(v=>v[0]===k); em.textContent=o?'Suggested '+DS.donText(k,o[1]):''; });
+const ticked=()=>[...document.querySelectorAll('input[name=fmt]:checked')];
+const offerKeys=()=>ticked().map(f=>FMT_OFFER[f.id]).filter(k=>k&&has(k));
+const curOffer=()=>{ const t=ticked(); return t.length===1?FMT_OFFER[t[0].id]||null:null; };
+let lensFor=null;
+function onFmt(){ const ks=offerKeys(), k=curOffer();
+  const show=ks.length?ks:(has('call')?['call']:[]);
+  $('sug').innerHTML=show.map(k=>{ const o=offers.find(v=>v[0]===k); return '<li>'+esc(DS.offerName(k))+'<b>'+esc(DS.donText(k,o[1]))+'</b></li>'; }).join('')||'<li>'+esc(x.don)+'</li>';
+  $('amt-per').textContent=PER[k]?' '+PER[k]:'';
+  const L=k==='advisory'||k==='mentorship'?k:'other';
+  if(L!==lensFor){ lensFor=L; $('len-l').textContent=L==='advisory'?'Length of the advisory':L==='mentorship'?'Length of the programme':'Length';
+    $('len').innerHTML=LENS[L].map((t,i)=>'<option'+((L==='other'?t==='1 hour':i===0)?' selected':'')+'>'+t+'</option>').join(''); }
+  if(typeof showP==='function') showP(); }
+document.querySelectorAll('input[name=fmt]').forEach(r=>r.addEventListener('change',onFmt));
+// ?offer= from the profile's offer buttons ticks that format instead of a call
+(function(){ const want=qp.get('offer'), id=Object.keys(FMT_OFFER).find(k=>FMT_OFFER[k]===want); if(id&&!$(id).closest('[hidden]')){ $('f1').checked=false; $(id).checked=true; } })();
 $('to').textContent='100% goes to '+x.ch+'.';
-if(fromQ){ $('topic').value=fromQ.title; $('goal').value=fromQ.desc; }
+if(fromQ){ $('topic').value=fromQ.title; }
+// the letter (6 Dec 2026): ideas for what to say sit in the empty box; "Write a first draft for me" builds one from the answers above
+$('letter').placeholder='Some ideas for what to say:\n\n•  Who you are and what your organisation does\n•  What you\'re deciding, and by when\n•  Why you\'d like '+first+'\'s view in particular\n•  Two or three questions you\'d like to cover\n•  What a good outcome would look like for you';
+const FMTS={f1:'a call',f2:'some written advice',f3:'a site visit',f4:'a talk',f6:'some ongoing advice',f5:'a mentorship'};
+const andList=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const low=t=>t?t.charAt(0).toLowerCase()+t.slice(1):t, dot=t=>/[.!?]$/.test(t)?t:t+'.';
+function draft(){
+  const nm=$('nm').value.trim()||me.name, rl=$('rl').value.trim(), meT=$('me').value.trim(), usT=$('us').value.trim(), tp=$('topic').value.trim();
+  const what=andList(ticked().map(f=>FMTS[f.id]))||'a conversation';
+  const why=NCard.senior(x).replace(/^Former\s+/i,'')+(x.spec&&x.spec.length?', and your work on '+low(x.spec[0]):'');
+  return ['Dear '+first+',',
+    'I\'m '+nm+(rl?', '+rl:'')+' at '+firm.name+'.'+(meT?' '+dot(meT):''),
+    usT?dot(usT):'[A sentence or two on what '+firm.name+' does.]',
+    'I\'m writing to ask for '+what+(tp?' about '+low(tp):'')+'. '+(fromQ&&fromQ.desc?dot(fromQ.desc):'[What you\'re deciding, and by when.]'),
+    'I\'ve asked you in particular because of your time as '+why+'. [What you\'d most like '+first+'\'s view on.]',
+    'The questions I\'d most like to cover are:\n1. [First question]\n2. [Second question]\n3. [Third question]',
+    'Thank you for considering it. If you can help, our donation will go to '+x.ch+'.',
+    'Best wishes,\n'+nm].join('\n\n'); }
+// the letter box grows with the letter, so the whole draft is in view
+const grow=()=>{ const t=$('letter'); t.style.height='auto'; t.style.height=Math.max(360,t.scrollHeight+4)+'px'; };
+$('letter').addEventListener('input',grow);
+$('draft').onclick=()=>{ const t=$('letter');
+  if(t.value.trim()&&!confirm('Replace what you\'ve written with a new draft?')) return;
+  t.value=draft(); grow(); t.focus(); const k=t.value.indexOf('['); if(k>=0) t.setSelectionRange(k,t.value.indexOf(']',k)+1); };
 // three times next week, on the hour
 const t0=new Date(); t0.setHours(0,0,0,0); const ymd=d=>{ const z=new Date(t0.getTime()+d*86400000); return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0'); };
 $('d1').value=ymd(7); $('d2').value=ymd(8); $('d3').value=ymd(10);
-$('sample').onclick=()=>{ const sp=(x.spec&&x.spec[0]||x.ind[0]||'your field').toLowerCase();
-  if(!$('topic').value) $('topic').value='Advice on '+sp;
-  if(!$('goal').value) $('goal').value='We are deciding by the end of the quarter whether to invest in '+sp+', and want a practitioner\'s honest view before we commit.';
-  $('qs').value=['What do newcomers usually underestimate?','What would a realistic first year look like?','Who should we talk to next?'].map((q,i)=>(i+1)+'. '+q).join('\n');
-  $('bg').value='We have read the main industry reports but have not spoken to anyone working in it yet.';
-  $('att').value=me.name+(me.title?' ('+me.title+')':'');
-  const m=String(x.don).match(/\d[\d,]*/); $('amt').value=m?m[0].replace(/,/g,''):300;
-  document.querySelectorAll('.ag').forEach(a=>a.checked=true); $('psign').checked=true; showP(); $('topic').focus(); };
 // the pledge sentence fills in as the firm types
-const P=()=>({name:$('pn').value.trim()||'[full name]',title:$('pt').value.trim()||'[job title]',company:firm.name,amount:+$('amt').value||0,charity:x.ch});
-const showP=()=>{ const p=P(); $('ptext').textContent=DapperFirm.pledgeText(p).replace('£0 ','£[amount] '); };
-['pn','pt','amt'].forEach(id=>$(id).addEventListener('input',showP)); showP();
+const P=()=>({name:$('pn').value.trim()||'[full name]',title:$('pt').value.trim()||'[job title]',company:firm.name,amount:+$('amt').value||0,charity:x.ch,per:PER[curOffer()]||''});
+var showP=()=>{ const p=P(); $('ptext').textContent=DapperFirm.pledgeText(p).replace('£0 ','£[amount] '); };
+['pn','pt','amt'].forEach(id=>$(id).addEventListener('input',showP)); onFmt(); showP();
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const amt=+$('amt').value, ags=[...document.querySelectorAll('.ag')];
   const times=[1,2,3].map(i=>$('d'+i).value?new Date($('d'+i).value+'T'+($('t'+i).value||'10:00')).toISOString():null).filter(Boolean);
   let msg='';
-  if(!$('topic').value.trim()||!$('goal').value.trim()) msg='Please add a topic and what you hope to get out of it.';
+  const lt=$('letter').value.trim();
+  if(!ticked().length) msg='Please tick at least one thing you\'d like.';
+  else if(!$('topic').value.trim()) msg='Please add a few words on what you\'d like.';
+  else if(lt.length<80) msg='Please write your letter to '+first+'. "Write a first draft for me" gives you a start.';
+  else if(/\[[^\]]*\]/.test(lt)) msg='Please fill in the parts of your letter in [square brackets].';
   else if(!times.length) msg='Please suggest at least one time.';
   else if(!amt) msg='Please enter the amount you\'ll donate.';
   else if(!ags.every(a=>a.checked)) msg='Please tick all six points in "Our agreement".';
   else if(!$('pn').value.trim()||!$('pt').value.trim()) msg='Please type your full name and job title to sign the pledge.';
   else if(!$('psign').checked) msg='Please tick "I sign this pledge".';
   $('err').textContent=msg; $('err').hidden=!msg; if(msg){ $('err').scrollIntoView({block:'center'}); return; }
-  const fmt=document.querySelector('input[name=fmt]:checked'), pl=Object.assign(P(),{at:new Date().toISOString()});
+  const pl=Object.assign(P(),{at:new Date().toISOString()});
   const id=DS.update(s=>{ const rid='r'+(++s.seq);
-    s.requests.push({id:rid,firmId:firm.id,expertId:x.id,state:'sent',created:new Date().toISOString(),topic:$('topic').value.trim(),goal:$('goal').value.trim(),
-      questions:$('qs').value.split('\n').map(q=>q.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean),fmt:fmt?fmt.parentElement.textContent.trim():'Phone or video call',length:$('len').value,
-      times,amount:amt,pledge:pl,conf:$('conf').checked,attendees:$('att').value.trim(),known:$('bg').value.trim(),docs:$('doc').files[0]?$('doc').files[0].name:'',
+    s.requests.push({id:rid,firmId:firm.id,expertId:x.id,state:'sent',created:new Date().toISOString(),topic:$('topic').value.trim(),letter:lt,aboutMe:$('me').value.trim(),aboutOrg:$('us').value.trim(),goal:'',questions:[],fmt:ticked().map(f=>f.value).join(', '),length:$('len').value,
+      times,amount:amt,pledge:pl,conf:$('conf').checked,attendees:$('att').value.trim(),known:'',docs:$('doc').files[0]?$('doc').files[0].name:'',
       compliance:$('comp').checked,record:$('rec').checked,fromQuestion:fromQ?fromQ.id:null,messages:[],meeting:null,donation:{stage:1},declined:null});
     return rid; });
   DS.alertExpert(x.id,'request','New request from '+firm.name+': '+$('topic').value.trim(),'expert-dashboard.html#request-'+id);
-  $('sentmsg').textContent='We\'ve sent your request to '+x.n+', with a pledged donation of £'+amt.toLocaleString('en-GB')+' to '+x.ch+'. We\'ll let you know when they reply.';
-  $('sentpledge').innerHTML=DapperFirm.signedBlock(Object.assign({},pl,{at:DS.when(pl.at)}));
+  $('sentmsg').textContent='We\'ve sent your letter to '+x.n+', with a pledged donation of £'+amt.toLocaleString('en-GB')+(pl.per?' '+pl.per:'')+' to '+x.ch+'. We\'ll let you know when they reply.';
+  $('sentpledge').innerHTML=DapperFirm.letter(DS.get().requests.find(r=>r.id===id),x,firm)+'<div style="height:18px"></div>'+DapperFirm.signedBlock(Object.assign({},pl,{at:DS.when(pl.at)}));
   $('todash').href='firm-dashboard.html#request-'+id;
-  document.querySelector('.layout').hidden=true; $('sample').hidden=true; $('sent').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelector('.layout').hidden=true; $('sent').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
 });
 </script>
 </body></html>

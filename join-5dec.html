@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="GiveWise: Specialise for charity">
+<meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/join.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GiveWise: Specialise for charity">
+<meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
+<meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<title>Join as an expert · GiveWise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero{background:var(--navy);color:var(--white);overflow:hidden}
+.hero + .pwave{display:none} /* straight edges, like the homepage */
+.hero .inner{padding-block:72px 40px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.hero h1{color:var(--white)}
+.hero p{margin:0;font-size:23px;max-width:46ch}
+.hero .btn{background:var(--cobalt);color:var(--white)}
+/* every industry: A to Z fields drifting in two rows */
+.az{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.az-lab{font-family:var(--ui);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.az-lab b{background:var(--sun);color:var(--navy);border:2px solid var(--ink);border-radius:8px;padding:2px 10px;margin-left:6px;box-shadow:3px 3px 0 var(--ink)}
+.az-win{width:100vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.az-row{display:flex;gap:12px;width:max-content;padding-block:4px}
+.az-row span{font-family:var(--ui);font-weight:700;font-size:19px;background:var(--white);color:var(--navy);border:2px solid var(--ink);border-radius:999px;padding:7px 16px;white-space:nowrap}
+.az-row span i{font-style:normal;font-family:var(--head);color:inherit;margin-right:6px}
+/* chips in the illustration palette, in rotation; navy or cream text, whichever reads best on the fill (19px bold, so emerald + navy at 4.3:1 passes as large text) */
+.az-row span:nth-child(6n+1){background:#F7C21A;color:#14254F}
+.az-row span:nth-child(6n+2){background:#1F9D55;color:#14254F}
+.az-row span:nth-child(6n+3){background:#E09A3A;color:#14254F}
+.az-row span:nth-child(6n+4){background:#9B1236;color:#F5F0E6}
+.az-row span:nth-child(6n+5){background:#2251FF;color:#F5F0E6}
+.az-row span:nth-child(6n){background:#F5F0E6;color:#14254F}
+.az-row span{border-color:#141414}
+/* headline (2 Nov): two lines, cream then sun yellow */
+.hero h1.jhead .l1,.hero h1.jhead .l2{display:block}
+.hero h1.jhead .l1{color:#F5F0E6}
+.hero h1.jhead .l2{color:#F7C21A}
+@media (max-width:600px){.hero h1.jhead{font-size:min(7.8vw,40px);max-width:calc(100vw - 32px)}} /* each line fits a 375px phone */
+.az-row.a{animation:azl 80s linear infinite}
+.az-row.b{animation:azr 90s linear infinite}
+@keyframes azl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes azr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.az-row{animation:none!important;flex-wrap:wrap;width:auto;justify-content:center}.az-row span[aria-hidden]{display:none}.az-win{width:auto;-webkit-mask-image:none;mask-image:none}}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.three .card{display:flex;flex-direction:column;gap:10px;padding:28px}
+.three .card.c1{background:var(--sun);color:var(--navy)}
+.three .card.c2{background:var(--cobalt);color:var(--white)}
+.three .card.c3{background:var(--burgundy);color:var(--paper)}
+.three b{font-family:var(--ui);font-size:22px}
+.three p{margin:0;font-size:18px}
+
+/* example: two equal boxes */
+.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:stretch}
+.exbox{display:flex;flex-direction:column;gap:12px;min-width:0}
+.extag{align-self:flex-start;font-family:var(--ui);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;background:var(--white);color:var(--navy);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;box-shadow:3px 3px 0 var(--ink)}
+.exframe{height:560px;background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);color:var(--navy)}
+.scard{padding:30px 30px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.srow{display:flex;gap:18px;align-items:center}
+.sav{width:96px;height:96px;border-radius:50%;background:#E9E4D8;border:3px solid var(--ink);display:grid;place-items:end center;overflow:hidden;flex:none}
+.sav svg{width:78px;height:78px}
+.snm{display:block;font-family:var(--head);font-size:32px;line-height:1.08}
+.srl{display:block;font-weight:700;font-size:20px;margin-top:4px}
+.smt{color:var(--muted);font-size:18px}
+.sch{font-family:var(--ui);font-weight:600;font-size:17px;border-top:2px solid var(--soft);padding-top:12px;margin-top:6px}
+.sbtn{align-self:flex-start;margin-top:10px}
+/* scrollable full profile; the scrollbar shows when the mouse is over it */
+.fullp{overflow-y:auto;padding:26px 28px;scrollbar-width:none;overscroll-behavior:contain}
+.fullp::-webkit-scrollbar{width:0}
+.fullp:hover,.fullp:focus{scrollbar-width:auto;scrollbar-color:var(--navy) var(--soft)}
+.fullp:hover::-webkit-scrollbar,.fullp:focus::-webkit-scrollbar{width:12px}
+.fullp::-webkit-scrollbar-thumb{background:var(--navy);border-radius:8px;border:3px solid var(--soft)}
+.fullp::-webkit-scrollbar-track{background:var(--soft);border-radius:8px}
+.fullp:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.fullp .ph{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.fullp .pic{width:84px;height:84px;border-radius:16px;border:3px solid var(--ink);background:#E9E4D8;display:grid;place-items:end center;overflow:hidden;flex:none}
+.fullp .pic svg{width:66px;height:66px}
+.fullp h3{margin:0;font-family:var(--head);font-weight:400;font-size:28px;line-height:1.1}
+.fullp .r{font-weight:700;font-size:18px;display:block}
+.fullp .m{color:var(--muted);font-size:16px;display:block}
+.fullp section{border-top:2px solid var(--navy);padding-top:14px;margin-top:18px}
+.fullp h4{margin:0 0 8px;font-family:var(--ui);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fullp p{margin:0;font-size:17px}
+.fullp .tags{display:flex;flex-wrap:wrap;gap:6px}
+.fullp .tags span{font-family:var(--ui);font-weight:600;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+.fullp .tags span.i{background:var(--ink);color:#fff}
+.fullp ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fullp ol b{font-family:var(--ui);display:block;font-size:17px}
+.fullp ol span{color:var(--muted);font-size:15px}
+.fullp .ch{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fullp .ch b{font-family:var(--ui);font-size:18px}
+.fullp .amt{font-family:var(--head);font-size:26px}
+.scrollhint{font-family:var(--ui);font-weight:600;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px}
+
+.end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.faq{display:flex;flex-direction:column;gap:12px}
+details{background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:18px 22px}
+summary{font-family:var(--ui);font-weight:700;font-size:20px;cursor:pointer}
+details p{margin:12px 0 0;max-width:70ch}
+@media (max-width:860px){.three,.exgrid{grid-template-columns:1fr}.exframe{height:auto}.fullp{height:520px}}
+
+/* ===== Join page (30 Oct): full-screen sections with snap scrolling, same system as the homepage ===== */
+:root{--topbar:86px;--cream:#F5F0E6}
+html{scroll-snap-type:y mandatory}
+#site-foot{scroll-snap-align:end}
+.apr{background:#F4B183} /* apricot, as on the homepage */
+@media (max-width:900px),(max-height:700px){html{scroll-snap-type:y proximity}}
+.snap{box-sizing:border-box;min-height:calc(100svh - var(--topbar));scroll-snap-align:start;scroll-margin-top:var(--topbar);display:flex;flex-direction:column;justify-content:center}
+.jsec{padding-block:56px}
+.jsec > .inner{width:100%;max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;gap:30px}
+.jsec .hd{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.15;text-transform:uppercase;color:var(--navy)}
+.navy{background:var(--navy);color:var(--paper)}
+.hero.snap .inner{padding-block:40px;width:100%;box-sizing:border-box} /* full width keeps the full-width chip rows from widening the hero on phones */
+/* See an example: frames sized to fit one screen */
+#example .hd{text-align:center}
+#example .exgrid{align-items:start}
+/* See an example (30 Oct): more room - two equal boxes across the full content width, each up to ~70% of the screen */
+#example{padding-block:36px}
+#example > .inner{max-width:1120px;gap:20px}
+#example .exgrid{gap:40px}
+#example .exframe{height:min(70svh,calc(100svh - var(--topbar) - 200px));min-height:420px}
+#example .scard{padding:32px;gap:14px;justify-content:flex-start}
+#example .srow{flex-direction:column;align-items:flex-start;gap:16px}
+#example .snm,#example .fullp h3{text-wrap:balance}
+#example .snm{font-size:30px;line-height:1.12}
+#example .srl{margin-top:6px}
+#example .sch{margin-top:8px;padding-top:14px}
+#example .fullp{padding:30px 32px}
+/* optional public total at the end of the full profile */
+.praised .pr-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.pr-amt{font-family:var(--ui);font-weight:700;font-size:18px}
+.pr-amt b{font-family:var(--head);font-weight:400;font-size:30px;color:#18743a;margin-right:4px}
+.tgl{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:600 16px/1.2 var(--ui);color:var(--navy);cursor:pointer}
+.tgl-track{position:relative;width:46px;height:26px;border-radius:999px;background:#C9C4BA;border:2px solid var(--ink);transition:background .2s ease;flex:none}
+.tgl-dot{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:transform .2s ease}
+.tgl[aria-checked="true"] .tgl-track{background:#1F9D55}
+.tgl[aria-checked="true"] .tgl-dot{transform:translateX(20px)}
+.tgl:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.pr-note{margin-top:8px!important;font-size:15px!important;color:var(--muted)}
+/* What you'll need (30 Oct): checklist left, flat-lay drawing right */
+.jsec > .inner.needgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.need-text{display:flex;flex-direction:column;gap:14px}
+.needsub{margin:0;font-family:var(--ui);font-weight:700;font-size:22px;color:var(--navy)}
+.needlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.needlist li{display:flex;align-items:center;gap:14px;font-family:var(--body);font-size:21px;line-height:1.35;color:var(--navy)}
+.needlist .ck{width:28px;height:28px;flex:none}
+.jsec > .inner.needgrid{row-gap:40px}
+.need-cta{grid-column:1/-1;justify-self:center}
+.needart{margin:0;justify-self:center;width:100%;max-width:440px}
+.needart img{display:block;width:100%;height:auto}
+/* Questions on navy: cream text, thin cream dividers, emerald +/- */
+#faq .hd{color:var(--cream)}
+#faq .faq{gap:0;border-top:1px solid rgba(245,240,230,.45)}
+#faq details{background:none;border:0;border-bottom:1px solid rgba(245,240,230,.45);border-radius:0;padding:18px 4px;color:var(--cream)}
+#faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--cream)}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font:700 22px/1 var(--ui)}
+#faq details[open] summary::after{content:"\2212"}
+#faq summary:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:6px}
+#faq details p{color:var(--cream)}
+/* Ready band: navy, handshake art left ~60%, words right (as the homepage join band) */
+.join{background:var(--navy);color:var(--cream);overflow:hidden}
+.jsec > .inner.jgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:center}
+.jtext{display:flex;flex-direction:column;align-items:flex-start;gap:28px;text-align:left}
+#ready .hd{color:var(--cream);font-size:clamp(30px,3.2vw,46px);max-width:16ch}
+.join p{margin:0;font-size:20px}
+.join .link2{color:var(--cream);font-weight:700;white-space:nowrap}
+.btn.lg{font-size:24px;padding:24px 44px;box-shadow:6px 6px 0 var(--ink)}
+.jart{position:relative;aspect-ratio:1200/896;width:100%;max-width:calc((100svh - var(--topbar) - 112px) * 1.34);justify-self:center}
+.jart picture,.jart .jimg{display:block;width:100%;height:auto}
+.jart .jimg{position:relative;z-index:1}
+.jdots,.jfront{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jdots{z-index:0}.jfront{z-index:2;pointer-events:none}
+.jpath{fill:none;stroke:#F7C21A;stroke-width:8;stroke-linecap:round;stroke-dasharray:0 16.54;stroke-dashoffset:0}
+.jlabel{position:absolute;z-index:3;right:23%;top:2.5%;text-align:right;font-family:var(--body);font-weight:600;font-size:clamp(12px,1.2vw,16px);line-height:1.2;color:var(--cream);white-space:nowrap}
+.jspark{transform-box:view-box;transform-origin:564px 372px}
+@media (prefers-reduced-motion:no-preference){
+  .jpath{animation:jdots var(--dur) linear infinite}
+  .jspark{animation:jspark 1.6s ease-in-out infinite}
+}
+@keyframes jdots{from{stroke-dashoffset:calc(var(--shift) * 1px)}to{stroke-dashoffset:0}}
+@keyframes jspark{0%,100%{opacity:.82;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
+/* Who it's for: intro left, three illustrated cards right */
+.jsec > .inner.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:56px;align-items:center}
+.who-intro{display:flex;flex-direction:column;gap:20px}
+.body{margin:0;font-family:var(--body);font-size:21px;line-height:1.6;color:var(--navy)}
+.wcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.wcard{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:20px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--navy)}
+.wcard picture{display:flex;justify-content:center;height:170px;margin-bottom:6px}
+.wcard img{height:170px;width:auto;max-width:100%;object-fit:contain}
+.wcard b{font-family:var(--ui);font-size:22px;line-height:1.2}
+.wcard p{margin:0;font-size:17px;line-height:1.5}
+/* Questions: navy, scrolls normally inside if taller than the screen */
+#faq{scroll-snap-align:start;scroll-margin-top:var(--topbar);padding-block:56px 90px}
+#faq > .inner{max-width:1180px;margin-inline:auto;display:flex;flex-direction:column;gap:36px}
+#faq .hd{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.15;text-transform:uppercase;color:var(--cream)}
+/* Questions left (~60%), thinking figure right (~40%), staying in view while the list scrolls; it comes first in the code so it fades in straight after the heading */
+.faqgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"list art";gap:48px;align-items:start}
+.faqgrid > .faq{grid-area:list}
+.faqart{grid-area:art;margin:0;position:sticky;top:calc(var(--topbar) + 32px);justify-self:center;width:100%;max-width:380px}
+.faqart img{display:block;width:100%;height:auto}
+@media (max-width:900px){
+  .faqgrid{grid-template-columns:1fr;grid-template-areas:"art" "list";gap:24px}
+  .faqart{position:static;max-width:220px}
+}
+/* play-once fade-ins: heading, then text line by line, then the visual with a small rise */
+.seq-ready [data-seq="h"],.seq-ready [data-seq="t"] .w{opacity:0;transition:opacity .35s ease}
+.seq-ready [data-seq="v"]{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.seq-ready .on{opacity:1!important;transform:none!important}
+@media (max-width:900px){
+  .jsec > .inner.who,.jsec > .inner.jgrid{grid-template-columns:1fr;gap:32px}
+  .wcards{grid-template-columns:1fr;gap:20px}
+  #example .exframe{height:auto}
+  #example .fullp{height:480px}
+  .jsec > .inner.needgrid{grid-template-columns:1fr;gap:28px}
+  .needart{max-width:320px}
+}
+</style>
+</head><body>
+<header id="site-head"></header>
+<section class="snap hero gut" id="top" aria-label="Join as an expert"><div class="inner">
+  <h1 class="page jhead" data-seq="h"><span class="l1">Let firms find you</span> <span class="l2">Let charities thank you</span></h1>
+  <a class="btn" href="create-profile.html" data-seq="v">Start your profile →</a>
+  <div class="az" data-seq="v" aria-label="Experts in every industry, from A to Z">
+    <div class="az-win"><div class="az-row a" id="azA"></div></div>
+    <div class="az-win"><div class="az-row b" id="azB"></div></div>
+  </div>
+</div></section>
+<section class="snap jsec apr gut" id="who" aria-labelledby="who-h"><div class="inner who">
+  <div class="who-intro">
+    <h2 class="hd" id="who-h" data-seq="h">Who it's for</h2>
+    <p class="body" data-seq="t">Anyone with deep knowledge in any field: still working, retired or a specialist.</p>
+  </div>
+  <ul class="wcards">
+      <li class="wcard" data-seq="v"><picture><source srcset="images/who-working.webp" type="image/webp"><img src="images/who-working.png" alt="A person in a cobalt blazer walking with a laptop bag" loading="lazy" decoding="async"></picture><b>Still working</b><p>Senior people with deep knowledge who want their spare hours to do some good.</p></li>
+      <li class="wcard" data-seq="v"><picture><source srcset="images/who-retired.webp" type="image/webp"><img src="images/who-retired.png" alt="A person in a mustard cardigan watering a potted plant" loading="lazy" decoding="async"></picture><b>Retired</b><p>Decades of experience that firms still need, and a cause you care about.</p></li>
+      <li class="wcard" data-seq="v"><picture><source srcset="images/who-specialist.webp" type="image/webp"><img src="images/who-specialist.png" alt="A beekeeper in a green jacket holding a honeycomb frame" loading="lazy" decoding="async"></picture><b>Specialists</b><p>Farmers, engineers, clinicians, founders: anyone who knows a field inside out.</p></li>
+  </ul>
+</div></section>
+<div class="owl-div"></div>
+
+<section class="snap jsec apr gut" id="how" aria-labelledby="how-h">
+  <div class="inner hiw">
+    <h2 class="hd" id="how-h">How firms find you</h2>
+    <ol class="hiw-cols">
+      <li class="hiw-col">
+        <div class="hiw-box"><span class="wi"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="#141414"/><circle cx="24" cy="18" r="6" fill="#fff"/><path d="M14 34c1-6 5-9 10-9s9 3 10 9z" fill="#fff"/></svg></span><b>Make your profile</b></div>
+        <p class="hiw-text">Your career, your expertise and the charity you'll support.</p>
+      </li>
+      <li class="hiw-col">
+        <span class="hiw-sep" aria-hidden="true"></span>
+        <div class="hiw-box"><span class="wi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#141414" stroke-width="6"/><path d="M30 30l12 12" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg></span><b>Firms find you</b></div>
+        <p class="hiw-text"><span class="hiw-line" aria-hidden="true"></span>Organisations search by field and open your profile, and you can raise your hand on their open questions.</p>
+      </li>
+      <li class="hiw-col">
+        <span class="hiw-sep" aria-hidden="true"></span>
+        <div class="hiw-box"><span class="wi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#141414"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>You decide</b></div>
+        <p class="hiw-text"><span class="hiw-line" aria-hidden="true"></span>If they think you're a match, they send a request with a pledged donation, and you choose whether to meet.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<div class="owl-div"></div>
+
+<section class="snap jsec apr gut" id="need" aria-labelledby="need-h"><div class="inner needgrid">
+  <div class="need-text">
+    <h2 class="hd" id="need-h" data-seq="h">What you'll need</h2>
+    <p class="needsub" data-seq="t">About 10 minutes</p>
+    <ul class="needlist">
+      <li data-seq="t"><svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#18743a" stroke="#141414" stroke-width="2.5"/><path d="M8.5 14.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your CV or career details</span></li>
+      <li data-seq="t"><svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#18743a" stroke="#141414" stroke-width="2.5"/><path d="M8.5 14.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A clear photo of you</span></li>
+      <li data-seq="t"><svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#18743a" stroke="#141414" stroke-width="2.5"/><path d="M8.5 14.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The charity you'd like to support</span></li>
+      <li data-seq="t"><svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="#18743a" stroke="#141414" stroke-width="2.5"/><path d="M8.5 14.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LinkedIn (optional)</span></li>
+    </ul>
+  </div>
+  <figure class="needart" data-seq="v"><picture><source srcset="images/needs.webp" type="image/webp"><img src="images/needs.png" width="1044" height="1034" alt="A flat lay: a CV with a paperclip, a pen, a coffee, a wrapped gift and a hand holding a photo" loading="lazy" decoding="async"></picture></figure>
+  <a class="btn lg need-cta" href="create-profile.html" data-seq="v">Start your profile <span class="arr">→</span></a>
+</div></section>
+<div class="owl-div"></div>
+
+<section class="snap jsec apr gut" id="example" aria-labelledby="ex-h"><div class="inner">
+  <h2 class="hd" id="ex-h" data-seq="h">See an example</h2>
+  <div class="exgrid">
+    <div class="exbox" data-seq="v">
+      <span class="extag">How firms see you in search</span>
+      <article class="exframe scard" data-enlarge role="button" tabindex="0" aria-haspopup="dialog" aria-label="Enlarge: how firms see you in search">
+          <div class="srow"><span class="sav"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M6 60c0-15 11-23 24-23s24 8 24 23z" fill="#141414"/></svg></span><div><span class="snm">The Hon. Inglebert Montgomery-Smythe</span><span class="srl">Founder, Broom Bay Seaweed</span></div></div>
+          <span class="smt">Based in Ullapool, Scotland · 27 years' experience</span>
+          <span class="smt">Food, Agriculture &amp; Fisheries · Environment &amp; Sustainability</span>
+          <span class="smt">Seaweed farming, marine licensing, aquaculture, coastal communities</span>
+          <span class="sch">Supports: Loch Broom Lifeboat Fund</span>
+          <span class="sbtn btn sm" aria-hidden="true">Request a conversation</span>
+        </article>
+    </div>
+    <div class="exbox" data-seq="v">
+      <span class="extag">The full profile</span>
+      <article class="exframe fullp" data-enlarge="scroll" tabindex="0" aria-haspopup="dialog" aria-label="Full example profile, scrollable. Press Enter to enlarge">
+          <div class="ph"><span class="pic"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M6 60c0-15 11-23 24-23s24 8 24 23z" fill="#141414"/></svg></span><div><h3>The Hon. Inglebert Montgomery-Smythe</h3><span class="r">Founder, Broom Bay Seaweed</span><span class="m">Based in Ullapool, Scotland · 27 years' experience</span></div></div>
+          <section><h4>Industries and specialities</h4><div class="tags"><span class="i">Food, Agriculture &amp; Fisheries</span><span class="i">Environment &amp; Sustainability</span><span>Seaweed farming</span><span>Marine licensing</span><span>Aquaculture</span><span>Coastal communities</span></div></section>
+          <section><h4>About</h4><p>I spent ten years as a site manager at Summer Isles Salmon, where I learned how marine licensing, water quality and coastal communities really work. Before that, five years as a deckhand and then mate on fisheries survey vessels taught me to read the sea and the weather. In 2012 I founded Broom Bay Seaweed, growing sugar kelp and dulse on longlines in Loch Broom; it now supplies food, cosmetics and fertiliser makers across the UK. Together, that gives me a rare view of seaweed from the water, the regulator's desk and the buyer's side.</p></section>
+          <section><h4>Career</h4><ol><li><b>Founder, Broom Bay Seaweed</b><span>2012 – now · 14 years</span><p>Sugar kelp and dulse on longlines in Loch Broom; supplies food, cosmetics and fertiliser makers.</p></li><li><b>Site manager, Summer Isles Salmon</b><span>2002 – 2012 · 10 years</span><p>Daily operations, marine licensing, water quality, community relations.</p></li><li><b>Deckhand, then mate, fisheries survey vessels</b><span>1997 – 2002 · 5 years</span><p>Survey work at sea.</p></li></ol></section>
+          <section><h4>Education</h4><p>BSc Marine Biology, University of Aberdeen</p></section>
+          <section><h4>Languages</h4><p>English, Scottish Gaelic</p></section>
+          <section><h4>Chosen charity</h4><div class="ch"><b>Loch Broom Lifeboat Fund</b><p>Funds the volunteer lifeboat crew serving Loch Broom and the Summer Isles.</p><p><i>"The crew came out for our boat in a winter gale in 2004. I've supported them ever since."</i></p></div></section>
+          <section><h4>Suggested donation</h4><span class="amt">£250–£400</span><p>Per hour for calls · 100% goes to Loch Broom Lifeboat Fund</p></section>
+          <section class="praised"><h4>Total raised (optional)</h4><div class="pr-row"><span class="pr-amt"><b>£4,500</b> raised so far</span><button type="button" class="tgl" role="switch" aria-checked="false"><span class="tgl-track" aria-hidden="true"><span class="tgl-dot"></span></span>Show on my profile</button></div><p class="pr-note">Optional. Off by default; only you see your total unless you turn this on.</p></section>
+        </article>
+    </div>
+  </div>
+</div></section>
+<section class="snap jsec gut join" id="ready" aria-labelledby="ready-h">
+  <div class="inner jgrid">
+    <div class="jart">
+      <svg class="jdots" viewBox="0 0 1200 896" aria-hidden="true">
+        <path class="jpath" style="--shift:810.46;--dur:6.0s" d="M505.0 497.0 C508.4 497.7 519.4 499.5 525.2 501.4 C531.0 503.3 534.6 506.6 539.6 508.5 C544.6 510.4 549.8 511.5 555.0 512.5 C560.2 513.5 565.7 514.3 571.0 514.5 C576.3 514.7 581.8 514.4 587.0 513.5 C592.2 512.6 597.5 511.3 602.5 509.4 C607.5 507.5 612.3 505.0 616.8 502.1 C621.3 499.2 625.6 495.7 629.6 492.0 C633.6 488.3 637.3 484.1 640.5 479.7 C643.7 475.3 646.4 470.7 649.0 465.9 C651.6 461.1 653.9 456.2 655.9 451.1 C657.9 446.0 660.1 447.2 660.8 435.4 C661.5 423.5 660.2 398.1 660.0 380.0 C659.8 361.9 660.0 338.0 659.7 326.5 C659.4 315.0 658.5 316.2 658.0 310.8 C657.5 305.4 656.8 299.8 656.4 294.2 C656.0 288.6 655.6 282.9 655.4 277.2 C655.2 271.5 655.2 265.8 655.2 260.2 C655.2 254.5 655.3 249.0 655.5 243.3 C655.7 237.6 656.1 231.9 656.6 226.2 C657.1 220.5 657.7 214.9 658.6 209.2 C659.5 203.5 660.5 197.7 661.9 192.1 C663.3 186.5 664.9 181.1 666.8 175.7 C668.6 170.3 670.5 164.7 673.0 159.5 C675.5 154.3 678.4 149.3 681.5 144.5 C684.6 139.7 687.9 134.8 691.5 130.5 C695.1 126.2 698.8 122.2 702.9 118.4 C707.0 114.7 711.6 111.1 716.2 108.0 C720.8 104.9 725.6 102.2 730.5 99.9 C735.4 97.6 740.6 95.6 745.8 94.1 C751.0 92.5 756.2 91.3 761.6 90.6 C767.0 89.9 772.6 89.7 778.0 89.7 C783.4 89.7 788.7 89.9 794.0 90.7 C799.3 91.5 804.5 92.8 809.7 94.3 C814.9 95.8 820.2 97.6 825.1 99.8 C830.0 102.0 834.6 104.6 839.1 107.3 C843.6 110.0 847.7 112.9 851.9 116.2 C856.1 119.5 860.2 123.5 864.1 127.2 C868.0 130.9 871.4 134.6 875.1 138.2 C878.8 141.8 882.5 145.4 886.5 148.7 C890.5 152.0 894.8 155.2 899.3 157.8 C903.8 160.4 908.5 162.7 913.3 164.4 C918.1 166.1 922.4 166.2 927.9 167.8 C933.4 169.4 943.0 173.0 946.0 174.0"/>
+        <path class="jpath" style="--shift:347.34;--dur:2.57s" d="M458.0 262.0 C459.8 259.2 465.5 250.4 468.5 245.3 C471.5 240.2 473.1 235.9 476.0 231.3 C478.9 226.7 482.4 222.0 485.9 217.6 C489.4 213.2 493.1 209.1 497.0 205.1 C500.9 201.1 505.2 197.1 509.5 193.4 C513.8 189.8 518.2 186.4 522.9 183.2 C527.6 180.0 532.8 176.9 537.9 174.3 C543.0 171.7 548.1 169.7 553.4 167.8 C558.7 165.9 564.3 164.0 569.9 162.8 C575.5 161.6 581.2 160.7 586.9 160.6 C592.6 160.5 598.3 161.1 603.9 162.0 C609.5 162.9 615.0 164.3 620.4 166.2 C625.8 168.1 631.0 170.5 636.0 173.2 C641.0 175.9 646.0 179.2 650.3 182.4 C654.6 185.6 658.0 188.6 661.9 192.1 C665.8 195.6 670.1 199.6 673.9 203.7 C677.7 207.8 681.3 212.2 684.7 216.6 C688.1 221.0 691.1 225.4 694.2 229.9 C697.3 234.4 700.4 238.9 703.5 243.4 C706.6 247.9 709.5 252.5 712.6 256.9 C715.7 261.3 720.4 267.8 722.0 270.0"/>
+      </svg>
+      <picture>
+        <source srcset="images/handshake.webp" type="image/webp">
+        <img class="jimg" src="images/handshake.png" width="1200" height="896" loading="lazy" decoding="async" alt="Two people shake hands. A dotted yellow path loops from their hands to a small community hall with a yellow flag and an open door: their chosen charity.">
+      </picture>
+      <svg class="jfront" viewBox="0 0 1200 896" aria-hidden="true">
+        <g class="jflag"><path d="M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"><animate attributeName="d" dur="2.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z;M1010 33 C1021 37 1033 28 1046 35 C1050 37 1054 34 1058 37 L1046 49 L1058 62 C1048 59 1035 64 1024 59 C1018 56 1013 59 1010 60 Z;M1010 33 C1023 31 1032 34 1046 31 C1050 30 1054 31 1058 32 L1044 46 L1058 59 C1047 61 1037 57 1024 61 C1017 63 1013 60 1010 60 Z;M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z"/></path><path d="M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z" fill="#F7C21A" stroke="#141414" stroke-width="2.6" stroke-linejoin="round"><animate attributeName="d" dur="2.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z;M1010 33 C1021 37 1033 28 1046 35 C1050 37 1054 34 1058 37 L1046 49 L1058 62 C1048 59 1035 64 1024 59 C1018 56 1013 59 1010 60 Z;M1010 33 C1023 31 1032 34 1046 31 C1050 30 1054 31 1058 32 L1044 46 L1058 59 C1047 61 1037 57 1024 61 C1017 63 1013 60 1010 60 Z;M1010 33 C1022 29 1034 38 1046 33 C1050 32 1054 32 1058 34 L1045 47 L1058 60 C1048 63 1036 55 1024 60 C1018 62 1013 61 1010 60 Z"/></path></g>
+        <g class="jspark"><line x1="563.8" y1="316.0" x2="564.6" y2="346.0" stroke="#F7C21A" stroke-width="6" stroke-linecap="round"/><line x1="600.6" y1="325.7" x2="583.7" y2="351.8" stroke="#F7C21A" stroke-width="6" stroke-linecap="round"/><line x1="527.8" y1="328.1" x2="544.4" y2="353.4" stroke="#F7C21A" stroke-width="6" stroke-linecap="round"/></g>
+      </svg>
+      <span class="jlabel" aria-hidden="true">Your chosen charity</span>
+    </div>
+    <div class="jtext">
+      <h2 class="hd" id="ready-h" data-seq="h">Ready to put your knowledge to good use?</h2>
+      <a class="btn lg" href="create-profile.html" data-seq="v">Start your profile <span class="arr">→</span></a>
+      <p data-seq="t">Already have a profile? <a class="link2" href="signin.html">Sign in</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="jsec navy gut" id="faq" aria-labelledby="faq-h"><div class="inner">
+  <h2 class="hd" id="faq-h" data-seq="h">Questions</h2>
+  <div class="faqgrid">
+    <figure class="faqart" data-seq="v"><picture><source srcset="images/faq.webp" type="image/webp"><img src="images/faq.png" width="771" height="972" alt="A person in an emerald armchair holding a mug, with a question mark in a speech bubble" loading="lazy" decoding="async"></picture></figure>
+    <div class="faq" data-seq="v">
+    <details><summary>Do I pay tax on this?</summary><p>Because you choose the charity, HMRC could treat a donation as your income. Casual income under £1,000 a year is tax-free. We explain this during sign-up, and you tick to say you've read it.</p></details>
+    <details><summary>Does it cost anything to join?</summary><p>No. Joining is free, and firms pay nothing to GiveWise. The only money that moves is the firm's donation to your charity.</p></details>
+    <details><summary>How much time does it take?</summary><p>As much or as little as you like. Set your hours per month, decline any request, or pause your profile.</p></details>
+    <details><summary>Who can contact me?</summary><p>Only signed-in firms, through the "Request a conversation" button. Your email and phone stay private until you accept.</p></details>
+    <details><summary>How do I know a firm will donate?</summary><p>Every firm is verified and signs a pledge naming your charity and the amount. Check the firm's details before you accept; you choose who you meet. Firms that don't donate are reminded, then banned.</p></details>
+    <details><summary>What kind of expertise counts?</summary><p>Any. If you know a field inside out, from accountancy to zoology, firms may want to hear from you.</p></details>
+    <details><summary>What about compliance?</summary><p>You tick six declarations before each conversation, and every firm agrees six rules with each request. Firms can add their own compliance questions.</p></details>
+    <details><summary>What if someone doesn't show up?</summary><p>If you can't attend, nothing is owed. If a session is cut short, the firm can donate part of the amount with a reason. Firms that never pay are banned.</p></details>
+    <details><summary>Can I change my charity?</summary><p>Yes, any time. Past donations stay credited to your old charity.</p></details>
+    <details><summary>Who runs GiveWise?</summary><p>A community interest company. We never take a cut of any donation.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<footer id="site-foot"></footer>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){ // top bar height drives full-screen sections and snap offsets
+  const head=document.getElementById('site-head'); if(!head) return;
+  const set=()=>document.documentElement.style.setProperty('--topbar',head.offsetHeight+'px');
+  set(); if('ResizeObserver' in window) new ResizeObserver(set).observe(head); addEventListener('resize',set);
+})();
+(function(){ // "Show on my profile" switch in the example profile (also in its pop-up copy); never opens the pop-up itself
+  const sw=e=>e.target.closest&&e.target.closest('.tgl');
+  document.addEventListener('click',e=>{ const t=sw(e); if(!t) return; e.stopPropagation(); t.setAttribute('aria-checked',t.getAttribute('aria-checked')==='true'?'false':'true'); },true);
+  document.addEventListener('keydown',e=>{ if(sw(e)&&(e.key==='Enter'||e.key===' ')) e.stopPropagation(); },true);
+})();
+(function(){ // Ready band flag ripple (SVG animation) stays still when motion is turned off
+  const svg=document.querySelector('.jfront'); if(!svg||!svg.pauseAnimations) return;
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  const set=()=>{ if(mq.matches){svg.pauseAnimations();svg.setCurrentTime(0);} else svg.unpauseAnimations(); };
+  set(); mq.addEventListener('change',set);
+})();
+(function(){ // fade-ins, played once per section on first arrival: heading, then text line by line, then the visual
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const wrap=el=>{ // every word in its own span (inside links and bold too), so text can be grouped into rendered lines
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(n=>{ if(!n.textContent.trim()) return; const f=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part=>{ if(!part) return; if(/^\s+$/.test(part)) f.appendChild(document.createTextNode(part)); else { const w=document.createElement('span'); w.className='w'; w.textContent=part; f.appendChild(w); } });
+      n.parentNode.replaceChild(f,n); });
+  };
+  const linesOf=el=>{ const g=[]; let top=null; el.querySelectorAll('.w').forEach(w=>{ const t=w.getBoundingClientRect().top; if(top===null||Math.abs(t-top)>4){ g.push([]); top=t; } g[g.length-1].push(w); }); return g; };
+  const once=(sec,play,cls)=>{ // start when 40% of the section (or of the screen, for tall ones) is in view
+    let played=false;
+    const go=()=>{ if(played) return; played=true; removeEventListener('scroll',check); if(io) io.disconnect(); play().then(()=>sec.classList.remove(cls)); };
+    const check=()=>{ const r=sec.getBoundingClientRect(); const seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0); if(seen>Math.min(r.height,innerHeight)*.4) go(); };
+    const io='IntersectionObserver' in window ? new IntersectionObserver(check,{threshold:[0,.1,.2,.3,.4,.6,.8,1]}) : null;
+    if(io) io.observe(sec); addEventListener('scroll',check,{passive:true}); check();
+  };
+  if(!motion) return; // reduced motion: everything is shown straight away
+  document.querySelectorAll('.snap,#faq').forEach(sec=>{
+    if(sec.id==='how') return;
+    const items=[...sec.querySelectorAll('[data-seq]')]; if(!items.length) return;
+    items.filter(el=>el.dataset.seq==='t').forEach(wrap);
+    sec.classList.add('seq-ready');
+    once(sec,async()=>{
+      for(const el of items){
+        const k=el.dataset.seq;
+        if(k==='h'){ el.classList.add('on'); await wait(450); }
+        else if(k==='t'){ for(const line of linesOf(el)){ line.forEach(w=>w.classList.add('on')); await wait(350); } }
+        else { el.classList.add('on'); await wait(300); }
+      }
+      await wait(500);
+    },'seq-ready');
+  });
+  // How it works: same sequence and timing as the homepage - box, then its text line by line; dividers before columns 2 and 3
+  const how=document.getElementById('how'); if(!how) return;
+  const heading=how.querySelector('.hd'); heading.dataset.seq='h';
+  how.querySelectorAll('.hiw-intro,.hiw-text').forEach(wrap);
+  how.classList.add('hiw-ready','seq-ready');
+  once(how,async()=>{
+    heading.classList.add('on'); await wait(450);
+    // the intro next, line by line, then the three columns
+    const intro=how.querySelector('.hiw-intro');
+    if(intro){ for(const line of linesOf(intro)){ line.forEach(w=>w.classList.add('on')); await wait(350); } await wait(150); }
+    for(const col of how.querySelectorAll('.hiw-col')){
+      const div=[...col.querySelectorAll('.hiw-line,.hiw-sep')].find(d=>getComputedStyle(d).display!=='none');
+      if(div){ div.classList.add('on'); await wait(300); }
+      col.querySelector('.hiw-box').classList.add('on'); await wait(400);
+      for(const line of linesOf(col.querySelector('.hiw-text'))){ line.forEach(w=>w.classList.add('on')); await wait(350); }
+      await wait(100);
+    }
+    how.classList.remove('hiw-ready');
+  },'seq-ready');
+})();
+</script>
+<script>
+(function(){
+  const A=['Accountancy','Aquaculture','Beekeeping','Broadcasting','Construction','Cybersecurity','Dentistry','Distilling','Energy','Engineering','Fashion','Fisheries','Forestry','Gaming','Haulage','Hospitals','Insurance','Journalism','Kitchens','Law','Logistics','Manufacturing','Mining','Nursing','Oil and gas','Publishing'];
+  const B=['Quarrying','Railways','Retail','Seaweed farming','Shipping','Sport','Teaching','Textiles','Tourism','Underwriting','Utilities','Veterinary','Viticulture','Water','Wealth management','Wind power','X-ray imaging','Yachting','Youth work','Zoology','Agriculture','Banking','Charities','Defence','Ecology','Film'];
+  const chip=(w,h)=>'<span'+(h?' aria-hidden="true"':'')+'><i>'+w[0]+'</i>'+w+'</span>';
+  document.getElementById('azA').innerHTML=A.map(w=>chip(w)).join('')+A.map(w=>chip(w,1)).join('');
+  document.getElementById('azB').innerHTML=B.map(w=>chip(w)).join('')+B.map(w=>chip(w,1)).join('');
+})();
+</script>
+</body></html>

@@ -1,7 +1,7 @@
-/* Nestorly prototype: shared tokens and components. Bold black-figure style: thick black outlines, hard shadows, cream paper, navy text, cobalt accent, green for donations. */
+/* GiveWise prototype: shared tokens and components. Bold black-figure style: thick black outlines, hard shadows, cream paper, navy text, cobalt accent, green for donations. */
 :root{
   --paper:#F5F0E6; --ink:#141414; --navy:#14254F; --cobalt:#2251FF; --green:#1F9D55; --white:#ffffff; --muted:#4A5675; --soft:#E9E2D3; --burgundy:#7A1F2B; --amber:#E0A21B; --sun:#F6C344;
-  --head:'DM Serif Display', Georgia, serif; --body:'Source Sans 3', Arial, sans-serif; --ui:'Outfit', Arial, sans-serif;
+  --head:'Barlow Condensed', 'Arial Narrow', sans-serif; --body:'Barlow', Arial, sans-serif; --ui:'Barlow', Arial, sans-serif; /* 5 Dec: GiveWise type, after Nathan Trost's portfolio */
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -351,3 +351,79 @@ main > .bleed:last-child::after{display:none}
 .foot-reset:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 #reset-dlg .gatecard .btn{box-shadow:4px 4px 0 var(--ink)}
 #reset-dlg .gatecard p{color:var(--navy);margin:0;max-width:none;font-size:19px}
+
+/* ===== Marketplace update (28 Nov) ===== */
+/* One accent colour, swappable here. Navy stays for text and the logo. */
+:root{--accent:#2251FF;--accent-dk:#1A3FCC;--accent-soft:#EAF0FF;--line:#E3E7EF;--grey:#5A6480}
+
+/* Top bar on every page: logo · Find an expert · Mentorship and advisory · Join as an expert · Sign in */
+.top.nb{display:flex;align-items:center;gap:36px}
+.top.nb .tb-links{display:flex;align-items:center;justify-content:space-between;gap:28px;flex:1}
+.top.nb .tb-links nav{display:flex;align-items:center;gap:30px;flex-wrap:nowrap}
+.top.nb nav a{white-space:nowrap}
+.top.nb .tb-acc{margin-left:auto;display:flex;align-items:center;gap:16px}
+.top.nb.tb-in .tb-links{flex:0 1 auto}
+.tb-menubtn{display:none}
+@media (max-width:1100px){ .top.nb{gap:22px} .top.nb .tb-links,.top.nb .tb-links nav{gap:20px} .top.nb nav a{font-size:15px;letter-spacing:.02em} }
+@media (max-width:900px){
+  .top.nb{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px;row-gap:0;padding-block:10px}
+  .top.nb > a.tb-home{flex:0 0 auto;order:0;display:block}
+  .top.nb .logo{height:46px}
+  .tb-menubtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;margin-left:auto;order:2;border:2px solid #14254F;border-radius:999px;background:#fff;font:700 17px var(--ui);color:#14254F}
+  .tb-menubtn svg{width:22px;height:22px}
+  .tb-menubtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+  .top.nb .tb-acc{order:1;margin-left:auto;gap:8px}
+  .top.nb.tb-in .tb-menubtn{margin-left:0}
+  .top.nb .tb-links{display:none;order:3;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 14px}
+  .top.nb.open .tb-links{display:flex}
+  .top.nb .tb-links nav{flex-direction:column;align-items:stretch;gap:0}
+  .top.nb .tb-links nav a{display:block;padding:14px 4px;font-size:18px;border-top:1px solid rgba(20,37,79,.15)}
+  .top.nb .tb-links nav.r{flex-direction:column}
+  .top.nb .tb-links nav a.topcta{margin-top:12px;justify-content:center;min-height:52px;font-size:16px;border-top:2px solid var(--ink)}
+}
+
+/* footer: prototype-only note */
+.foot .sample-note{font-style:italic}
+
+/* Expert photo: real portrait when the file exists, otherwise initials on a soft tint (never a broken image) */
+.xph{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--tint,#E8EEFB);color:#14254F;flex:none}
+.xph-i{font-family:var(--head);font-size:clamp(34px,3.4vw,52px);letter-spacing:.02em;opacity:.55}
+.xph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.xph img.ok{opacity:1}
+
+/* Expert card: short and clear */
+.xc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:#14254F;font-family:var(--body);text-align:left;min-width:0;box-shadow:0 1px 2px rgba(20,37,79,.04);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.xc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,37,79,.12);border-color:#D3D9E6}
+.xc:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.xc .xph{width:100%;aspect-ratio:1/1}
+.xc-b{display:flex;flex-direction:column;gap:10px;padding:18px 20px 18px;flex:1}
+.xc-n{display:block;font-family:var(--head);font-size:24px;line-height:1.15}
+.xc-r{display:block;font-size:17px;line-height:1.4;font-weight:600;color:#14254F}
+.xc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.xc-tags span{font-size:16px;line-height:1.2;padding:5px 10px;border-radius:999px;background:#F2F4F8;color:#14254F}
+.xc-o{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--ui);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--accent-dk)}
+.xc-of{display:inline-flex;align-items:center;gap:6px}
+.xc-of::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.xc-d{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.xc-dl{font-size:15px;color:var(--grey)}
+.xc-d b{font-size:18px;font-weight:700;color:#14254F}
+.xc-c{display:block;font-size:16px;line-height:1.4;color:var(--grey)}
+/* the narrow list version on Find an expert (signed in): photo beside the text */
+.xc-compact{flex-direction:row;align-items:stretch}
+.xc-compact .xph{width:104px;aspect-ratio:auto;min-height:100%}
+.xc-compact .xph-i{font-size:30px}
+.xc-compact .xc-b{padding:14px 16px;gap:8px}
+.xc-compact .xc-n{font-size:21px}
+.xc-compact .xc-r{font-size:16px}
+.xc-compact .xc-d b{font-size:17px}
+.xc[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+@media (prefers-reduced-motion:reduce){.xc,.xc:hover{transition:none;transform:none}}
+.xph:has(img.ok) .xph-i{visibility:hidden}
+
+/* GiveWise wordmark (5 Dec 2026, interim until the new logo): the name in Barlow Condensed, navy on light, cream on dark */
+.wm{display:inline-flex;align-items:center;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:32px;line-height:1;letter-spacing:0;color:#14254F;white-space:nowrap}
+.logo.wm{height:56px}
+.wm-cream{color:#F5F0E6}
+.foot .mark.wm{height:auto;font-size:46px}
+.wm-sm{font-size:22px}
+.top.nb .logo.wm{height:46px;font-size:28px}

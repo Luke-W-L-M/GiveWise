@@ -1,97 +1,113 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Nestorly: Specialise for charity">
+<meta property="og:title" content="GiveWise: Specialise for charity">
 <meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta property="og:url" content="https://luke-w-l-m.github.io/nestorly-prototype/signin.html">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/signin.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nestorly: Specialise for charity">
+<meta name="twitter:title" content="GiveWise: Specialise for charity">
 <meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta name="twitter:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
-<title>Sign in · Nestorly</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<title>Sign in · GiveWise</title>
+<meta name="theme-color" content="#CDEBDC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="forms.css">
 <style>
-main{max-width:640px;margin:0 auto;padding-block:56px 90px;display:flex;flex-direction:column;gap:26px}
-.card{display:flex;flex-direction:column;gap:20px}
-.social{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.social .btn{background:var(--white);color:var(--navy);text-transform:none;letter-spacing:0;font-size:18px;gap:10px}
-.social .btn svg{width:22px;height:22px;flex:none}
-.or{display:flex;align-items:center;gap:14px;color:var(--muted);font-family:var(--ui);font-weight:600}
-.or::before,.or::after{content:"";flex:1;height:2px;background:var(--navy);opacity:.25}
+/* Sign in (6 Dec 2026), mint world: one centred column, one field card. */
+.si{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(72px,9vw,128px)}
+.si-col{max-width:560px;margin-inline:auto;display:flex;flex-direction:column;gap:22px}
+.si-col .lead{margin:-8px 0 0}
+.ctx{margin:0;display:flex;gap:10px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:var(--field);box-shadow:inset 0 0 0 1px var(--rule);font-size:16.5px;font-weight:600}
+.ctx svg{width:20px;height:20px;flex:none;margin-top:2px}
+.si-card{display:flex;flex-direction:column;gap:20px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social .hb{min-height:54px;padding:0 16px;font-size:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:14px}
+.social .hb:hover{background:var(--lemon)}
+.social .hb svg{width:22px;height:22px}
+.or{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-weight:600;font-size:15px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--rule)}
+.si-card .hb[type=submit]{width:100%}
 .sent{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.ctx{background:#FFF6EC;border:3px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:18px;margin:0}
-.err{color:#A3202F;font-weight:700;font-size:16px}
-.unknown{border:3px solid var(--ink);border-radius:16px;background:var(--paper);padding:20px 22px;display:flex;flex-direction:column;gap:14px}
-.unknown p{margin:0}
-.unknown .acts{display:flex;gap:12px;flex-wrap:wrap}
-.unknown .btn.tang{background:#FF7A1A;color:#14254F}
-.unknown .btn.tang:hover{background:#E86A0C}
-.samples{border-top:2px dashed #C9C2B3;padding-top:16px;font-size:16px;color:var(--muted)}
-.samples summary{cursor:pointer;font-family:var(--ui);font-weight:700;color:var(--navy)}
-.samples ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.samples button{all:unset;cursor:pointer;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-weight:600}
-.samples button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sent h2{font-size:clamp(28px,2.6vw,36px)}
+.sent h2:focus{outline:none}
+.sent p{margin:0}
+#sentto{overflow-wrap:anywhere}
+.unknown{border-radius:14px;background:var(--mint);padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.unknown p{margin:0;font-size:16.5px}
+.samples{border-top:1px solid var(--rule);padding-top:16px;font-size:15.5px;color:var(--ink-2)}
+.samples summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink)}
+.samples summary::-webkit-details-marker{display:none}
+.samples summary::before{content:"";width:8px;height:8px;margin:0 12px 0 2px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s ease}
+.samples[open] summary::before{transform:rotate(45deg)}
+.samples summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.samples ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.samples li{overflow-wrap:anywhere}
+.samples button{all:unset;cursor:pointer;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;padding:4px 0}
+.samples button:hover{background:var(--lemon)}
+.samples button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* mock Google / LinkedIn account picker */
 .pick{padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible}
-.pick::backdrop{background:rgba(20,37,79,.8)}
-.pickbox{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:28px 24px 22px;display:flex;flex-direction:column;gap:14px;color:var(--navy)}
-.pickbox h2{margin:0;font-family:var(--ui);font-size:22px}
-.pickbox p{margin:0;font-size:16px;color:var(--muted)}
-.pickbox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:50svh;overflow:auto}
-.pickbox li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:12px;align-items:center;padding:10px 12px;border:2px solid #E9E2D3;border-radius:12px}
-.pickbox li button:hover,.pickbox li button:focus-visible{border-color:var(--ink);background:var(--paper);outline:none}
-.pickbox .av{flex:none;width:38px;height:38px;border-radius:50%;background:#14254F;color:#F5F0E6;display:grid;place-items:center;font:700 14px var(--ui)}
+.pick::backdrop{background:rgba(15,42,32,.72)}
+.pickbox{background:var(--field);border-radius:22px;box-shadow:0 30px 80px -20px rgba(15,42,32,.6);width:min(440px,calc(100vw - 32px));box-sizing:border-box;padding:26px 22px 22px;display:flex;flex-direction:column;gap:12px;color:var(--ink);font-family:var(--txt)}
+.pickbox h2{margin:0;font:700 26px/1.1 var(--disp)}
+.pickbox p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.pickbox ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:50svh;overflow:auto}
+.pickbox li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.pickbox li button:hover,.pickbox li button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--lemon);outline:none}
+.pickbox .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;font:700 14px var(--txt)}
 .pickbox .who{display:flex;flex-direction:column;min-width:0}
-.pickbox .who b{font-family:var(--ui);font-size:16px}
-.pickbox .who span{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.pickbox .mock{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pickbox .who b{font-size:16px}
+.pickbox .who span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.pickbox .mock{font-size:13px;font-weight:700;color:var(--ink-2)}
 @media (max-width:600px){.social{grid-template-columns:1fr}}
 </style>
-</head><body>
+</head><body class="home">
+<!-- Sign in, rebuilt 6 Dec 2026 in the mint world. The 5 Dec page is kept as signin-5dec.html. -->
 <header id="site-head"></header>
-<main class="gut">
-  <h1 class="page">Sign in</h1>
-  <p class="lead" style="margin:0">One sign-in for experts and firms. No password to remember.</p>
-  <p class="ctx" id="ctx" hidden>Sign in to carry on where you were.</p>
+<main class="band band-lemon">
+<section class="si gut"><div class="wrap"><div class="si-col">
+  <h1 class="fm-h1">Sign in</h1>
+  <p class="lead">One sign-in for experts and firms. No password to remember.</p>
+  <p class="ctx" id="ctx" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0F2A20"/><path d="M12 11v6M12 7.5v.01" stroke="#CDEBDC" stroke-width="2.4" stroke-linecap="round"/></svg>Sign in to carry on where you were.</p>
 
-  <form class="card" id="form" novalidate>
+  <form class="fm-card si-card" id="form" novalidate>
     <div id="step1" style="display:flex;flex-direction:column;gap:20px">
       <div class="social">
-        <button type="button" class="btn" data-pick="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#14254F" stroke-width="2.4"/><path d="M12 11h8" stroke="#14254F" stroke-width="2.4"/></svg>Continue with Google</button>
-        <button type="button" class="btn" data-pick="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#14254F"/><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Continue with LinkedIn</button>
+        <button type="button" class="hb ghost" data-pick="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#0F2A20" stroke-width="2.4"/><path d="M12 11h8" stroke="#0F2A20" stroke-width="2.4"/></svg>Continue with Google</button>
+        <button type="button" class="hb ghost" data-pick="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0F2A20"/><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Continue with LinkedIn</button>
       </div>
       <div class="or">or</div>
       <div class="f"><label for="em">Your email address</label><input type="email" id="em" autocomplete="email" aria-describedby="em-h em-e" placeholder="you@example.com"><small id="em-h">We'll email you a link to sign in.</small><span class="err" id="em-e" hidden></span></div>
-      <button type="submit" class="btn">Email me a sign-in link</button>
+      <button type="submit" class="hb">Email me a sign-in link</button>
       <div class="unknown" id="unknown" hidden>
         <p><b>We don't have an account for <span id="unk-em"></span>.</b> Check the spelling, or create one:</p>
-        <div class="acts"><a class="btn sm" href="create-profile.html">Join as an expert</a><a class="btn sm tang" href="firm-signup.html">Create a firm account</a></div>
+        <div class="acts"><a class="hb sm" href="create-profile.html">Join as an expert</a><a class="hb ghost sm" href="firm-signup.html">Create a firm account</a></div>
       </div>
-      <details class="samples"><summary>Prototype only: sample accounts</summary>
-        <ul id="samples"></ul>
-      </details>
     </div>
     <div class="sent" id="step2" hidden>
-      <h2 class="sec" style="font-size:34px" tabindex="-1" id="sent-h">Check your email</h2>
-      <p style="margin:0">We've emailed you a sign-in link at <b id="sentto"></b>. It works for 15 minutes.</p>
-      <button type="button" class="btn" id="open">Open the link →</button>
-      <button type="button" class="btn ghost sm" id="again">Use a different email</button>
+      <svg class="fm-ok" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0F2A20"/><path d="M20 27h40v28H20z" fill="#CDEBDC"/><path d="M20 28l20 15 20-15" fill="none" stroke="#0F2A20" stroke-width="3" stroke-linejoin="round"/></svg>
+      <h2 tabindex="-1" id="sent-h">Check your email</h2>
+      <p>We've emailed you a sign-in link at <b id="sentto"></b>. It works for 15 minutes.</p>
+      <div class="acts"><button type="button" class="hb" id="open">Open the link <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="hb ghost sm" id="again">Use a different email</button></div>
     </div>
   </form>
+</div></div></section>
 </main>
 <dialog class="pick" id="pick" aria-labelledby="pick-h">
   <div class="pickbox">
-    <span class="mock">Prototype only · pretend <span id="pick-p">Google</span></span>
     <h2 id="pick-h">Choose an account</h2>
-    <p>to continue to Nestorly</p>
+    <p>to continue to GiveWise</p>
     <ul id="pick-list"></ul>
-    <button type="button" class="btn ghost sm" id="pick-x" style="align-self:flex-start">Cancel</button>
+    <button type="button" class="hb ghost sm" id="pick-x" style="align-self:flex-start">Cancel</button>
   </div>
 </dialog>
 <footer id="site-foot"></footer>
@@ -103,7 +119,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const next=new URLSearchParams(location.search).get('next');
 $('ctx').hidden=!next;
-const NEEDS={'request.html':'firm','firm-dashboard.html':'firm','expert-dashboard.html':'expert','find.html':'firm'};
+const NEEDS={'request.html':'firm','firm-dashboard.html':'firm','expert-dashboard.html':'expert','find.html':'firm','expert.html':'firm'};
 function go(u){
   DS.signIn(u.id);
   const page=next&&next.split(/[?#]/)[0];
@@ -121,17 +137,14 @@ $('form').addEventListener('submit',e=>{
 });
 $('open').onclick=()=>{ if(pending) go(pending); };
 $('again').onclick=()=>{ $('step2').hidden=true; $('step1').hidden=false; $('em').focus(); };
-// sample accounts: experts and firms in the store, including any you've created
+// accounts for the Google and LinkedIn pickers: experts and firms in the store, including any you've created
 function people(){
   const s=DS.get();
   return s.users.map(u=>({u,sub:u.role==='expert'?'Expert':((DS.firm(u.ref)||{}).name||'Firm')}));
 }
-$('samples').innerHTML=people().map(({u,sub})=>'<li><button type="button" data-em="'+esc(u.email)+'">'+esc(u.email)+'</button> · '+esc(sub)+'</li>').join('');
-$('samples').querySelectorAll('button').forEach(b=>b.onclick=()=>{ $('em').value=b.dataset.em; $('em').focus(); });
 // mock Google / LinkedIn: pick one of the sample accounts
 const P=$('pick');
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-  $('pick-p').textContent=b.dataset.pick;
   $('pick-list').innerHTML=people().map(({u,sub})=>'<li><button type="button" data-id="'+u.id+'"><span class="av">'+esc(u.name.split(/\s+/).map(w=>w[0]).slice(0,2).join(''))+'</span><span class="who"><b>'+esc(u.name)+'</b><span>'+esc(u.email)+' · '+esc(sub)+'</span></span></button></li>').join('');
   $('pick-list').querySelectorAll('button').forEach(x=>x.onclick=()=>go(DS.get().users.find(u=>u.id===x.dataset.id)));
   if(P.showModal) P.showModal(); else go(people()[0].u);

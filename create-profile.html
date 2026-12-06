@@ -1,448 +1,339 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Nestorly: Specialise for charity">
+<meta property="og:title" content="GiveWise: Specialise for charity">
 <meta property="og:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta property="og:url" content="https://luke-w-l-m.github.io/nestorly-prototype/create-profile.html">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/create-profile.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nestorly: Specialise for charity">
+<meta name="twitter:title" content="GiveWise: Specialise for charity">
 <meta name="twitter:description" content="Experts share their knowledge; firms donate 100% to the expert’s chosen charity.">
-<meta name="twitter:image" content="https://luke-w-l-m.github.io/nestorly-prototype/og-image.png?v=4">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=5">
 <meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
-<title>Create your profile · Nestorly</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<title>Create your profile · GiveWise</title>
+<meta name="theme-color" content="#DCEAF6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<style>
-/* Layout: cream top bar with centred logo; green step bar across the top; left = 8 steps list, right = one thick-outlined form card with a hard black shadow; big Back / Continue buttons. Bold black-figure style carried by chunky outlines. */
-:root{
-  --paper:#F5F0E6; --ink:#141414; --navy:#14254F; --cobalt:#2251FF; --green:#1F9D55; --white:#ffffff; --muted:#4A5675; --soft:#E9E2D3;
-  --head:'DM Serif Display', Georgia, serif; --body:'Source Sans 3', Arial, sans-serif; --ui:'Outfit', Arial, sans-serif;
-  color-scheme: light;
-}
-body{background:var(--paper);color:var(--navy);font-family:var(--body);font-size:20px;line-height:1.55}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.gut{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
-.logo{display:block;height:56px;width:auto}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,label.chip:focus-within{outline:3px solid var(--cobalt);outline-offset:3px}
-
-main{max-width:1180px;margin:0 auto;padding-block:48px 80px;display:flex;flex-direction:column;gap:36px}
-.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1;text-transform:uppercase}
-.saved{font-family:var(--ui);font-weight:600;font-size:16px;display:flex;gap:8px;align-items:center;color:var(--green)}
-.saved svg{width:22px;height:22px}
-.bar{position:relative;height:22px;border:3px solid var(--ink);border-radius:20px;background:var(--white);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);transition:width .6s ease}
-.barlabel{margin:-24px 0 0;font-family:var(--ui);font-weight:600;font-size:16px;color:var(--muted)}
-
-.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;position:sticky;top:120px}
-.steps button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding:8px 10px;border-radius:12px;font-family:var(--ui);font-weight:600;font-size:18px;color:var(--muted)}
-.steps button:hover{background:var(--soft)}
-.steps .n{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--white);display:grid;place-items:center;font-size:17px;color:var(--ink)}
-.steps .done .n{background:var(--green);color:var(--white)}
-.steps .cur{color:var(--navy);background:var(--white);box-shadow:inset 0 0 0 3px var(--ink)}
-.steps .cur .n{background:var(--cobalt);color:var(--white)}
-
-.card{background:var(--white);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);padding:44px;display:flex;flex-direction:column;gap:28px;min-width:0}
-.card h2{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.05;text-transform:uppercase}
-.lead{margin:-14px 0 0;color:var(--muted);max-width:60ch}
-.f{display:flex;flex-direction:column;gap:8px;min-width:0}
-.f label,.lab{font-family:var(--ui);font-weight:700;font-size:18px}
-.opt{font-family:var(--body);font-weight:400;color:var(--muted);font-size:16px}
-.f small{color:var(--muted);font-size:16px}
-input[type=text],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=search],textarea,select{font:inherit;font-size:20px;color:var(--navy);background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:14px 16px;width:100%;box-sizing:border-box}
-textarea{min-height:170px;resize:vertical;line-height:1.5}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.btn{font-family:var(--ui);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase;padding:18px 34px;border-radius:12px;border:3px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);background:var(--cobalt);color:var(--white)}
-.btn.ghost{background:var(--white);color:var(--navy)}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.btn[disabled]{opacity:.4;cursor:default}
-.nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--navy);padding-top:26px}
-.social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.social .btn{background:var(--white);color:var(--navy);text-transform:none;letter-spacing:0;font-size:19px}
-.or{display:flex;align-items:center;gap:14px;color:var(--muted);font-family:var(--ui);font-weight:600}
-.or::before,.or::after{content:"";flex:1;height:2px;background:var(--navy);opacity:.25}
-
-.drop{border:3px dashed var(--ink);border-radius:16px;background:var(--paper);padding:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.drop .big{width:54px;height:54px;flex:none}
-.drop b{font-family:var(--ui)}
-.photo{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.avatar{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);background:var(--soft);display:grid;place-items:center;flex:none}
-.ai{display:flex;gap:10px;align-items:center;font-family:var(--ui);font-weight:600;font-size:16px;background:#E6F4EC;border:2px solid var(--green);border-radius:10px;padding:10px 14px;color:#145C34}
-.job{border:3px solid var(--ink);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
-.job b{font-family:var(--ui);font-size:19px}
-.job .when{color:var(--muted);font-size:17px}
-.job p{grid-column:1/-1;margin:4px 0 0;font-size:18px}
-.job button{grid-row:1/3;grid-column:2;align-self:start}
-.small{font-family:var(--ui);font-weight:700;font-size:15px;background:var(--white);border:2px solid var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--navy)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-label.chip{cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:999px;padding:9px 18px;font-family:var(--ui);font-weight:600;font-size:17px;background:var(--white)}
-label.chip input{position:absolute;opacity:0;width:1px;height:1px}
-label.chip:has(input:checked){background:var(--ink);color:var(--white)}
-label.chip.off{opacity:.4;cursor:not-allowed}
-.charity{border:3px solid var(--ink);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;background:var(--paper)}
-.charity .ok{flex:none;width:34px;height:34px}
-.charity b{font-family:var(--ui);font-size:20px;display:block}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.level{border:3px solid var(--ink);border-radius:16px;padding:16px 18px;background:var(--white);display:flex;flex-direction:column;gap:4px;cursor:pointer}
-.level:has(input:checked){background:var(--paper);box-shadow:inset 0 0 0 3px var(--cobalt)}
-.level input{position:absolute;opacity:0}
-.level b{font-family:var(--ui);font-size:19px}
-.level .amt{font-family:var(--head);font-size:30px;line-height:1.1}
-.level small{color:var(--muted);font-size:15px;line-height:1.35}
-.radios{display:flex;flex-direction:column;gap:12px}
-.radio{display:flex;gap:12px;align-items:center;font-size:19px;cursor:pointer}
-.radio input,.tick input{width:26px;height:26px;accent-color:var(--cobalt);flex:none}
-.tick{display:flex;gap:14px;align-items:flex-start;font-size:19px;cursor:pointer;border:3px solid var(--ink);border-radius:14px;padding:16px 18px}
-.tick input{margin-top:3px}
-.note{background:var(--paper);border-left:6px solid var(--navy);border-radius:0 12px 12px 0;padding:16px 20px;font-size:18px}
-.note p{margin:0 0 8px}.note p:last-child{margin:0}
-.preview{border:3px solid var(--ink);border-radius:20px;padding:28px;display:flex;gap:28px;flex-wrap:wrap;background:var(--paper)}
-.preview .who{flex:1 1 220px;display:flex;flex-direction:column;gap:4px}
-.preview h3{margin:0;font-family:var(--head);font-weight:400;font-size:30px;line-height:1.1}
-.preview .meta{color:var(--muted);font-size:17px}
-.tag{align-self:flex-start;margin-top:10px;background:var(--green);color:var(--white);border:2px solid var(--ink);border-radius:999px;font-family:var(--ui);font-weight:700;padding:5px 14px;font-size:16px}
-.preview .who{flex:0 1 240px;gap:14px}
-.preview .pic{width:170px;height:170px;border-radius:20px;border:3px solid var(--ink);background:var(--soft);display:grid;place-items:end center;overflow:hidden}
-.preview .pic svg{width:130px;height:130px}
-.info{flex:999 1 360px;min-width:0;margin:0;background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
-.info dt{font-family:var(--ui);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.info dd{margin:2px 0 0;font-size:18px;line-height:1.45}
-.info .ch{border-top:2px solid var(--navy);padding-top:14px}
-.info .ch dd{font-family:var(--ui);font-weight:700;font-size:20px}
-.done-msg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:20px}
-.done-msg svg{width:90px;height:90px}
-.example{font-family:var(--ui);font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-[data-step]{display:flex;flex-direction:column;gap:28px}
-.live{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.live svg.big{width:72px;height:72px}
-.share{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;border:3px solid var(--ink);border-radius:16px;padding:18px 20px;background:var(--paper)}
-.share textarea{min-height:0;background:#fff;font-size:18px}
-.copied{font-family:var(--ui);font-weight:700;font-size:16px;color:var(--navy)}
-.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.f .err{color:#A3202F;font-weight:700;font-size:16px}
-[hidden]{display:none!important}
-
-@media (max-width:900px){
-  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .layout{grid-template-columns:1fr}
-  .steps{position:static;flex-direction:row;flex-wrap:wrap}
-  .steps li{flex:0 0 auto}
-  .steps .t{display:none}
-  .steps .cur .t{display:inline}
-  .card{padding:24px}
-  .row,.social,.levels{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-
-/* Two snap points (30 Oct): the yellow header band, then the form area (progress bar, step list and form card) */
-:root{--topbar:86px}
-html{scroll-snap-type:y mandatory}
-.phead,main.formarea{scroll-snap-align:start;scroll-margin-top:var(--topbar)}
-#site-foot{scroll-snap-align:end}
-main.formarea{box-sizing:border-box;min-height:calc(100svh - var(--topbar));padding-block:20px 28px;gap:24px}
-/* long steps scroll inside the form card, so the page stays at the form snap point */
-.formarea .card{max-height:calc(100svh - var(--topbar) - 116px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:0;scrollbar-width:thin;scrollbar-color:#C9C2B3 transparent}
-.formarea .card::-webkit-scrollbar{width:10px}
-.formarea .card::-webkit-scrollbar-thumb{background:#C9C2B3;border-radius:8px;border:3px solid #fff}
-.formarea .card::-webkit-scrollbar-track{background:transparent}
-.formarea .steps{top:calc(var(--topbar) + 20px)}
-.formarea .card:has(#navrow[hidden]){padding-bottom:28px}
-/* Back / Continue stay visible at the bottom of the card */
-.formarea .nav{position:sticky;bottom:0;z-index:2;margin-top:auto;background:var(--white);padding-bottom:28px}
-[data-step] > h2:focus{outline:none}
-[data-step] > h2:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
-/* phones and short screens: gentle snapping and ordinary page scrolling */
-@media (max-width:900px),(max-height:700px){
-  html{scroll-snap-type:y proximity}
-  .formarea .card{max-height:none;overflow:visible;padding-bottom:24px}
-  .formarea .nav{position:static;padding-bottom:0}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head><body>
-
+<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="forms.css">
+<link rel="stylesheet" href="signup.css">
+</head><body class="home su">
+<!-- Create your profile, 3 steps (6 Dec 2026, Luke: shorter, simpler sections, like GLG and Intro: ask only what's needed to go live,
+     draft the rest from a CV, and add the extras later from the dashboard). The earlier 8-step pages are create-profile-5dec.html
+     and, for the mint version, the backup noted in the master document. -->
 <header id="site-head"></header>
 
-<main class="gut formarea" id="formarea">
-  <div class="intro">
+<main id="formarea"><div class="wrap gut su-wrap">
+  <div class="su-top">
     <h1>Create your profile</h1>
-    <span class="saved"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#1F9D55"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved as you go · about 10 minutes</span>
+    <p>3 steps · about 5 minutes · saved as you go</p>
   </div>
-  <div class="bar" role="progressbar" aria-label="Profile progress" aria-valuemin="1" aria-valuemax="8" id="bar"><i id="barfill"></i></div>
+  <ol class="su-steps" id="steps" aria-label="Steps"></ol>
 
-  <div class="layout">
-    <ol class="steps" id="steps"></ol>
+  <div class="su-lay">
+    <form class="su-card" id="form" novalidate>
 
-    <form class="card" id="form" novalidate>
-
-      <div data-step="1">
-        <h2 tabindex="-1">Create your account</h2>
-        <p class="lead">No password to remember. We'll email you a link to sign in.</p>
-        <div class="social">
-          <button type="button" class="btn" data-adv>Continue with Google</button>
-          <button type="button" class="btn" data-adv>Continue with LinkedIn</button>
-        </div>
-        <div class="or">or</div>
-        <div class="f"><label for="email">Your email address</label><input type="email" id="email" value="margaret.ellison@example.co.uk" autocomplete="email" aria-describedby="email-e"><small>We'll send a sign-in link to this address.</small><span class="err" id="email-e" hidden></span></div>
-      </div>
-
-      <div data-step="2" hidden>
-        <h2 tabindex="-1">About you</h2>
-        <p class="lead">This is what firms see first.</p>
-        <div class="photo">
-          <div class="avatar" aria-hidden="true"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#141414"/></svg></div>
-          <div class="f"><span class="lab">Your photo</span><button type="button" class="small" data-pick>Upload a photo</button><small>A clear, friendly head-and-shoulders photo works best.</small></div>
-        </div>
-        <div class="f"><label for="name">Full name</label><input type="text" id="name" value="Margaret Ellison" autocomplete="name"></div>
-        <div class="f"><label for="headline">Headline</label><input type="text" id="headline" value="Former Harbour Master, Port of Aberdeen"><small>Your current or most notable role, in a few words.</small></div>
-        <div class="row">
-          <div class="f"><label for="town">Based in</label><input type="text" id="town" value="Stonehaven, Scotland"><small>Town and country where you live.</small></div>
-          <div class="f"><label for="years">Years of experience</label><input type="number" id="years" value="34" min="0"></div>
-        </div>
-        <div class="f"><label for="linkedin">LinkedIn link <span class="opt">(optional)</span></label><input type="url" id="linkedin" value="linkedin.com/in/margaret-ellison"></div>
-      </div>
-
-      <div data-step="3" hidden>
-        <h2 tabindex="-1">Your career</h2>
-        <p class="lead">Upload your CV and we'll draft your career timeline. You check and edit it.</p>
-        <div class="drop">
-          <svg class="big" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 4h24l12 12v34H10z" fill="#141414"/><path d="M34 4v12h12" fill="#F5F0E6"/><path d="M27 42V24M19 31l8-8 8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>Margaret-Ellison-CV.pdf</b><br><small>Uploaded · PDF or Word, up to 10 MB</small></div>
-          <button type="button" class="small" data-pick>Replace</button>
-        </div>
-        <div class="ai"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#1F9D55"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We drafted 3 roles from your CV. Please check each one.</div>
-        <div class="job"><b>Harbour Master, Port of Aberdeen</b><span class="when">2009 – 2024 · 15 years</span><button type="button" class="small" data-edit>Edit</button><p>Safe running of a busy North Sea port: pilotage, berthing, dredging and emergency planning.</p></div>
-        <div class="job"><b>Deputy Harbour Master, Peterhead Port</b><span class="when">1999 – 2009 · 10 years</span><button type="button" class="small" data-edit>Edit</button><p>Fishing and offshore-supply traffic; harbour safety and working with the fishing fleet.</p></div>
-        <div class="job"><b>Master, North Sea supply vessels</b><span class="when">1990 – 1999 · 9 years</span><button type="button" class="small" data-edit>Edit</button><p>Commanded supply ships serving offshore platforms in all weathers.</p></div>
-        <button type="button" class="small" style="align-self:flex-start" data-addrole>+ Add a role</button>
-        <div class="row">
-          <div class="f"><label for="edu">Education</label><input type="text" id="edu" value="Master Mariner (Class 1), Robert Gordon University"></div>
-          <div class="f"><label for="lang">Languages</label><input type="text" id="lang" value="English, Norwegian"></div>
-        </div>
-      </div>
-
-      <div data-step="4" hidden>
-        <h2 tabindex="-1">Your expertise</h2>
-        <p class="lead">Pick up to 2 broad industries. You can add specialities now or later.</p>
-        <div class="f"><span class="lab">Industries <span class="opt">(up to 2)</span></span><div class="chips" id="inds"></div></div>
-        <div class="f"><label for="spec">Specialities <span class="opt">(optional)</span></label><input type="text" id="spec" value="Port operations, harbour safety, pilotage, offshore supply"><small>Separate with commas.</small></div>
-        <div class="f"><label for="about">About you</label><textarea id="about">I spent fifteen years as Harbour Master at the Port of Aberdeen, responsible for every ship movement in one of the North Sea's busiest ports. Before that I was Deputy Harbour Master at Peterhead, working closely with the fishing fleet, and I started as a master on offshore supply vessels. Together, that gives me a practical view of ports from the bridge, the harbour office and the boardroom: safety, pilotage, new berths and what makes a port investment work.</textarea><small>Cover each main job, what you learned there, and how it adds up to your speciality.</small></div>
-      </div>
-
-      <div data-step="5" hidden>
-        <h2 tabindex="-1">Your charity</h2>
-        <p class="lead">Every donation goes straight to this charity. You can change it at any time.</p>
-        <div class="f"><label for="csearch">Search for a registered UK charity</label><input type="search" id="csearch" value="North East Sea Cadets"></div>
-        <div class="charity">
-          <svg class="ok" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#1F9D55" stroke="#141414" stroke-width="2.5"/><path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b id="chname">North East Sea Cadets Trust</b><span class="example">Example charity</span><br><span id="chdesc">Checked against the Scottish Charity Regulator (OSCR) register. Gives young people in Aberdeenshire their first time at sea.</span></div>
-        </div>
-        <div class="f"><label for="why">Why it's personal to you <span class="opt">(optional)</span></label><textarea id="why" style="min-height:110px">I first went to sea with the cadets at 13. It shaped my whole career.</textarea></div>
-        <div class="f">
-          <span class="lab">Suggested donation <span class="opt">(optional)</span></span>
-          <small>Firms see this at the bottom of your profile. Don't undersell your charity: pick the level closest to you as a guide.</small>
-          <div class="levels" role="radiogroup" aria-label="Your level">
-            <label class="level"><input type="radio" name="lvl" id="lvl1"><b>Specialist</b><span class="amt">£100–£200</span><small>per hour · manager, practitioner, small business owner</small></label>
-            <label class="level"><input type="radio" name="lvl" id="lvl2" checked><b>Senior</b><span class="amt">£250–£400</span><small>per hour · director, head of department, founder of an established business</small></label>
-            <label class="level"><input type="radio" name="lvl" id="lvl3"><b>Executive</b><span class="amt">£500+</span><small>per hour · CEO, board member, former senior official</small></label>
+      <section data-step="1" style="--c:var(--b1)">
+        <header class="su-h"><span class="n" aria-hidden="true">1</span><h2 tabindex="-1">You</h2></header>
+        <div class="su-b">
+          <div class="su-social">
+            <button type="button" data-via="li"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Continue with LinkedIn</button>
+            <button type="button" data-via="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" fill="#EA4335"/></svg>Continue with Google</button>
           </div>
-          <small>Talks, visits and mentoring: about 2–4 times the hourly figure per engagement.</small>
-        </div>
-        <div class="radios" role="radiogroup" aria-label="How to show it">
-          <label class="radio"><input type="radio" name="sug" id="sug1">A suggested amount, e.g. £300 per hour</label>
-          <label class="radio"><input type="radio" name="sug" id="sug2" checked>A suggested range: £250–£400 per hour</label>
-          <label class="radio"><input type="radio" name="sug" id="sug3">Open: the firm decides</label>
-        </div>
-      </div>
-
-      <div data-step="6" hidden>
-        <h2 tabindex="-1">Contact and availability</h2>
-        <p class="lead">Your contact details stay private. Firms send requests through Nestorly, and details are only swapped once you accept.</p>
-        <div class="row">
-          <div class="f"><label for="cemail">Email for requests</label><input type="email" id="cemail" value="margaret.ellison@example.co.uk"></div>
-          <div class="f"><label for="phone">Phone <span class="opt">(optional, never shown)</span></label><input type="tel" id="phone" value="07700 900456"></div>
-        </div>
-        <div class="f"><span class="lab">How you're happy to help</span><div class="chips" id="fmts"></div></div>
-        <div class="f"><label for="avail">How much time could you give?</label>
-          <select id="avail"><option>Up to 2 hours a month</option><option selected>Up to 5 hours a month</option><option>Up to 10 hours a month</option><option>More than 10 hours a month</option></select>
-        </div>
-      </div>
-
-      <div data-step="7" hidden>
-        <h2 tabindex="-1">Declarations and tax note</h2>
-        <p class="lead">Please read and tick each one.</p>
-        <div class="note">
-          <p><b>A note on tax.</b> HMRC could treat a donation as your own income, because you choose the charity. Casual income under £1,000 a year is covered by the trading allowance and is tax-free.</p>
-          <p>If you're unsure, free help is available from Tax Help for Older People and TaxAid.</p>
-        </div>
-        <label class="tick"><input type="checkbox" id="d1" checked>I have read the tax note.</label>
-        <label class="tick"><input type="checkbox" id="d2" checked>I'm giving a personal view, not professional advice.</label>
-        <label class="tick"><input type="checkbox" id="d3" checked>I won't share confidential information from current or past employers.</label>
-        <label class="tick"><input type="checkbox" id="d4">The details on my profile are true.</label>
-      </div>
-
-      <div data-step="8" hidden>
-        <h2 tabindex="-1">Preview and publish</h2>
-        <p class="lead">This is how firms will see you. You can change anything later.</p>
-        <div class="preview">
-          <div class="who">
-            <h3 id="pv-name"></h3>
-            <div class="pic" aria-label="Profile photo" id="pv-pic"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#141414"/></svg></div>
-            <span class="meta" id="pv-town"></span>
+          <p class="su-got" id="got" hidden></p>
+          <div class="su-or">or use your email</div>
+          <div class="f"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" aria-describedby="email-e"><span class="err" id="email-e" hidden></span></div>
+          <div class="su-photo">
+            <div class="su-av" id="av" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="22" r="13" fill="#2B4639"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#2B4639"/></svg></div>
+            <div class="f"><span class="lab">Your photo</span><button type="button" class="small" id="pickphoto">Upload a photo</button><small>Head and shoulders, smiling, works best.</small></div>
           </div>
-          <dl class="info">
-            <div><dt>Current position</dt><dd id="pv-pos"></dd></div>
-            <div><dt>Sectors</dt><dd id="pv-ind"></dd></div>
-            <div><dt>About</dt><dd id="pv-about"></dd></div>
-            <div class="ch"><dt>Charity</dt><dd id="pv-ch"></dd></div>
-          </dl>
+          <div class="f"><label for="name">Full name</label><input type="text" id="name" autocomplete="name" aria-describedby="name-e"><span class="err" id="name-e" hidden></span></div>
+          <div class="f"><label for="headline">Headline</label><input type="text" id="headline" placeholder="e.g. Former Harbour Master, Port of Aberdeen" aria-describedby="headline-h headline-e"><small id="headline-h">Your current or best-known role.</small><span class="err" id="headline-e" hidden></span></div>
+          <div class="f"><label for="town">Based in</label><input type="text" id="town" placeholder="e.g. Stonehaven, Scotland" aria-describedby="town-e"><span class="err" id="town-e" hidden></span></div>
         </div>
-        <p class="note" style="margin:0">Your profile goes live as soon as you publish, and firms can find you straight away. We also check your identity and LinkedIn over the next 48 hours.</p>
-      </div>
+      </section>
 
-      <div data-step="9" hidden>
-        <div class="live">
-          <svg class="big" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="41" fill="#1F9D55" stroke="#141414" stroke-width="4"/><path d="M26 46l13 13 26-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h2 tabindex="-1">You're live! Help firms find you</h2>
-          <p class="lead" style="margin:0">Firms can now find you in Find an expert. Two quick ways to be found sooner:</p>
-          <div class="share">
-            <span class="lab">1. Tell your network on LinkedIn</span>
+      <section data-step="2" style="--c:var(--b2)" hidden>
+        <header class="su-h"><span class="n" aria-hidden="true">2</span><h2 tabindex="-1">Your career</h2></header>
+        <div class="su-b">
+          <div class="su-drop" id="drop">
+            <b>Upload your CV and we'll write this for you</b>
+            <p>We draft your jobs, your sectors and a short About from it. You check it and change anything.</p>
+            <div class="acts"><button type="button" class="hb" id="pickcv">Upload your CV</button><button type="button" class="hb ghost" id="useli">Use my LinkedIn instead</button></div>
+            <small class="hint">PDF or Word, up to 10 MB.</small>
+          </div>
+          <p class="su-reading" id="reading" hidden role="status"><i aria-hidden="true"></i>Reading your CV…</p>
+          <div id="drafted" class="su-b" style="padding:0" hidden>
+            <p class="su-got"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0F2A20"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="from">Drafted from your CV. Please check it.</span></p>
+            <div class="su-file"><span id="fname"></span><button type="button" class="small" id="recv">Use a different CV</button></div>
+            <div class="f"><span class="lab">Your jobs</span><div class="su-jobs" id="jobs"></div><button type="button" class="small" id="addjob">+ Add a job</button></div>
+            <div class="f"><span class="lab">Your sectors <span class="opt">(up to 2)</span></span><div class="chips" id="inds"></div><span class="err" id="inds-e" hidden></span></div>
+            <div class="f"><label for="spec">Known for</label><input type="text" id="spec" aria-describedby="spec-h"><small id="spec-h">A few topics firms might search for, with commas between them.</small></div>
+            <div class="f"><label for="about">About you</label><textarea id="about" aria-describedby="about-e"></textarea><span class="err" id="about-e" hidden></span></div>
+          </div>
+          <span class="err" id="cv-e" hidden></span>
+        </div>
+      </section>
+
+      <section data-step="3" style="--c:var(--b3)" hidden>
+        <header class="su-h"><span class="n" aria-hidden="true">3</span><h2 tabindex="-1">Your charity</h2></header>
+        <div class="su-b">
+          <div class="f su-cs"><label for="csearch">Which charity should firms donate to?</label><input type="search" id="csearch" autocomplete="off" placeholder="Search registered UK charities" aria-describedby="cs-h ch-e" aria-controls="clist"><small id="cs-h">Any registered UK charity. You can change it at any time.</small><ul class="su-cl" id="clist" hidden></ul><span class="err" id="ch-e" hidden></span></div>
+          <div class="su-ch" id="chcard" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#0F2A20"/><path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="chname"></b><span id="chdesc"></span></div><button type="button" class="small" id="chchg">Change</button></div>
+          <fieldset class="su-fs"><legend class="lab">Your suggested donation for a call</legend>
+            <div class="su-tiles" id="lvls"></div>
+            <small class="hint">A guide from what expert networks pay. Firms can always give more.</small>
+          </fieldset>
+          <fieldset class="su-fs"><legend class="lab">What you're happy to do <span class="opt">(tick any)</span></legend>
+            <div class="su-tiles" id="offs"></div>
+            <span class="err" id="off-e" hidden></span>
+          </fieldset>
+          <div class="su-tax"><p><b>A note on tax.</b> HMRC could treat a donation as your income, because you choose the charity. Under £1,000 a year is covered by the trading allowance.</p><p>Free help: Tax Help for Older People and TaxAid.</p></div>
+          <label class="tick"><input type="checkbox" id="d1" aria-describedby="d-e">I've read the note on tax.</label>
+          <label class="tick"><input type="checkbox" id="d2" aria-describedby="d-e">My details are true. I'll give my personal view, not professional advice, and won't share anyone's confidential information.</label>
+          <span class="err" id="d-e" hidden></span>
+        </div>
+      </section>
+
+      <section data-step="4" hidden>
+        <div class="su-done">
+          <svg class="fm-ok" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#0F2A20"/><path d="M23 41l11 11 23-25" fill="none" stroke="#FFD000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 tabindex="-1">You're live</h2>
+          <p class="lead">Firms can find you now. We'll also check your identity and LinkedIn within 48 hours.</p>
+          <div class="su-share">
+            <span class="lab">Tell your network on LinkedIn</span>
             <textarea id="li-post" rows="3" aria-label="Ready-made LinkedIn post"></textarea>
-            <div class="acts"><button type="button" class="btn sm" id="li-copy">Copy</button><a class="btn ghost sm" id="li-open" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn ↗</a><span class="copied" id="li-ok" role="status"></span></div>
+            <div class="acts"><button type="button" class="hb sm" id="li-copy">Copy</button><a class="hb ghost sm" id="li-open" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn ↗</a><span class="copied" id="li-ok" role="status"></span></div>
           </div>
-          <div class="share">
-            <span class="lab">2. Ask your charity to spread the word</span>
-            <textarea id="ch-note" rows="6" aria-label="Ready-made note to your charity"></textarea>
-            <div class="acts"><button type="button" class="btn sm" id="ch-copy">Copy</button><span class="copied" id="ch-ok" role="status"></span></div>
+          <div class="su-more">
+            <h3>Make your profile stronger</h3>
+            <ul><li>Add your education and languages</li><li>Say why your charity matters to you</li><li>Say how much time you can give</li></ul>
           </div>
-          <a class="btn" href="expert-dashboard.html">Go to my dashboard →</a>
+          <a class="hb" href="expert-dashboard.html">Go to my dashboard →</a>
         </div>
-      </div>
+      </section>
 
-      <div class="nav" id="navrow">
-        <button type="button" class="btn ghost" id="back">← Back</button>
-        <button type="submit" class="btn" id="next">Continue →</button>
+      <div class="su-nav" id="navrow">
+        <button type="button" class="hb ghost" id="back">← Back</button>
+        <button type="submit" class="hb" id="next">Continue →</button>
       </div>
     </form>
+
+    <aside class="su-pv" aria-label="Your profile so far">
+      <p class="su-pv-k">Your profile so far</p>
+      <div class="su-pv-b">
+        <div class="su-pv-who"><div class="su-av" id="pv-av" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="22" r="13" fill="#2B4639"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#2B4639"/></svg></div>
+          <div><h3 id="pv-n"></h3><p class="m" id="pv-h"></p><p class="m" id="pv-t"></p></div></div>
+        <ul class="su-pv-tags" id="pv-tags"></ul>
+        <div class="su-pv-ch"><span>Every donation goes to</span><b id="pv-ch"></b></div>
+        <div class="su-pv-don"><span>Suggested donation</span><b id="pv-don"></b></div>
+      </div>
+    </aside>
   </div>
-</main>
+</div></main>
 
 <footer id="site-foot"></footer>
 <script src="store.js"></script>
 <script src="site.js"></script>
 <script>
-const titles=['Create account','About you','Career','Expertise','Charity','Contact & availability','Declarations','Preview & publish'];
-const inds=['Finance & Investment','Energy & Natural Resources','Shipping, Transport & Logistics','Food, Agriculture & Fisheries','Health & Life Sciences','Technology & Telecoms','Manufacturing & Construction','Property & Infrastructure','Consumer, Retail & Hospitality','Media, Entertainment & Games','Environment & Sustainability','Government, Policy & Defence','Law & Professional Services','Education, Charities & Social Impact'];
-const fmts=['Phone or video call','Written advice','Site visit','Talk or presentation','Mentoring'];
-let cur=1;
-const SAVE='dapper-profile-step';
-const steps=document.getElementById('steps'), form=document.getElementById('form');
-titles.forEach((t,i)=>{const li=document.createElement('li');li.innerHTML='<button type="button" id="go'+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="t"></span></button>';li.querySelector('.t').textContent=t;li.querySelector('button').onclick=()=>show(i+1,true);steps.appendChild(li);});
-function chips(el,list,checked,name,max){
-  list.forEach((t,i)=>{const l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" id="'+name+i+'"><span></span>';l.querySelector('span').textContent=t;const c=l.querySelector('input');c.checked=checked.includes(t);c.onchange=()=>limit();el.appendChild(l);});
-  function limit(){ if(!max) return; const boxes=[...el.querySelectorAll('input')]; const n=boxes.filter(b=>b.checked).length; boxes.forEach(b=>{b.disabled=!b.checked&&n>=max;b.parentElement.classList.toggle('off',b.disabled);}); }
-  limit();
+(function(){
+const $=id=>document.getElementById(id), esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TITLES=['You','Your career','Your charity'];
+const IND=['Finance & Investment','Energy & Natural Resources','Shipping, Transport & Logistics','Food, Agriculture & Fisheries','Health & Life Sciences','Technology & Telecoms','Manufacturing & Construction','Property & Infrastructure','Consumer, Retail & Hospitality','Media, Entertainment & Games','Environment & Sustainability','Government, Policy & Defence','Law & Professional Services','Education, Charities & Social Impact'];
+// what LinkedIn, Google and the CV fill in (the live site reads the real account and file)
+const LI={email:'margaret.ellison@example.co.uk',name:'Margaret Ellison',headline:'Former Harbour Master, Port of Aberdeen',town:'Stonehaven, Scotland'};
+const CV={jobs:[['Harbour Master, Port of Aberdeen','2009 – 2024 · 15 years','Safe running of a busy North Sea port: pilotage, berthing, dredging and emergency planning.'],
+  ['Deputy Harbour Master, Peterhead Port','1999 – 2009 · 10 years','Fishing and offshore-supply traffic; harbour safety and working with the fishing fleet.'],
+  ['Master, North Sea supply vessels','1990 – 1999 · 9 years','Commanded supply ships serving offshore platforms in all weathers.']],
+  ind:['Shipping, Transport & Logistics','Energy & Natural Resources'],spec:'Port operations, harbour safety, pilotage, offshore supply',
+  about:"I spent fifteen years as Harbour Master at the Port of Aberdeen, responsible for every ship movement in one of the North Sea's busiest ports. Before that I was Deputy Harbour Master at Peterhead, working closely with the fishing fleet, and I started as a master on offshore supply vessels. Together, that gives me a practical view of ports from the bridge, the harbour office and the boardroom."};
+const CHARITIES=[['North East Sea Cadets Trust','OSCR','Gives young people in Aberdeenshire their first time at sea.'],['Seafarers Support Network','Charity Commission','Help for seafarers and their families when times are hard.'],
+  ['Loch Broom Lifeboat Fund','OSCR','Keeps the volunteer lifeboat at Ullapool crewed and ready.'],['Riverside Food Bank','Charity Commission','Emergency food and advice for families in east London.'],
+  ['Young Carers Alliance','Charity Commission','Breaks, clubs and support for children who care for a parent.'],['Coastal Wildlife Rescue','Charity Commission','Rescues and treats injured seals and seabirds on the North Sea coast.'],
+  ['Second Chance Reading','OSCR','Volunteers who help adults in Scotland learn to read.'],['Hospice at Home Teesside','Charity Commission','Nurses who care for people at the end of life in their own homes.']];
+// level sets the call figure; the other offers follow the guide (about 2–4 times the hourly figure per engagement)
+const LV=[['spec','Specialist',100,200,'Manager, practitioner, small business owner'],['senior','Senior',250,400,'Director, head of department, founder'],['exec','Executive',500,0,'CEO, board member, former senior official'],['open','Let the firm decide',0,0,'No suggested figure']];
+const OFF=[['call','A call','By phone or video',1],['advisory','Advisory','A few hours a month of ongoing advice',4],['mentorship','Mentorship','A programme of 4–6 sessions',4],['talk','A talk','At an event, panel or workshop',3]];
+const gbp=n=>'£'+n.toLocaleString('en-GB');
+function amount(k,lv){ const L=LV.find(l=>l[0]===lv), m=(OFF.find(o=>o[0]===k)||[,,,1])[3]; if(!L||lv==='open') return 'Open';
+  return L[3]?gbp(L[2]*m)+'–'+gbp(L[3]*m):gbp(L[2]*m)+'+'; }
+
+let cur=1, reached=1, via='', drafted=false, cvName='', ch=null, photo='';
+const SAVE='dapper-profile-draft';  // new key (6 Dec) for the 3-step form: everything typed so far, so you can finish later
+const form=$('form'), steps=$('steps');
+
+// steps
+steps.innerHTML=TITLES.map((t,i)=>'<li><button type="button" data-go="'+(i+1)+'"><span class="n">'+(i+1)+'</span><span>'+t+'</span></button></li>').join('');
+steps.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b&&!b.disabled) show(+b.dataset.go,true); });
+// sectors, level, offers
+$('inds').innerHTML=IND.map((t,i)=>'<label class="chip"><input type="checkbox" value="'+esc(t)+'" id="in'+i+'"><span>'+esc(t)+'</span></label>').join('');
+function limit(){ const b=[...$('inds').querySelectorAll('input')], n=b.filter(x=>x.checked).length; b.forEach(x=>{ x.disabled=!x.checked&&n>=2; x.parentElement.classList.toggle('off',x.disabled); }); }
+$('inds').addEventListener('change',()=>{ limit(); paint(); save(); });
+$('lvls').innerHTML=LV.map(([k,n,a,b,d])=>'<label class="su-tile r"><input type="radio" name="lvl" value="'+k+'"'+(k==='senior'?' checked':'')+'><b>'+n+'</b>'+(k==='open'?'':'<span class="amt">'+(b?gbp(a)+'–'+gbp(b):gbp(a)+'+')+'</span>')+'<small>'+(k==='open'?d:'an hour · '+d)+'</small></label>').join('');
+function offs(){ const lv=(form.querySelector('input[name=lvl]:checked')||{}).value, was=[...$('offs').querySelectorAll('input:checked')].map(x=>x.value);
+  const keep=was.length||$('offs').children.length?was:['call'];
+  $('offs').innerHTML=OFF.map(([k,n,d])=>'<label class="su-tile"><input type="checkbox" name="off" value="'+k+'"'+(keep.includes(k)?' checked':'')+'><b>'+n+'</b><small>'+d+'<br>'+esc(DS.donText(k,amount(k,lv)))+'</small></label>').join(''); }
+offs();
+$('lvls').addEventListener('change',()=>{ offs(); paint(); save(); });
+$('offs').addEventListener('change',()=>{ paint(); save(); });
+
+// step 1: LinkedIn or Google fill in what they know
+function sayGot(t){ $('got').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0F2A20"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t; $('got').hidden=!t; }
+form.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>{ via=b.dataset.via;
+  form.querySelectorAll('[data-via]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('email').value=LI.email; $('name').value=LI.name;
+  if(via==='li'){ $('headline').value=LI.headline; $('town').value=LI.town; sayGot('Filled in from LinkedIn. Check it\'s right, and add a photo.'); }
+  else sayGot('Signed in with Google. Add your headline and where you\'re based.');
+  paint(); save(); clearErr(); (via==='li'?$('pickphoto'):$('headline')).focus(); });
+
+// files: photo and CV
+const picker=document.createElement('input'); picker.type='file'; picker.hidden=true; document.body.appendChild(picker); let pickFor='';
+picker.onchange=()=>{ const f=picker.files[0]; if(!f) return;
+  if(pickFor==='photo'&&f.type.startsWith('image/')){ const r=new FileReader(); r.onload=()=>{ photo=String(r.result); drawPhoto(); save(); }; r.readAsDataURL(f); }
+  if(pickFor==='cv') readCV(f.name);
+  picker.value=''; };
+$('pickphoto').onclick=()=>{ pickFor='photo'; picker.accept='image/*'; picker.click(); };
+$('pickcv').onclick=$('recv').onclick=()=>{ pickFor='cv'; picker.accept='.pdf,.doc,.docx'; picker.click(); };
+$('useli').onclick=()=>readCV('');
+function drawPhoto(){ if(!photo) return; ['av','pv-av'].forEach(id=>$(id).innerHTML='<img alt="" src="'+photo+'">'); $('pickphoto').textContent='Change photo'; }
+
+// step 2: the CV (or LinkedIn) is read, and the career is drafted for the expert to check
+function readCV(name){
+  cvName=name; $('drop').hidden=true; $('drafted').hidden=true; $('reading').hidden=false; $('cv-e').hidden=true;
+  $('reading').lastChild.textContent=name?'Reading your CV…':'Reading your LinkedIn profile…';
+  setTimeout(()=>{ $('reading').hidden=true; fillDraft(); $('drafted').hidden=false; const h=$('drafted').querySelector('.su-got'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:false}); },matchMedia('(prefers-reduced-motion: reduce)').matches?200:1100);
 }
-chips(document.getElementById('inds'),inds,['Shipping, Transport & Logistics','Energy & Natural Resources'],'ind',2);
-chips(document.getElementById('fmts'),fmts,['Phone or video call','Written advice','Site visit'],'fmt',0);
+function fillDraft(){ drafted=true;
+  $('jobs').innerHTML=''; CV.jobs.forEach(j=>addJob(j));
+  [...$('inds').querySelectorAll('input')].forEach(x=>x.checked=CV.ind.includes(x.value)); limit();
+  $('spec').value=CV.spec; $('about').value=CV.about; showDrafted(); paint(); save(); }
+function showDrafted(){ $('from').textContent=cvName?'Drafted from your CV. Please check it.':'Drafted from your LinkedIn profile. Please check it.';
+  $('fname').textContent=cvName?cvName:''; $('recv').textContent=cvName?'Use a different CV':'Upload a CV instead'; }
+function addJob(j,edit){ const d=document.createElement('div'); d.className='su-job';
+  d.innerHTML='<b></b><span class="when"></span><button type="button" class="small" data-edit>Edit</button><p></p>';
+  d.querySelector('b').textContent=j[0]; d.querySelector('.when').textContent=j[1]; d.querySelector('p').textContent=j[2];
+  $('jobs').appendChild(d); if(edit) d.querySelector('[data-edit]').click(); }
+$('jobs').addEventListener('click',e=>{ const b=e.target.closest('[data-edit]'); if(!b) return; const j=b.closest('.su-job'), on=b.textContent==='Edit';
+  j.querySelectorAll('b,.when,p').forEach(x=>x.contentEditable=on?'true':'false'); b.textContent=on?'Done':'Edit'; if(on) j.querySelector('b').focus(); else { paint(); save(); } });
+$('jobs').addEventListener('input',()=>{ paint(); save(); });
+$('addjob').onclick=()=>addJob(['Job title, organisation','Start year – end year','What you did there, in a sentence or two.'],true);
+
+// step 3: charity search
+function chList(){ const v=$('csearch').value.trim().toLowerCase(); if(!v){ $('clist').hidden=true; return; }
+  const hits=CHARITIES.filter(c=>c[0].toLowerCase().includes(v)||c[2].toLowerCase().includes(v)).slice(0,5);
+  $('clist').innerHTML=hits.length?hits.map(c=>'<li><button type="button" data-ch="'+esc(c[0])+'"><b>'+esc(c[0])+'</b><small>'+esc(c[2])+'</small></button></li>').join(''):'<li><small style="display:block;padding:10px 12px">No registered charity found. Try another name.</small></li>';
+  $('clist').hidden=false; }
+$('csearch').addEventListener('input',chList);
+$('clist').addEventListener('click',e=>{ const b=e.target.closest('[data-ch]'); if(!b) return; ch=CHARITIES.find(c=>c[0]===b.dataset.ch); drawCh(); save(); $('chchg').focus(); });
+$('chchg').onclick=()=>{ ch=null; drawCh(); save(); $('csearch').focus(); };
+function drawCh(){ $('chcard').hidden=!ch; $('csearch').closest('.f').hidden=!!ch; $('clist').hidden=true;
+  if(ch){ $('chname').textContent=ch[0]; $('chdesc').textContent=ch[2]+' Checked against the '+(ch[1]==='OSCR'?'Scottish Charity Regulator (OSCR)':'Charity Commission')+' register.'; $('ch-e').hidden=true; } else $('csearch').value='';
+  paint(); }
+
+// the preview beside the form fills in as you go
+const V=id=>$(id).value.trim();
+const empty=t=>'<span class="e">'+t+'</span>';
+function lvl(){ return (form.querySelector('input[name=lvl]:checked')||{}).value||'senior'; }
+function paint(){
+  $('pv-n').innerHTML=V('name')?esc(V('name')):empty('Your name');
+  $('pv-h').innerHTML=V('headline')?esc(V('headline')):empty('Your headline');
+  const y=years(); $('pv-t').innerHTML=(V('town')?'Based in '+esc(V('town')):empty('Where you\'re based'))+(y?' · '+y+' years':'');
+  const tags=V('spec').split(',').map(x=>x.trim()).filter(Boolean).slice(0,3);
+  $('pv-tags').innerHTML=tags.length?tags.map(t=>'<li>'+esc(t.charAt(0).toUpperCase()+t.slice(1))+'</li>').join(''):'<li>'+empty('What you\'re known for')+'</li>';
+  $('pv-ch').innerHTML=ch?esc(ch[0]):empty('Your charity');
+  $('pv-don').textContent=DS.donText('call',amount('call',lvl()));
+}
+function jobs(){ return [...$('jobs').querySelectorAll('.su-job')].map(j=>[j.querySelector('b').textContent.trim(),j.querySelector('.when').textContent.trim(),j.querySelector('p').textContent.trim()]); }
+function years(){ const ys=jobs().map(j=>(/\b(19|20)\d{2}\b/.exec(j[1])||[])[0]).filter(Boolean).map(Number); return ys.length?new Date().getFullYear()-Math.min(...ys):0; }
+['email','name','headline','town','spec','about'].forEach(id=>$(id).addEventListener('input',()=>{ paint(); save(); }));
+
+// saved as you go
+function save(){ try{ localStorage.setItem(SAVE,JSON.stringify({cur,reached,via,drafted,cvName,ch:ch&&ch[0],photo:photo.length<400000?photo:'',
+  v:Object.fromEntries(['email','name','headline','town','spec','about'].map(id=>[id,$(id).value])),
+  ind:[...$('inds').querySelectorAll('input:checked')].map(x=>x.value),lvl:lvl(),off:[...$('offs').querySelectorAll('input:checked')].map(x=>x.value),jobs:jobs(),
+  d:[$('d1').checked,$('d2').checked]})); }catch(e){} }
+function load(){ let s=null; try{ s=JSON.parse(localStorage.getItem(SAVE)||'null'); }catch(e){} if(!s) return 1;
+  via=s.via||''; drafted=!!s.drafted; cvName=s.cvName||''; photo=s.photo||''; ch=CHARITIES.find(c=>c[0]===s.ch)||null; reached=s.reached||1;
+  Object.entries(s.v||{}).forEach(([k,v])=>{ if($(k)) $(k).value=v; });
+  if(via){ form.querySelectorAll('[data-via]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.via===via))); }
+  [...$('inds').querySelectorAll('input')].forEach(x=>x.checked=(s.ind||[]).includes(x.value)); limit();
+  const r=form.querySelector('input[name=lvl][value="'+(s.lvl||'senior')+'"]'); if(r) r.checked=true; offs();
+  [...$('offs').querySelectorAll('input')].forEach(x=>x.checked=(s.off||['call']).includes(x.value));
+  if(drafted){ $('jobs').innerHTML=''; (s.jobs||[]).forEach(j=>addJob(j)); $('drop').hidden=true; $('drafted').hidden=false; showDrafted(); }
+  (s.d||[]).forEach((v,i)=>$('d'+(i+1)).checked=v);
+  drawPhoto(); drawCh(); return Math.min(3,s.cur||1); }
+
+// checks
+const ERRS=['email-e','name-e','headline-e','town-e','inds-e','about-e','cv-e','ch-e','off-e','d-e'];
+function clearErr(){ ERRS.forEach(id=>{ $(id).hidden=true; const i=$(id.replace(/-e$/,'')); if(i) i.removeAttribute('aria-invalid'); }); }
+function say(id,msg){ const el=$(id), inp=$(id.replace(/-e$/,'')); el.textContent=msg; el.hidden=!msg; if(inp) inp.setAttribute('aria-invalid',msg?'true':'false'); return !msg; }
+const CHECK={
+  1(){ let ok=true; const em=V('email');
+    ok=say('email-e',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'Please enter your email address.':(DS.userByEmail(em)?'There\'s already an account for this email.':''))&&ok;
+    if(DS.userByEmail(em)) $('email-e').innerHTML='There\'s already an account for this email. <a class="tl" href="signin.html">Sign in instead.</a>';
+    ok=say('name-e',V('name')?'':'Please enter your full name.')&&ok;
+    ok=say('headline-e',V('headline')?'':'Please add a headline, such as your best-known role.')&&ok;
+    ok=say('town-e',V('town')?'':'Please say where you\'re based.')&&ok; return ok; },
+  2(){ if(!drafted) return say('cv-e','Please upload your CV, or use your LinkedIn profile.');
+    let ok=say('inds-e',$('inds').querySelector('input:checked')?'':'Please pick at least one sector.');
+    ok=say('about-e',V('about').length>=40?'':'Please write a few sentences about your career.')&&ok; return ok; },
+  3(){ let ok=say('ch-e',ch?'':'Please choose your charity.');
+    ok=say('off-e',$('offs').querySelector('input:checked')?'':'Please tick at least one thing you\'re happy to do.')&&ok;
+    ok=say('d-e',$('d1').checked&&$('d2').checked?'':'Please tick both boxes.')&&ok; return ok; }
+};
+
 function show(n,user){
-  cur=n;
+  cur=n; reached=Math.max(reached,Math.min(n,3));
   form.querySelectorAll('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n);
-  steps.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('cur',i+1===n);b.classList.toggle('done',i+1<n||n===9);b.querySelector('.n').textContent=(i+1<n||n===9)?'✓':(i+1);});
-  document.getElementById('barfill').style.width=(n===9?100:((n-1)/8*100+4))+'%';
-  document.getElementById('bar').setAttribute('aria-valuenow',Math.min(n,8));
-  document.getElementById('back').style.visibility=(n===1||n===9)?'hidden':'visible';
-  document.getElementById('navrow').hidden=n===9;
-  document.getElementById('next').textContent=n===8?'Publish my profile':'Continue →';
-  try{ if(n>1&&n<9) localStorage.setItem(SAVE,String(n)); else if(n===9) localStorage.removeItem(SAVE); }catch(e){}
+  steps.querySelectorAll('button').forEach((b,i)=>{ const k=i+1, done=k<n||n===4;
+    b.classList.toggle('done',done); b.querySelector('.n').innerHTML=done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':k;
+    b.disabled=n===4||k>reached; if(k===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  $('back').style.visibility=n===1||n===4?'hidden':'visible';
+  $('navrow').hidden=n===4;
+  $('next').textContent=n===3?'Publish my profile':'Continue →';
+  if(n<4) save();
   if(!user) return;
-  // swap in place: the page keeps its position; only the form card's own scroll goes back to the top
-  form.scrollTop=0;
   const h=form.querySelector('[data-step="'+n+'"] h2'); if(h) h.focus({preventScroll:true});
-  // on phones the card doesn't scroll inside, so if its top has moved above the screen, bring the form (never the page top) back into view
-  const top=form.getBoundingClientRect().top, bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar'))||86;
+  const top=form.getBoundingClientRect().top, bar=($('site-head')||{}).offsetHeight||80;
   if(top<bar) window.scrollBy({top:top-bar-16,behavior:'instant'});
 }
-document.getElementById('back').onclick=()=>show(Math.max(1,cur-1),true);
-// Publishing (2 Nov): creates the expert account and profile in the shared store, signs in, then "You're live!"
-const V=id=>document.getElementById(id).value.trim();
-function draft(){
-  const lvl=document.querySelector('input[name=lvl]:checked'), lv=lvl?lvl.closest('.level'):null, sug=document.querySelector('input[name=sug]:checked');
-  const range=lv?lv.querySelector('.amt').textContent:'Open';
-  const don=sug&&sug.id==='sug3'?'Open':(sug&&sug.id==='sug1'?range.split(/[–+]/)[0].replace(/\s/g,''):range);
-  return {n:V('name'),top:V('headline'),cur:V('headline'),loc:V('town'),yrs:+V('years')||0,linkedin:V('linkedin'),
-    ind:[...document.querySelectorAll('#inds input:checked')].map(c=>c.nextElementSibling.textContent),
-    spec:V('spec').split(',').map(x=>x.trim()).filter(Boolean),about:V('about'),
-    jobs:[...document.querySelectorAll('.job')].map(j=>[j.querySelector('b').textContent.trim(),j.querySelector('.when').textContent.trim(),j.querySelector('p').textContent.trim()]),
-    edu:V('edu'),lang:V('lang'),ch:document.getElementById('chname').textContent.trim(),chd:document.getElementById('chdesc').textContent.replace(/^Checked against[^.]*\.\s*/,'').trim(),why:V('why'),
-    don,donk:don==='Open'?'the firm decides':(sug&&sug.id==='sug1'?'suggested per hour':'per hour for calls'),
-    fmts:[...document.querySelectorAll('#fmts input:checked')].map(c=>c.nextElementSibling.textContent),avail:V('avail'),
-    email:V('email').toLowerCase(),cemail:V('cemail'),phone:V('phone')};
-}
-function fillPreview(){ const d=draft(), t=(id,v)=>document.getElementById(id).textContent=v;
-  t('pv-name',d.n); t('pv-town','Based in '+d.loc); t('pv-pos',d.cur+' · '+d.yrs+" years' experience"); t('pv-ind',d.ind.join(' · ')||'None chosen yet'); t('pv-about',d.about); t('pv-ch',d.ch); }
+$('back').onclick=()=>show(Math.max(1,cur-1),true);
+form.addEventListener('submit',e=>{ e.preventDefault(); if(cur>3) return;
+  if(!CHECK[cur]()){ const f=form.querySelector('[data-step="'+cur+'"] [aria-invalid="true"]')||form.querySelector('[data-step="'+cur+'"] .err:not([hidden])'); if(f){ if(f.focus&&f.matches('input,textarea')) f.focus(); f.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
+  clearErr();
+  if(cur===3){ publish(); try{ localStorage.removeItem(SAVE); }catch(e){} }
+  show(cur+1,true); });
+['d1','d2'].forEach(id=>$(id).addEventListener('change',save));
+
+// publishing creates the expert account and profile in the shared store and signs in
 function publish(){
-  const d=draft();
+  const lv=lvl(), offers={}; [...$('offs').querySelectorAll('input:checked')].forEach(x=>offers[x.value]=amount(x.value,lv));
+  const first=offers.call?['call',offers.call]:(DS.offersOf({offers})[0]||['call','Open']);
+  const spec=V('spec').split(',').map(x=>x.trim()).filter(Boolean);
+  const FM={call:'Phone or video call',talk:'Talk or presentation',mentorship:'Mentoring'};
+  const d={n:V('name'),top:V('headline'),cur:V('headline'),senior:V('headline'),loc:V('town'),yrs:years(),linkedin:via==='li'?'linkedin.com/in/'+V('name').toLowerCase().replace(/[^a-z]+/g,'-'):'',
+    ind:[...$('inds').querySelectorAll('input:checked')].map(x=>x.value),spec,skills:spec.slice(0,2).map(x=>x.charAt(0).toUpperCase()+x.slice(1)),about:V('about'),jobs:jobs(),
+    edu:'',lang:'',ch:ch[0],chd:ch[2],why:'',offers,don:first[1],donk:first[1]==='Open'?'the firm decides':(first[0]==='call'?'per hour for calls':'suggested '+DS.offerUnit(first[0])),
+    fmts:Object.keys(offers).map(k=>FM[k]).filter(Boolean),avail:'',email:V('email').toLowerCase(),cemail:V('email'),phone:''};
   const u=DS.update(st=>{ const id='e'+(++st.seq);
     st.experts.push(Object.assign({},d,{id,status:'live',showTotal:false,notify:{requests:true,messages:true,questions:true},shared:{linkedin:false,charity:false},created:new Date().toISOString()}));
     const user={id:'u-'+id,role:'expert',email:d.email,name:d.n,ref:id}; st.users.push(user); return user; });
   DS.signIn(u.id);
-  const what=d.spec.length?d.spec.slice(0,2).join(' or ').toLowerCase():(d.ind[0]||'my field').toLowerCase();
-  document.getElementById('li-post').value="I've joined Nestorly. If your organisation needs "+what+", ask me, and the donation goes to "+d.ch+".";
-  document.getElementById('li-open').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(document.getElementById('li-post').value);
-  document.getElementById('ch-note').value='Hello '+d.ch+' team,\n\nI\'ve joined Nestorly, where organisations ask experts for their knowledge and, instead of paying the expert, donate to the expert\'s chosen charity. I\'ve chosen you, so every conversation I have becomes a donation to your work.\n\nIf you\'d like to share this with your supporters, firms can find me by searching "'+d.n+'" on Nestorly.\n\nWith best wishes,\n'+d.n;
-  return u;
+  const what=spec.length?spec.slice(0,2).join(' or ').toLowerCase():(d.ind[0]||'my field').toLowerCase();
+  $('li-post').value="I've joined GiveWise. If your organisation needs "+what+", ask me, and the donation goes to "+d.ch+".";
+  $('li-open').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent($('li-post').value);
 }
-function copyText(ta,ok,flag){ ta.select(); const done=()=>{ document.getElementById(ok).textContent='Copied'; const me=DS.me(); if(me) DS.update(st=>{ const ex=st.experts.find(x=>x.id===me.ref); if(ex){ ex.shared=ex.shared||{}; ex.shared[flag]=true; } }); };
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done,()=>{ try{document.execCommand('copy');}catch(e){} done(); }); else { try{document.execCommand('copy');}catch(e){} done(); } }
-document.getElementById('li-copy').onclick=()=>copyText(document.getElementById('li-post'),'li-ok','linkedin');
-document.getElementById('ch-copy').onclick=()=>copyText(document.getElementById('ch-note'),'ch-ok','charity');
-document.getElementById('li-open').addEventListener('click',()=>{ const me=DS.me(); if(me) DS.update(st=>{ const ex=st.experts.find(x=>x.id===me.ref); if(ex){ ex.shared=ex.shared||{}; ex.shared.linkedin=true; } }); });
-form.addEventListener('submit',e=>{e.preventDefault();
-  if(cur===1){ const em=V('email'), er=document.getElementById('email-e');
-    const msg=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'Please enter your email address.':(DS.userByEmail(em)?'There\'s already an account for this email. Sign in instead.':'');
-    er.innerHTML=msg.replace('Sign in instead.','<a class="link" href="signin.html">Sign in instead.</a>'); er.hidden=!msg; document.getElementById('email').setAttribute('aria-invalid',msg?'true':'false');
-    if(msg){ document.getElementById('email').focus(); return; } }
-  if(cur===8) publish();
-  show(Math.min(9,cur+1),true);
-  if(cur===8) fillPreview();
-});
-// returning to an unfinished profile (saved as you go) reopens at the saved step
-let saved=0; try{ saved=+(localStorage.getItem(SAVE)||0); }catch(e){}
-show(saved>1&&saved<9?saved:1);
-if(cur===8) fillPreview();
-steps.addEventListener('click',()=>{ if(cur===8) fillPreview(); });
-(function(){ // top bar height drives the snap offsets and the form area's height
-  const head=document.getElementById('site-head'); if(!head) return;
-  const set=()=>document.documentElement.style.setProperty('--topbar',head.offsetHeight+'px');
-  set(); if('ResizeObserver' in window) new ResizeObserver(set).observe(head); addEventListener('resize',set);
-})();
-// opens at the header as usual; with #form, or when returning to an unfinished profile, opens straight at the form
-if(location.hash==='#form'||(saved>1&&saved<9)){
-  const go=()=>{ const area=document.getElementById('formarea'), bar=document.getElementById('site-head').offsetHeight;
-    window.scrollTo({top:area.getBoundingClientRect().top+scrollY-bar,behavior:'instant'}); };
-  if('scrollRestoration' in history) history.scrollRestoration='manual';
-  requestAnimationFrame(go); addEventListener('load',go);
-}
+function mark(){ const me=DS.me(); if(me) DS.update(st=>{ const ex=st.experts.find(x=>x.id===me.ref); if(ex){ ex.shared=ex.shared||{}; ex.shared.linkedin=true; } }); }
+$('li-copy').onclick=()=>{ const t=$('li-post'); t.select(); const ok=()=>{ $('li-ok').textContent='Copied'; mark(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok,()=>{ try{document.execCommand('copy');}catch(e){} ok(); }); else { try{document.execCommand('copy');}catch(e){} ok(); } };
+$('li-open').addEventListener('click',mark);
 
-document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>document.getElementById('next').click());
-const picker=document.createElement('input');picker.type='file';picker.hidden=true;document.body.appendChild(picker);let pickFor=null;
-picker.onchange=()=>{ if(!pickFor||!picker.files[0]) return; const f=picker.files[0];
-  if(pickFor.closest('.photo')&&f.type.startsWith('image/')){const av=pickFor.closest('.photo').querySelector('.avatar');av.innerHTML='<img alt="Your photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%" src="'+URL.createObjectURL(f)+'">';pickFor.textContent='Change photo';}
-  else { const d=pickFor.closest('.drop'); if(d){ d.querySelector('b').textContent=f.name; } }
-  picker.value=''; };
-document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pickFor=b;picker.accept=b.closest('.photo')?'image/*':'.pdf,.doc,.docx';picker.click();});
-function wireEdit(b){ b.onclick=()=>{ const j=b.closest('.job'), on=b.textContent==='Edit';
-  j.querySelectorAll('b,.when,p').forEach(x=>{x.contentEditable=on?'true':'false';x.style.outline=on?'2px dashed var(--cobalt)':'';x.style.outlineOffset='3px';});
-  b.textContent=on?'Done':'Edit'; if(on) j.querySelector('b').focus(); }; }
-document.querySelectorAll('[data-edit]').forEach(wireEdit);
-document.querySelectorAll('[data-addrole]').forEach(b=>b.onclick=()=>{ const j=document.createElement('div'); j.className='job';
-  j.innerHTML='<b>Job title, organisation</b><span class="when">Start year – end year</span><button type="button" class="small" data-edit>Edit</button><p>What you did there, in a sentence or two.</p>';
-  b.before(j); const e=j.querySelector('[data-edit]'); wireEdit(e); e.click(); });
+(function(){ const head=$('site-head'); if(!head) return; const set=()=>document.documentElement.style.setProperty('--topbar',head.offsetHeight+'px'); set(); if('ResizeObserver' in window) new ResizeObserver(set).observe(head); addEventListener('resize',set); })();
+show(load()); paint();
+})();
 </script>
 </body></html>
