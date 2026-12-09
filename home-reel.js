@@ -130,7 +130,9 @@
 
     // ---- starting, looping, pausing
     function fresh(){ G[spec.slot]={json:JSON.stringify(spec.seed?spec.seed(DS.seed()):DS.seed()),v:1}; }
-    async function boot(){ // the first page, at its first camera position: the film's opening frame
+    let bootP=null, claimed=-1;
+    function boot(){ return bootP=boot0(); }
+    async function boot0(){ // the first page, at its first camera position: the film's opening frame
       cancel(); const g=gen; fresh(); state='booting';
       await load(F[act],spec.start,spec.as); F[act].classList.add('on'); F[1-act].classList.remove('on'); show(spec.startLabel);
       if(g!==gen) throw STOP;
@@ -138,7 +140,10 @@
     }
     async function play(fromStart){
       for(;;){
+        // 9 Dec: if the page is already loading its opening frame, wait for it rather than starting again (the two used to cancel each other)
+        if(state==='booting'&&bootP){ try{ await bootP; }catch(e){} if(state==='ready') fromStart=false; }
         if(fromStart||state!=='ready'){ try{ await boot(); }catch(e){ if(e!==STOP) console.warn('film',spec.name,e); return; } }
+        if(claimed===gen) return; claimed=gen; // only one run per opening frame, however many times play() was asked
         const g=gen; state='running'; veil.style.transition='opacity .45s'; veil.style.opacity=0; clockOn();
         try{
           await spec.script(A); state='done'; await A.wait(2800);
@@ -156,7 +161,7 @@
       user=false; if(state==='running') clockOn(); else play(true);
     });
     const pinned=()=>!!root.closest('.how.pinned');
-    const warm=()=>{ if(!booted) booted=(RM.matches?still():boot().catch(()=>{})); return booted; };
+    const warm=()=>{ if(!booted) booted=(RM.matches?still():(state==='idle'?boot().catch(()=>{}):Promise.resolve())); return booted; };
     if('IntersectionObserver' in window){
       new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) warm(); }),{rootMargin:'900px 0px'}).observe(root);
       new IntersectionObserver(es=>es.forEach(e=>{ seen=e.isIntersecting; if(pinned()) return; if(!seen){ if(playing) clockOff(); } else if(!user&&!RM.matches){ if(state==='running') clockOn(); else warm().then(()=>{ if(seen&&!user&&state!=='running') play(); }); } }),{threshold:.35}).observe(root);

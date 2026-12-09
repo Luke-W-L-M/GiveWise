@@ -198,3 +198,11 @@ body.home .top nav .tb-menu a,body.home .tb-menu li>button,body.home .tb-menu .t
 body.home .tb-menu .tb-who span{color:var(--ink-2)}
 body.home .top nav .tb-menu a:hover,body.home .tb-menu li>button:hover{background:var(--mint);color:var(--ink)}
 body.home .tb-menu a:focus-visible,body.home .tb-menu li>button:focus-visible{outline-color:var(--ink)}
+
+/* 9 Dec 2026, later (Luke): everything spreads wider on big screens. Content used to stop about 2 inches in from each side
+   of a large monitor (1328px); it now runs to about 1 inch (1600px). Laptops (1440px and under) look the same as before,
+   because the page margin there is already smaller than this cap. */
+:root{--wide:1600px}
+.home .wrap,.home .foot .inner{max-width:var(--wide)}
+.home .inner{max-width:var(--wide)}
+.home .fhero .inner,.home .fres>.inner{max-width:var(--wide)}
