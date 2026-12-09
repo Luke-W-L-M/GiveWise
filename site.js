@@ -37,7 +37,7 @@
     // the homepage search and offer cards lead to both pages, and the footer still lists them.
     head.className='top gut nb';
     head.innerHTML = '<a href="index.html" class="tb-home" aria-label="GiveWise home">'+LOGO('navy')+'</a>'+MENU+
-      '<div class="tb-links" id="tb-links"><nav aria-label="Main"><a href="join.html"'+cls('join.html')+'>For experts</a></nav>'+
+      '<div class="tb-links" id="tb-links"><nav aria-label="Main"><a href="ways.html"'+cls('ways.html')+'>Ways to work</a><a href="join.html"'+cls('join.html')+'>For experts</a></nav>'+
       '<nav class="r" aria-label="Account">'+cta()+'<a href="signin.html"'+cls('signin.html')+'>Sign in</a>'+
       (here==='create-profile.html'?'':'<a class="tb-signup" href="create-profile.html">Sign up as an expert</a>')+'</nav></div>';   // 6 Dec (Luke): "Sign up as an expert" in the bar
     wireMenu();
@@ -45,8 +45,9 @@
     // signed in (2 Nov): role-aware links, the bell and the account menu
     const ex = me.role==='expert', dash = DS.home(me);
     const left = ex
-      ? '<a href="expert-dashboard.html"'+(here===dash&&location.hash!=='#questions'?' class="here"':'')+'>Dashboard</a><a href="expert-dashboard.html#questions"'+(here===dash&&location.hash==='#questions'?' class="here"':'')+'>Open questions</a>'
+      ? '<a href="expert-dashboard.html"'+cls('expert-dashboard.html')+'>Dashboard</a>'   // 9 Dec (Luke): "Open questions" dropped from the top bar; it's a tab inside the dashboard
       : '<a href="firm-dashboard.html"'+cls('firm-dashboard.html')+'>Dashboard</a>';   // firm (5 Dec): Dashboard only; searching starts on the homepage
+    // 8 Dec 2026 (Luke): "Ways to work" (advisory, mentorship, calls, speaking, workshops) sits beside Dashboard for everyone
     const items = ex
       ? [['Dashboard',dash],['Donations & impact',dash+'#donations'],['Profile & settings',dash+'#profile']]
       : [['Dashboard',dash],['Donations & receipts',dash+'#donations'],['Organisation & settings',dash+'#account']];
@@ -54,7 +55,7 @@
     const initials = me.name.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
     head.className='top gut tb-in nb';
     head.innerHTML = '<a href="index.html" class="tb-home" aria-label="GiveWise home">'+LOGO('navy')+'</a>'+MENU+   // logo goes home for everyone (5 Dec)
-      '<div class="tb-links" id="tb-links"><nav aria-label="Main">'+left+'</nav></div>'+
+      '<div class="tb-links" id="tb-links"><nav aria-label="Main">'+left+'<a href="ways.html"'+cls('ways.html')+'>'+(ex?'Ways to work':'Ways we help')+'</a></nav></div>'+   // 9 Dec (Luke): firms see "Ways we help", experts "Ways to work"
       '<nav class="r tb-acc" aria-label="Your account">'+
         '<div class="tb-pop"><button type="button" class="tb-bell" id="tb-bell" aria-expanded="false" aria-controls="tb-alerts">'+BELL+'<span class="tb-count" id="tb-count" hidden></span><span class="sr">Alerts</span></button>'+
           '<div class="tb-menu tb-alerts" id="tb-alerts" hidden><div class="tb-mh"><b>Alerts</b><button type="button" id="tb-readall">Mark all read</button></div><ul id="tb-alist"></ul></div></div>'+
@@ -93,7 +94,7 @@
       '<div>'+LOGO('cream').replace('class="logo ','class="mark ')+
       '<p>GiveWise is a community interest company. We never touch the money: 100% of every donation goes straight to the expert\'s chosen charity.</p>'+
       '<p>Questions? <span style="color:#fff;font-weight:700">hello@givewise.org.uk</span></p></div>'+
-      '<div><h4>Pages</h4><ul><li><a href="find.html">Find an expert</a></li><li><a href="mentorship.html">Mentorship and advisory</a></li><li><a href="join.html">Join as an expert</a></li><li><a href="signin.html">Sign in</a></li></ul></div>'+
+      '<div><h4>Pages</h4><ul><li><a href="find.html">Find an expert</a></li><li><a href="ways.html">Ways to work</a></li><li><a href="mentorship.html">Mentorship and advisory</a></li><li><a href="join.html">Join as an expert</a></li><li><a href="signin.html">Sign in</a></li></ul></div>'+
       '<div><h4>Small print</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#conduct">Code of conduct</a></li><li><a href="legal.html#cookies">Cookies</a></li><li><a href="emails.html">Emails</a></li></ul></div>'+
       '<div class="base"><span>\u00a9 2026 GiveWise CIC</span></div></div>'+
       '<dialog class="enldlg" id="reset-dlg" aria-labelledby="reset-h"><div class="gatecard"><h2 id="reset-h">Start again with the sample data?</h2><p>This clears everything created in this browser (profiles, firm accounts, requests, messages) and puts the sample data back. You\'ll be signed out.</p><div class="acts"><button type="button" class="btn" id="reset-yes">Reset</button><button type="button" class="btn ghost" id="reset-no">Cancel</button></div></div></dialog>';
@@ -291,6 +292,8 @@
   window.DapperFirm={
     // backed by the shared store (2 Nov): signed in as a firm account
     signedIn(){ const u=window.DS&&DS.me(); return !!(u&&u.role==='firm'); },
+    // 9 Dec (Luke): signed-in experts can read other experts' full profiles too; only requests need a firm account
+    canView(){ const u=window.DS&&DS.me(); return !!(u&&(u.role==='firm'||u.role==='expert')); },
     signIn(userId){ if(window.DS&&userId) DS.signIn(userId); },
     signOut(){ if(window.DS) DS.signOut(); },
     // every verified firm gets the first badge; "Reliable donor" after 3 out of 3 donations on time (no numbers shown)
@@ -351,7 +354,7 @@
 (function(){
   window.NestorlyOpen=function(id,from){
     const DS=window.DS, x=DS&&DS.expert(id); if(!x) return;
-    if(window.DapperFirm&&DapperFirm.signedIn()){ location.href='expert.html?id='+encodeURIComponent(id); return; }
+    if(window.DapperFirm&&DapperFirm.canView()){ location.href='expert.html?id='+encodeURIComponent(id); return; }
     try{ sessionStorage.setItem('dapper-signup-expert',JSON.stringify({i:id,n:x.n})); }catch(e){}
     let d=document.getElementById('xgate');
     if(!d){ d=document.createElement('dialog'); d.className='enldlg'; d.id='xgate'; d.setAttribute('aria-labelledby','xgate-h');
@@ -364,4 +367,29 @@
     if(!d.showModal){ location.href='firm-signup.html?from=expert'; return; }
     document.documentElement.style.overflow='hidden'; d.showModal(); d.querySelector('.enldlg-x').focus();
   };
+})();
+
+// Signed in as an expert (9 Dec, Luke): profiles are open, but any request link asks for a firm account first.
+(function(){
+  const DS=window.DS, me=DS&&DS.me(); if(!me||me.role!=='expert') return;
+  function need(from,name){
+    let d=document.getElementById('fgate');
+    if(!d){ d=document.createElement('dialog'); d.className='enldlg'; d.id='fgate'; d.setAttribute('aria-labelledby','fgate-h');
+      d.innerHTML='<div class="enldlg-in"><button type="button" class="enldlg-x" aria-label="Close"><span aria-hidden="true">×</span></button><div class="gatecard"><h2 id="fgate-h">Requests come from firm accounts</h2><p id="fgate-p"></p><div class="acts"><a class="btn" href="firm-signup.html?from=expert">Create a firm account</a><button type="button" class="btn ghost" id="fgate-no">Keep browsing</button></div></div></div>';
+      document.body.appendChild(d);
+      const close=()=>{ d.close(); document.documentElement.style.overflow=''; if(d._from) d._from.focus(); };
+      d.querySelector('.enldlg-x').onclick=close; d.querySelector('#fgate-no').onclick=close;
+      d.addEventListener('cancel',e=>{ e.preventDefault(); close(); }); d.addEventListener('click',e=>{ if(e.target===d) close(); }); }
+    d._from=from||null;
+    d.querySelector('#fgate-p').textContent='You\'re signed in as an expert, so you can read every profile. To request time'+(name?' with '+name:'')+', create a free firm account for your organisation. Your expert profile stays as it is.';
+    if(!d.showModal){ location.href='firm-signup.html?from=expert'; return; }
+    document.documentElement.style.overflow='hidden'; d.showModal(); d.querySelector('.enldlg-x').focus();
+  }
+  window.NestorlyNeedFirm=need;
+  document.addEventListener('click',ev=>{
+    const a=ev.target.closest&&ev.target.closest('a[href^="request.html"]'); if(!a) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const id=new URLSearchParams(a.getAttribute('href').split('?')[1]||'').get('expert'), x=id&&DS.expert(id);
+    need(a, x?x.n:'');
+  },true);
 })();

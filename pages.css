@@ -257,3 +257,110 @@
   .mh,.mb,.mf{padding-inline:20px}
   .mb .hb{width:100%}
 }
+
+/* ---------- Ways to work (8 Dec 2026): one section per offer, photo and text side by side, alternating ---------- */
+.wy-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.wy-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:700;text-decoration:none;transition:background-color .2s ease}
+.wy-jump a:hover{background:var(--lemon)}
+.wy-jump a:first-child{background:var(--ink);color:var(--mint)}
+.wy-sc{box-shadow:inset 0 1px 0 var(--rule)}
+.wy-ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:inset 0 0 0 1px var(--rule)}
+.wy-t{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.wy-t h2{margin:0;font-size:clamp(36px,4vw,60px);line-height:1}
+.wy-line{margin:0;font-size:20px;line-height:1.45;font-weight:600;max-width:34ch}
+.wy-f{margin:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.wy-f div{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.wy-f dt{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.wy-f dd{margin:4px 0 0;font-size:16.5px;line-height:1.4;font-weight:600}
+.wy-ex{margin:0;padding:16px 18px;border-radius:16px;background:var(--field);font-size:16.5px;line-height:1.5;max-width:52ch}
+.wy-ex b{display:block;margin-bottom:4px;font-size:13.5px}
+.wy-plus{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink-2)}
+.wy-names{display:none}
+.wy-panels{display:flex;flex-direction:column}
+.wy-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(48px,6vw,88px);scroll-margin-top:84px}
+.wy-p+.wy-p{box-shadow:inset 0 1px 0 var(--rule)}
+.wy-p:nth-child(even) .wy-ph{order:2}
+@media (max-width:800px){ .wy-p{grid-template-columns:1fr} .wy-p:nth-child(even) .wy-ph{order:0} .wy-f{grid-template-columns:1fr} }
+/* wide screens: names on the left stay put; the active one opens its details on the right as you scroll */
+.wy-sc.pinned{height:calc(100vh - var(--wy-top) + var(--wy-run));padding-block:0}
+.wy-sc.pinned .wy-pin{position:sticky;top:var(--wy-top);height:calc(100vh - var(--wy-top) - 24px);display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,64px);align-items:center}
+.wy-sc.pinned .wy-names{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.wy-names a{display:flex;align-items:baseline;gap:14px;padding:6px 0;color:var(--ink);text-decoration:none;font:700 clamp(30px,3.2vw,52px)/1.05 var(--disp);opacity:.3;transition:opacity .35s ease,transform .45s var(--ease-out)}
+.wy-names a:hover{opacity:.6}
+.wy-names a.on{opacity:1;transform:translateX(10px)}
+.wy-names .wy-n{font:700 15px/1 var(--txt);letter-spacing:.04em}
+.wy-names a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.wy-sc.pinned .wy-panels{position:relative;height:100%}
+.wy-sc.pinned .wy-p{position:absolute;inset:0;padding:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .4s ease,transform .55s var(--ease-out),visibility 0s linear .4s}
+.wy-sc.pinned .wy-p.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .55s var(--ease-out),visibility 0s}
+.wy-sc.pinned .wy-p:nth-child(even) .wy-ph{order:0}
+.wy-sc.pinned .wy-ph{aspect-ratio:auto;height:min(100%,560px)}
+.wy-sc.pinned .wy-t{gap:14px}
+.wy-sc.pinned .wy-t h2{font-size:clamp(32px,3vw,48px)}
+.wy-sc.pinned .wy-line{font-size:18px}
+.wy-sc.pinned .wy-f dd{font-size:15.5px}
+.wy-sc.pinned .wy-ex,.wy-sc.pinned .wy-plus{font-size:15.5px}
+@media (prefers-reduced-motion:reduce){ .wy-names a,.wy-sc.pinned .wy-p{transition:none;transform:none} }
+
+/* ---------- Ways to work, 9 Dec 2026 (Luke): title only, then the five as big photo tiles stacked down the left.
+   The tile you're on grows and lights up; the right side holds its details, an example and recent activity. ---------- */
+body.wy-page,body.wy-page::before{background-color:#E3F1D2}
+.wy-top{padding-bottom:clamp(14px,2vw,24px)}
+.wy-top h1{margin:0}
+.wy-sc{box-shadow:none}
+.wy-hd{display:flex;flex-direction:column;gap:8px}
+.wy-cols{display:grid;grid-template-columns:1fr;gap:18px;width:100%}
+.wy-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.wy-rec h3{margin:0 0 8px;font:700 13.5px/1.3 var(--txt);color:var(--ink-2);text-transform:none;letter-spacing:.02em}
+.wy-rec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.wy-rec li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.wy-rw{grid-row:span 2;font-size:13px;font-weight:700;color:var(--ink-2);padding-top:2px}
+.wy-rec p{margin:0;font-size:15.5px;line-height:1.4;font-weight:600}
+.wy-rd{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#9C3B22}
+.wy-rd svg{width:15px;height:15px;flex:none}
+.wy-p .hb{margin-top:4px}
+
+/* the tiles (wide screens only) */
+.wy-names li{list-style:none;min-height:0}
+.wy-names a{position:relative;display:flex;align-items:flex-end;height:100%;box-sizing:border-box;padding:clamp(14px,1.4vw,22px) clamp(18px,1.8vw,28px);border-radius:20px;overflow:hidden;isolation:isolate;
+  color:#fff;text-decoration:none;font:inherit;opacity:1;transform:none;transition:box-shadow .35s ease}
+.wy-names a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.55) brightness(.8);transform:scale(1.001);transition:filter .45s ease,transform .7s var(--ease-out)}
+.wy-names a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,42,32,.86) 0%,rgba(15,42,32,.55) 55%,rgba(15,42,32,.2) 100%);transition:opacity .45s ease}
+.wy-tx{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 12px}
+.wy-names .wy-n{font:700 14px/1 var(--txt);letter-spacing:.04em;color:rgba(255,255,255,.75)}
+.wy-nm{font:700 clamp(28px,2.6vw,46px)/1 var(--disp)}
+.wy-tl{grid-column:2;max-height:0;opacity:0;overflow:hidden;font-size:16px;line-height:1.4;font-weight:600;transition:max-height .45s var(--ease-out),opacity .35s ease}
+.wy-names a:hover img{filter:saturate(.85) brightness(.9);transform:scale(1.03)}
+.wy-names a.on{box-shadow:0 0 0 4px var(--lemon),0 24px 44px -26px rgba(15,42,32,.6)}
+.wy-names a.on img{filter:none}
+.wy-names a.on::after{opacity:.85}
+.wy-names a.on .wy-n{color:var(--lemon)}
+.wy-names a.on .wy-tl{max-height:3em;opacity:1;margin-top:6px}
+.wy-names a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.wy-sc.pinned .wy-pin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:stretch;gap:clamp(28px,3.4vw,56px)}
+.wy-sc.pinned .wy-names{gap:12px;height:100%;padding:4px}
+.wy-sc.pinned .wy-names li{flex:1 1 0;transition:flex-grow .55s var(--ease-out)}
+.wy-sc.pinned .wy-names li.on{flex-grow:1.9}
+.wy-sc.pinned .wy-p{display:flex;align-items:center;transform:translateX(24px)}
+.wy-sc.pinned .wy-p.on{transform:none}
+.wy-sc.pinned .wy-ph{display:none}
+.wy-sc.pinned .wy-t{width:100%;gap:18px}
+.wy-sc.pinned .wy-t h2{font-size:clamp(40px,3.6vw,60px)}
+.wy-sc.pinned .wy-line{font-size:19px;max-width:none}
+.wy-sc.pinned .wy-cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,2.4vw,36px);align-items:start}
+.wy-sc.pinned .wy-f{grid-template-columns:1fr}
+.wy-sc.pinned .wy-f div{padding:11px 0}
+.wy-sc.pinned .wy-ex{padding:14px 16px}
+@media (prefers-reduced-motion:reduce){ .wy-names a img,.wy-tl,.wy-sc.pinned .wy-names li{transition:none} }
+
+/* 9 Dec 2026, later (Luke): the five tiles fill the whole left side of the screen, top to bottom, one over the other.
+   The pinned view drops the page's centred width: tiles run from a 16px margin on the left to about 37% across,
+   and from under the top bar to the bottom of the window; the details sit in the rest. */
+.wy-sc.pinned{padding-inline:0}
+.wy-sc.pinned .wy-pin{max-width:none;top:var(--wy-tb);height:calc(100vh - var(--wy-tb));box-sizing:border-box;padding:12px var(--edge) 16px 16px;
+  grid-template-columns:minmax(0,37vw) minmax(0,1fr);gap:clamp(32px,4vw,72px)}
+.wy-sc.pinned .wy-names{padding:0;gap:10px}
+.wy-sc.pinned .wy-names a{border-radius:18px}
+.wy-sc.pinned .wy-panels{max-width:900px}
+.wy-sc.pinned{height:calc(100vh - var(--wy-tb) + var(--wy-run))}

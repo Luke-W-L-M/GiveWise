@@ -16,7 +16,7 @@
     .concat(['food','environment','manufacturing','charities'].map(k=>'img/ind/'+k+'-s.jpg'));
   // timeline in ms: drift, then one continuous grow that becomes the next photo; the next small square enters as it lands
   const C=5000, T_SLIDE=3200, T_GROW=4600, T_ENTER=4300;
-  const M=80, S=18.5;                 // main square and small square, as % of the stage (GLG's proportions)
+  const M=80, S=9;                    // main square and small square, as % of the stage's width (9 Dec, Luke: small square much smaller; was 18.5)
   const D0=.08, D1=.42;                 // how far the small square is pushed into the corner (share of its side) while drifting
   // brand colours, picked at random; the small square and its overlap are always different, and nothing repeats back to back
   const COL=['#F7E26B','#FFB7A1','#D9480F','#0F2A20','#9CCFB4'];
@@ -47,7 +47,7 @@
       const e=out(seg(t,T_ENTER,C)); d=-.08+(D0+.08)*e; sqCol=nSqC; sqOp=e;
     }
     const x=M-d*S;                                                  // the small square's top-left corner, as % of the stage
-    sq.style.left=x+'%'; sq.style.top=x+'%'; sq.style.background=sqCol; sq.style.opacity=sqOp;
+    sq.style.left=x+'%'; sq.style.top=(x*root.clientWidth/100)+'px'; // the stage is shorter than it is wide now, so top is set from the width sq.style.background=sqCol; sq.style.opacity=sqOp;
     ov.style.width=ov.style.height=(ovSide/M*100)+'%'; ov.style.background=ovCol;
     const cut=(100-ovSide/M*100)+'%';                               // the next photo shows only inside the growing square
     nx.style.clipPath='inset('+cut+' 0 0 '+cut+')'; nx.style.opacity=fade;

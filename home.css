@@ -124,7 +124,7 @@
 /* ---------- 4 How it works: the booking film and four steps ---------- */
 .steps{list-style:none;margin:48px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
 .st{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(32px,5vw,72px);align-items:center;padding:clamp(24px,3.6vw,48px);border-radius:30px;box-shadow:inset 0 0 0 1px var(--rule);background:var(--tone)}
-.st-1{--tone:#BFE8CF}.st-2{--tone:#93DDB2}.st-3{--tone:#62D190}.st-4{--tone:#2FC86E} /* 6 Dec: greener at each step */
+.st-1{--tone:#86EDA2}.st-2{--tone:#66E18B}.st-3{--tone:#49D57B}.st-4{--tone:#2FC86E} /* 8 Dec (Luke): vibrant greens, lighter to deeper (traffic lights tried and dropped the same day) */
 .st-t{display:flex;flex-direction:column;gap:14px;max-width:30rem}
 .st .n{font:700 17.5px/1 var(--disp);display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--field)}
 .st h3{font-size:clamp(32px,3.52vw,51px);line-height:.95;letter-spacing:0}
@@ -172,17 +172,7 @@
 /* ---------- 5 Experts by industry ---------- */
 
 /* ---------- 6 Offers: a ruled table, not a row of cards ---------- */
-.offers{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--rule)}
-.offers a{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr) minmax(0,.9fr) 40px;gap:12px 32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:background-color .2s ease,padding .25s var(--ease-out)}
-.offers a:hover{background:var(--lemon);padding-inline:20px;border-radius:14px}
-.offers h3{font-size:clamp(22.5px,2.08vw,30.5px)}
-.offers p{margin:0;font-size:16.5px;color:var(--ink-2)}
-.offers .from{font-size:14px;color:var(--ink-2)}
-.offers .from b{display:block;font:700 19px/1.15 var(--disp);letter-spacing:0;color:var(--ink)}
-.offers .ar{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;transition:transform .25s var(--ease-out),background-color .2s ease}
-.offers .ar svg{width:18px;height:18px}
-.offers a:hover .ar{transform:translateX(4px);background:var(--ink)}
-.offers a:hover .ar path{stroke:var(--lemon)}
+/* offers: 2×2 photo tiles (8 Dec 2026), styles at the end of this file */
 
 /* ---------- 7 Trust ---------- */
 .trust{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
@@ -221,10 +211,6 @@
   .st{grid-template-columns:1fr}
   .st .film{justify-self:start}
   .what .wrap{grid-template-columns:1fr}
-  .offers a{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px}
-  .offers p{grid-column:1/-1;grid-row:2}
-  .offers .from{grid-column:1;grid-row:3}
-  .offers .ar{grid-column:2;grid-row:1}
 }
 @media (max-width:700px){
   body.home{font-size:16.5px}
@@ -382,7 +368,7 @@
 .st{box-shadow:none}
 .st .n{width:46px;height:46px;font-size:17.5px}
 body.home .top{border-bottom:1px solid var(--rule)}
-.labels,.offers{border-top-width:1px}
+.labels{border-top-width:1px}
 
 /* hero photos, GLG style */
 .hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -536,8 +522,9 @@ body.home .top{border-bottom:1px solid var(--rule)}
 
 /* ---------- Colour (6 Dec 2026, Luke: "add a bit of colour"): full-width bands in the brand colours ----------
    mint hero → lemon statement → mint steps and fields → coral experts → mint offers → dark trust → orange close */
-.what{background:var(--lemon)}
-.what .labels,.what .labels li,.what .labels li:nth-child(odd){border-color:rgba(15,42,32,.22)}
+.what{position:relative;color:#fff;background:linear-gradient(90deg,rgba(15,42,32,.9) 0%,rgba(15,42,32,.74) 50%,rgba(15,42,32,.5) 100%),url(img/stock/band-coffee-farm.jpg) 50% 40%/cover no-repeat var(--ink)} /* 8 Dec (Luke): a real photo instead of the yellow; a coffee farm, so it reads 'every sector', not office */
+.what .big,.what .labels li{color:#fff}
+.what .labels,.what .labels li,.what .labels li:nth-child(odd){border-color:rgba(255,255,255,.3)}
 .feat{background:var(--coral);box-shadow:none}
 .feat .fx{box-shadow:0 24px 44px -30px rgba(92,30,10,.45)}
 .tru{background:var(--ink);color:var(--mint)}
@@ -569,7 +556,7 @@ html.how-snapping{scroll-snap-type:y proximity}
 .how.pinned .how-snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
 .how.pinned .how-pin{position:sticky;top:var(--how-top,80px);height:calc(100vh - var(--how-top,80px) - 16px);box-sizing:border-box;
   display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:1fr auto auto 1.15fr;gap:0 clamp(32px,4.4vw,72px);
-  padding:clamp(28px,4.4vh,52px) clamp(28px,3.6vw,56px);border-radius:30px;background:var(--tone,#BFE8CF);transition:background-color .8s ease}
+  padding:clamp(28px,4.4vh,52px) clamp(28px,3.6vw,56px);border-radius:30px;background:var(--tone,#86EDA2);transition:background-color .8s ease}
 .how.pinned .sec-h{grid-column:1;grid-row:2;margin:0 0 clamp(20px,3vh,36px)}
 .how.pinned .sec-h h2{font-size:clamp(32px,3.1vw,48px)}
 .how.pinned .sec-h p{display:none}
@@ -638,3 +625,129 @@ html.how-snapping{scroll-snap-type:y proximity}
 .st-cert svg{width:22px;height:22px;flex:none;margin-top:1px}
 .how.pinned .st:not(.is-on) .st-cert{padding-block:0;margin-top:0;box-shadow:none}
 .how.pinned .st.is-on .st-cert{margin-top:14px}
+
+/* ---------- Book what you need: 2×2 photo tiles (8 Dec 2026, Luke). A real photo fills each tile; the name, one line and
+   the lowest suggested donation sit on a dark gradient at the bottom. Workshop lives on the Ways to work page. ---------- */
+.offers{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.offers a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:clamp(300px,30vw,420px);padding:clamp(22px,2.4vw,34px);border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:var(--ink)}
+.offers img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.offers a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,42,32,0) 25%,rgba(15,42,32,.55) 55%,rgba(15,42,32,.92) 100%)}
+.offers a:hover img{transform:scale(1.03)}
+.offers h3{margin:0;color:#fff;font-size:clamp(28px,2.6vw,40px)}
+.offers p{margin:0;max-width:40ch;font-size:16.5px;line-height:1.45;color:#E4F2EA}
+.offers .from{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;color:#E4F2EA}
+.offers .from b{font:700 19px/1.15 var(--disp);color:var(--lemon)}
+.offers .ar{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;transition:transform .25s var(--ease-out)}
+.offers .ar svg{width:18px;height:18px}
+.offers a:hover .ar{transform:translateX(4px)}
+.offers a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.off-more{margin:22px 0 0;font-weight:700}
+@media (max-width:700px){ .offers{grid-template-columns:1fr} .offers a{min-height:300px} }
+@media (prefers-reduced-motion:reduce){ .offers img,.offers .ar{transition:none} .offers a:hover img{transform:none} }
+@media (max-width:700px){ .what{background:linear-gradient(180deg,rgba(15,42,32,.82),rgba(15,42,32,.88)),url(img/stock/band-coffee-farm.jpg) 70% 40%/cover no-repeat var(--ink)} }
+
+/* ---------- Experts in every sector (8 Dec 2026, Luke): sector chips swap the four cards ---------- */
+.fs-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fs-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:700;font-size:15.5px;transition:background-color .2s ease,color .2s ease}
+.fs-chip span{font:700 13px/1 var(--txt);padding:4px 7px;border-radius:999px;background:var(--ink);color:var(--coral)}
+.fs-chip:hover{background:var(--lemon)}
+.fs-chip[aria-pressed="true"]{background:var(--ink);color:var(--field)}
+.fs-chip[aria-pressed="true"] span{background:var(--lemon);color:var(--ink)}
+.fs-chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.feat .feat-l{margin-top:26px;transition:opacity .16s ease,transform .16s ease}
+.feat .feat-l.fs-out{opacity:0;transform:translateY(6px)}
+.fs-more{margin:22px 0 0;font-weight:700;font-size:16px}
+@media (max-width:700px){ .fs-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--edge) * -1);padding:2px var(--edge) 8px;scrollbar-width:none} .fs-chip{flex:none} }
+@media (prefers-reduced-motion:reduce){ .feat .feat-l{transition:none} }
+
+/* 9 Dec 2026 (Luke): pistachio everywhere the page showed the pale mint ("light blue"), matching the hero */
+body.home{background-color:#E3F1D2}
+body.home::before{background:#E3F1D2}
+
+/* 9 Dec 2026 (Luke): bigger hero photo. The hero is a little wider, so the text starts a little further left; the photo's
+   top stays where it was and it grows down and to the right only. The small square's right edge (where it starts each
+   photo) sits on the page margin, as far from the right of the screen as the text is from the left. */
+@media (min-width:1281px){
+  .hero>.wrap{max-width:1440px}
+  .hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);align-items:start}
+  .hero-ph{max-width:none;justify-self:start;width:calc(100% / .9702)} /* each photo, the small square starts with its right edge at 97.02% of the stage (home-hero.js: 80 + 18.5 x 0.92), so this puts its right edge on the margin */
+  .hero-l{margin-top:clamp(40px,5vw,96px)}
+}
+
+/* 9 Dec 2026 (Luke): the red closing band clashed with the dark green trust section above and the footer below.
+   Now the vivid green of step 4, with dark text; the key words get the lemon highlight instead of orange. */
+.close{background:#2FC86E;color:var(--ink)}
+.close h2{color:var(--ink)}
+.close .pop{color:var(--ink);background:var(--lemon);border-radius:.14em;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.close .hb{background:var(--ink);color:var(--lemon)}
+.close .hb:hover{background:#1B4231}
+.close .join{color:var(--ink)}
+.close .tl{color:var(--ink);background-image:linear-gradient(var(--ink),var(--ink))}
+.close :focus-visible{outline-color:var(--ink)}
+
+/* 9 Dec 2026 (Luke): the sector row holds every expert in it and scrolls sideways, with arrows, instead of a link to see the rest */
+.feat .feat-l{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * 22px) / 4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin-inline:-8px;padding:8px 8px 36px;margin-bottom:-28px;scroll-padding-inline:8px}
+.feat .feat-l::-webkit-scrollbar{display:none}
+.feat .feat-l li{scroll-snap-align:start}
+@media (max-width:1100px){ .feat .feat-l{grid-auto-columns:calc((100% - 22px) / 2)} }
+@media (max-width:700px){ .feat .feat-l{display:grid;grid-auto-columns:74%;gap:14px;margin-inline:calc(var(--edge) * -1);padding:8px var(--edge) 36px;scroll-padding-inline:var(--edge)} }
+.fs-foot{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:22px}
+.fs-foot .fs-more{margin:0}
+.fs-nav{display:flex;gap:10px}
+.fs-nav[hidden]{display:none}
+.fs-ar{all:unset;box-sizing:border-box;cursor:pointer;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--lemon);transition:transform .2s var(--ease-out),background-color .2s ease,opacity .2s ease}
+.fs-ar svg{width:22px;height:22px}
+.fs-ar:hover:not(:disabled){background:#1B4231;transform:translateY(-2px)}
+.fs-ar:active:not(:disabled){transform:scale(.94)}
+.fs-ar:disabled{cursor:default;opacity:.28}
+.fs-ar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* 9 Dec 2026, later (Luke): the small square is much smaller (9% of the stage, was 18.5%; home-hero.js), so the stage is
+   cut to the height the boxes need (90% of its width) and the "Where our experts have worked" strip moves up.
+   The main photo stays the same size and in the same place. */
+.hero-ph{aspect-ratio:10/9}
+.hp-fr{height:auto;aspect-ratio:1}
+.hp-sq{width:9%}
+.hp-pz{top:calc(88.9% - 56px)}
+@media (max-width:700px){ .hp-pz{top:calc(88.9% - 52px)} }
+.hero{padding-bottom:clamp(40px,4vw,64px)}
+
+/* 9 Dec 2026, later (Luke): the logo strip under the hero and "Experts in every sector" go back to the original mint ("the old blue") */
+.worked{background:var(--mint)}
+.feat{background:var(--mint)}
+.feat .fx{box-shadow:0 24px 44px -30px rgba(15,42,32,.45)}
+.fs-chip{background:rgba(255,255,255,.6)}
+.fs-chip span{color:var(--mint)}
+
+/* 9 Dec 2026, later (Luke): no highlight on "your charity"; a vivid colour instead. No bright colour can be read on the
+   light green, so the band is a deeper emerald with white text, "your charity" in lemon (4.1:1) and a lemon button. */
+.close{background:#157A42;color:#fff}
+.close h2{color:#fff}
+.close .pop{color:var(--lemon);background:none;padding:0;border-radius:0}
+.close .hb{background:var(--lemon);color:var(--ink)}
+.close .hb:hover{background:#FFF08F}
+.close .join{color:#fff}
+.close .tl{color:#fff;background-image:linear-gradient(#fff,#fff)}
+.close :focus-visible{outline-color:var(--lemon)}
+
+/* 9 Dec 2026: the step films play the real desktop pages in a small browser window (home-reel.js) */
+.film.reel{background:#fff}
+.reel .rl{position:absolute;inset:3px;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.reel .rl-bar{flex:none;height:34px;display:flex;align-items:center;padding:0 14px;background:#F1F4F2;border-bottom:1px solid #DCE3DF}
+.reel .rl-url{display:inline-flex;align-items:center;gap:6px;height:22px;max-width:62%;padding:0 12px;border-radius:11px;background:#fff;color:#55645D;font:500 12px/1 Barlow,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel .rl-url svg{width:11px;height:11px;flex:none;color:#7C8A84}
+.reel .rl-url b{color:#0F2A20;font-weight:600}
+.reel .rl-vp{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.reel .rl-cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.reel .rl-cam iframe{position:absolute;left:0;top:0;border:0;background:#fff;opacity:0;pointer-events:none}
+.reel .rl-cam iframe.on{opacity:1}
+.reel .rl-tap{position:absolute;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;opacity:0;
+  background:rgba(247,226,107,.45);box-shadow:0 0 0 3px #0F2A20}
+.reel .rl-tap.go{animation:rl-tap .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes rl-tap{0%{opacity:.95;transform:scale(.35)}70%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
+.reel .film-ctl{top:40px}
+/* pinned steps: the browser-window films are landscape, so the film side gets more of the panel */
+.how.pinned .how-pin:has(.film.reel){grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.how.pinned .how-stage .film.reel{width:min(100cqw,calc(100cqh * 16 / 11))}
+@media (prefers-reduced-motion: reduce){ .reel .rl-tap.go{animation:none} }

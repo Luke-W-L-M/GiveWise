@@ -165,3 +165,8 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
   .su-reading i::after{animation-duration:2.4s}
 }
 .su-pv-ch .e{color:var(--ink);opacity:.75}
+/* certificate of membership on "You're live" (9 Dec 2026) */
+.su-sh-h{margin:0;color:var(--ink-2)}
+.su-cert{margin:4px 0 6px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 24px 44px -30px rgba(15,42,32,.55)}
+.su-cert img{display:block;width:100%;height:auto;aspect-ratio:1200/627}
+.su-sh-n{color:var(--ink-2);font-size:15px}

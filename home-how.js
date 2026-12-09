@@ -10,7 +10,7 @@
   const films=lis.map(li=>li.querySelector('.film'));
   const api=()=>[window.NFilm1,window.NFilm2,window.NFilm4,window.NFilm5];
   // 6 Dec 2026 (Luke): the panel turns a deeper, brighter green at each step, like a green light being pushed up
-  const TONE=['#BFE8CF','#93DDB2','#62D190','#2FC86E'];
+  const TONE=['#86EDA2','#66E18B','#49D57B','#2FC86E']; // 8 Dec (Luke): vibrant greens, lighter to deeper
   const WIDE=matchMedia('(min-width: 961px) and (min-height: 600px)');
   let on=false, cur=-1, seen=false, stage=null, snaps=[];
   const top=()=>{ const h=document.getElementById('site-head'); return (h?h.offsetHeight:64)+16; };

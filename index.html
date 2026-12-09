@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gw.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="gw.css?v=9dec7">
+<link rel="stylesheet" href="home.css?v=9dec12">
 </head><body class="home">
 <!-- Homepage, mint world (4 Dec 2026). Direction contract: .impeccable/surfaces/index-html.md. The 28 Nov homepage is kept as home-28nov.html. -->
 <header id="site-head"></header>
@@ -70,13 +70,16 @@
 
 <!-- 6 Dec 2026: "Experienced people in every field" and "Or search by role" moved into the search drop-down (gw-search.js). -->
 <section class="feat sec gut" aria-labelledby="feat-h"><div class="wrap">
-  <div class="sec-h"><h2 id="feat-h">A few of our experts</h2><a class="tl" href="find.html">Search all experts</a></div>
-  <ul class="feat-l" id="feat"></ul>
+  <div class="sec-h"><h2 id="feat-h">Experts in every sector</h2><a class="tl" href="find.html">Search all experts</a></div>
+  <div class="fs-chips" id="fs-chips" role="group" aria-label="Show experts by sector"></div>
+  <ul class="feat-l" id="feat" aria-live="polite"></ul>
+  <div class="fs-foot"><p class="fs-more" id="fs-more"></p><div class="fs-nav" id="fs-nav" hidden><button type="button" class="fs-ar" id="fs-prev" aria-controls="feat" aria-label="Previous experts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fs-ar" id="fs-next" aria-controls="feat" aria-label="More experts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 </div></section>
 
 <section class="off sec gut" aria-labelledby="off-h"><div class="wrap">
-  <div class="sec-h"><h2 id="off-h">Book what you need</h2><p>Each expert chooses what they offer, with a suggested donation for each.</p></div>
+  <div class="sec-h"><h2 id="off-h">How our experts can help</h2></div>
   <ul class="offers" id="offers"></ul>
+  <p class="off-more">Also workshops, and more on each one: <a class="tl" href="ways.html">See all the ways to work</a></p>
 </div></section>
 
 <section class="tru sec gut" aria-labelledby="trust-h"><div class="wrap">
@@ -89,21 +92,22 @@
 </div></section>
 
 <section class="close sec gut" aria-labelledby="close-h"><div class="wrap">
-  <h2 id="close-h">Find the expert your organisation <span class="pop">needs</span></h2>
-  <a class="hb" href="find.html">Find an expert</a>
-  <p class="join">Have knowledge to share? <a class="tl" href="join.html">Join as an expert</a></p>
+  <h2 id="close-h">Got the knowledge? Put it to work for <span class="pop">your charity</span></h2>
+  <a class="hb" href="join.html">Join as an expert</a>
+  <p class="join">Looking for an expert instead? <a class="tl" href="find.html">Find an expert</a></p>
 </div></section>
 </main>
 
 <footer id="site-foot"></footer>
-<script src="store.js"></script>
-<script src="site.js"></script>
-<script src="home-film.js"></script>
-<script src="home-how.js"></script>
-<script src="gw-search.js"></script>
-<script src="home-book.js"></script>
-<script src="home-hero.js"></script>
-<script src="home-spice.js"></script>
+<script src="store.js?v=9dec11"></script>
+<script src="site.js?v=9dec8"></script>
+<script src="home-reel.js?v=9dec11"></script>
+<script src="home-film.js?v=9dec10"></script>
+<script src="home-how.js?v=9dec6"></script>
+<script src="gw-search.js?v=9dec6"></script>
+<script src="home-book.js?v=9dec6"></script>
+<script src="home-hero.js?v=9dec6"></script>
+<script src="home-spice.js?v=9dec6"></script>
 <script>
 // Homepage (4 Dec): everything below comes from the shared store, so new experts and offers appear here too
 (function(){
@@ -125,19 +129,13 @@
   const half=Math.ceil(cos.length/2), row=(l,d)=>'<div class="cos-row to-'+d+'"><ul class="cos-t">'+l.map(c=>'<li>'+c+'</li>').join('')+'</ul><ul class="cos-t" aria-hidden="true">'+l.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
   $('cos').innerHTML=row(cos.slice(0,half),'r')+row(cos.slice(half),'l');
 
-  // offers, with the lowest suggested donation in the sample data
-  const O={call:['A conversation by phone or video, to test an idea or a decision.','find.html?offer=call',
-      '<path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="#0F2A20" stroke-width="2" stroke-linejoin="round"/>'],
-    advisory:['A few hours a month of ongoing advice, usually over 3 or 6 months.','find.html?offer=advisory',
-      '<rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="#0F2A20" stroke-width="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3" stroke="#0F2A20" stroke-width="2" stroke-linecap="round"/>'],
-    mentorship:['A programme of 4–6 sessions over about 3 months, for one person or a small team.','find.html?offer=mentorship',
-      '<circle cx="8" cy="8" r="3.2" fill="none" stroke="#0F2A20" stroke-width="2"/><circle cx="16.5" cy="10" r="2.6" fill="none" stroke="#0F2A20" stroke-width="2"/><path d="M2.5 19.5c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3M13 19.5c.4-2.4 1.8-3.8 3.5-3.8s3.1 1.4 3.5 3.8" fill="none" stroke="#0F2A20" stroke-width="2" stroke-linecap="round"/>'],
-    talk:['A talk, a panel or a workshop at your event, in person or online.','find.html?offer=talk',
-      '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="#0F2A20" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="#0F2A20" stroke-width="2" stroke-linecap="round"/>']};
+  // offers (8 Dec 2026): 2×2 photo tiles, advisory first; the line comes from DS.OFFER_INFO. Workshop is on the Ways to work page.
+  const PH={advisory:['off-advisory.jpg','Three men laughing round a laptop in a bright office'],mentorship:['off-mentorship-nurse.jpg','A senior nurse laughing with a junior colleague in a hospital corridor'],
+    call:['off-call.jpg','A man in a blazer on the phone at his desk'],talk:['off-speaking.jpg','A speaker and a panel on stage in front of an audience']};
   const AR='<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0F2A20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-  $('offers').innerHTML=DS.OFFERS.map(([k,name,unit])=>{ const amts=E.map(e=>(DS.offersOf(e).find(o=>o[0]===k)||[])[1]).map(DS.amountOf).filter(n=>n);
-    const from=amts.length?'£'+Math.min(...amts).toLocaleString('en-GB'):null;
-    return '<li><a href="'+O[k][1]+'"><h3>'+name+'</h3><p>'+O[k][0]+'</p><span class="from">Suggested donation from<b>'+(from?from+' '+unit:'Open')+'</b></span>'+AR+'</a></li>'; }).join('');
+  // 9 Dec (Luke): no donation figures here; each expert sets their own, so a single "from" figure would mislead
+  $('offers').innerHTML=DS.OFFERS.filter(([k])=>PH[k]).map(([k,name])=>
+    '<li><a href="ways.html#'+({talk:'speaking',call:'calls'}[k]||k)+'"><img src="img/stock/'+PH[k][0]+'" alt="'+PH[k][1]+'" loading="lazy" decoding="async"><h3>'+name+'</h3><p>'+DS.OFFER_INFO[k].line+'</p>'+AR+'</a></li>').join('');
 })();
 </script>
 </body></html>

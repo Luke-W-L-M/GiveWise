@@ -10,7 +10,7 @@ function keep(){try{sessionStorage.setItem('dapper-expert',String(sel))}catch(e)
 let ind=null, sel=0, shown=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const OFFER_LINE={call:'A conversation by phone or video',advisory:'A few hours a month of ongoing advice',mentorship:'A programme of 4–6 sessions over about 3 months',talk:'A talk or panel at your event'};
+const OFFER_LINE={call:'A conversation by phone or video',advisory:'A few hours a month of ongoing advice',mentorship:'A programme of 4–6 sessions over about 3 months',talk:'A talk, a panel or judging at your event',workshop:'A hands-on half day with your team'};
 const person='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="#141414"/><path d="M8 58c0-14 10-22 22-22s22 8 22 22z" fill="#141414"/></svg>';
 IND.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.id='ind'+i;b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{ind=ind===t?null:t;$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===ind));run();};$('chips').appendChild(b);});
 function match(e,q){ if(ind&&!e.ind.includes(ind)) return false; if(offer&&!gives(e,offer)) return false; if(!q) return true; const hay=[e.n,e.top,e.cur,e.senior,e.loc,e.about,e.spec.join(' '),(e.skills||[]).join(' '),e.ind.join(' '),e.jobs.flat().join(' ')].join(' ').toLowerCase(); return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)); }
@@ -68,7 +68,7 @@ function prof(){
 }
 function render(){ $('count').textContent=shown.length+(shown.length===1?' expert':' experts')+(MENTOR?(offer?' offering '+DS.offerName(offer).toLowerCase():' offering mentorship or advisory'):(offer?' offering '+DS.offerName(offer).toLowerCase()+'s':''))+(ind?' in '+ind:''); list(); if(shown.length&&!OUT) prof(); }
 // Signed-out visitors (30 Oct): search and preview cards are open to all; full profiles and requests need a verified firm account
-let OUT=!DapperFirm.signedIn();
+let OUT=!DapperFirm.canView(); // 9 Dec: signed-in experts can read profiles too
 $('cat').classList.toggle('out',OUT);
 let gateFrom=null;
 const G=$('gate');

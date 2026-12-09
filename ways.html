@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="GiveWise: ways to work with an expert">
+<meta property="og:description" content="Advisory, mentorship, calls, speaking and workshops with senior experts. Your organisation donates 100% to the expert’s chosen charity.">
+<meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/ways.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GiveWise: ways to work with an expert">
+<meta name="twitter:description" content="Advisory, mentorship, calls, speaking and workshops with senior experts. Your organisation donates 100% to the expert’s chosen charity.">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=6">
+<meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
+<title>Ways to work with an expert · GiveWise</title>
+<meta name="description" content="Advisory, mentorship, calls, speaking and workshops with senior experts. Your organisation donates 100% to the expert’s chosen charity.">
+<meta name="theme-color" content="#CDEBDC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="gw.css?v=9dec7">
+<link rel="stylesheet" href="results.css">
+<link rel="stylesheet" href="pages.css?v=9dec3">
+</head><body class="home wy-page">
+<!-- 9 Dec 2026 (Luke): just the title and the five. On wide screens the five are big photo tiles stacked down the left;
+     the one you're on grows and lights up, and the right side has its details and recent activity for that way to work.
+     Ways to work (8 Dec 2026, Luke): one page with a section for each offer, advisory first. Reached from "Ways to work"
+     in the top bar; each section has an anchor (ways.html#advisory and so on). The words come from DS.OFFER_INFO in
+     store.js, so sign-up, profiles and the request form describe each offer the same way. -->
+<header id="site-head"></header>
+
+<main>
+<section class="pg-top gut wy-top" aria-labelledby="wy-h"><div class="wrap">
+  <h1 id="wy-h">Ways to work with an expert</h1>
+</div></section>
+<section class="wy-sc gut" id="wy-sc" aria-label="The five ways to work"><div class="wrap wy-pin" id="wy-pin">
+  <ol class="wy-names" id="wy-names"></ol>
+  <div class="wy-panels" id="wy-list"></div>
+</div></section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="store.js?v=9dec11"></script>
+<script src="site.js?v=9dec8"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // per offer: photo, its alt text, an example, and one extra point (mentorship: it works both ways)
+  const X={
+    advisory:{img:'tile-advisory.jpg',alt:'An older farmer talking with a younger farmer across a railing in a dairy barn',
+      ex:'A food company expanding into Scotland books a former supermarket buying director for four hours a month over six months, to review plans before each board meeting.',
+      plus:'Good for decisions that take months, not minutes.'},
+    mentorship:{img:'tile-mentorship.jpg',alt:'An older woman and a younger woman laughing over a laptop at a work table',
+      ex:'A family bakery\'s new head baker meets a retired master baker six times over three months, working through recipes, costs and running a team.',
+      plus:'It tends to work both ways: the expert learns from the mentee too.'},
+    call:{img:'tile-call.jpg',alt:'A fashion designer on her phone at a laptop in a sewing studio',
+      ex:'An investor about to buy a stake in a seaweed farm spends an hour with someone who has run one.',
+      plus:'The quickest way to start: most experts offer it.'},
+    talk:{img:'tile-speaking.jpg',alt:'A woman speaking to a seated audience in a blue-lit conference hall',
+      ex:'An energy forum books a former port director for a 30-minute talk and a panel seat.',
+      plus:'Also panels, fireside chats and judging awards or pitches.'},
+    workshop:{img:'tile-workshop.jpg',alt:'A senior chef showing plated dishes to a group of trainee cooks',
+      ex:'A housing association\'s team spends half a day with a planning specialist mapping out their next application.',
+      plus:'Best for a team that needs to learn a skill together.'}};
+  const IDS={advisory:'advisory',mentorship:'mentorship',call:'calls',talk:'speaking',workshop:'workshops'};
+  // recent activity on each way to work (9 Dec 2026, Luke). Made-up sample activity for the prototype, like the hero
+  // figures; the live site lists real bookings the organisation and expert have agreed to show.
+  const REC={
+    advisory:[['A family-run brewery in Kent began monthly advisory with a former retail buying director.','£900 a month to Olive Food Bank','This week'],
+      ['A port authority\'s new board took on a former harbourmaster for a year of quarterly reviews.','£1,500 a month to Seafarers Support Network','3 weeks ago'],
+      ['A wind farm start-up finished six months of advisory and signed up for six more.','£1,200 a month to Cornwall Sea Rescue Fund','Last month']],
+    mentorship:[['A junior ward manager in Leeds finished six sessions with a retired director of nursing.','£600 to Hampshire Hospice Trust','This week'],
+      ['Three new shift leaders at a fish processor started mentoring with a former operations director.','£1,800 to Western Isles Youth Sail','2 weeks ago'],
+      ['A first-time charity chief executive began monthly sessions with a former chief executive.','£750 to Leeds Refugee Kitchen','Last month']],
+    call:[['A food importer spent an hour with a former customs director before a new trade rule came in.','£400 to Loch Broom Lifeboat Fund','This week'],
+      ['A hotel group checked its energy contract with a former utility trader.','£300 to East London Youth Boxing Trust','10 days ago'],
+      ['A council team asked a former port director about freight forecasts.','£500 to Seafarers Support Network','3 weeks ago']],
+    talk:[['A former port director gave the opening talk at a regional energy forum.','£800 to Seafarers Support Network','This week'],
+      ['A retired supermarket buyer judged a food start-up competition in Manchester.','£600 to Midlands Community Larder','2 weeks ago'],
+      ['A former finance director sat on a panel about paying for green buildings.','£500 to Hampshire Hospice Trust','Last month']],
+    workshop:[['A hospice\'s fundraising team spent half a day planning a gifts-in-wills campaign with a former marketing director.','£1,200 to Olive Food Bank','This week'],
+      ['A sales team of twelve ran a negotiation workshop with a former buying director.','£1,500 to Leeds Refugee Kitchen','3 weeks ago'],
+      ['A shellfish co-op\'s staff learned how food-safety audits work from a former inspector.','£900 to Western Isles Youth Sail','Last month']]};
+  const live=DS.get().experts.filter(e=>e.status==='live');
+  const count=k=>live.filter(e=>DS.offersOf(e).some(o=>o[0]===k)).length;
+  $('wy-names').innerHTML=DS.OFFERS.map(([k,n],i)=>'<li><a href="#'+IDS[k]+'" data-i="'+i+'"><img src="img/stock/'+X[k].img+'" alt="" loading="eager" decoding="async"><span class="wy-tx"><span class="wy-n">0'+(i+1)+'</span><span class="wy-nm">'+esc(n)+'</span><span class="wy-tl">'+esc(DS.OFFER_INFO[k].line)+'</span></span></a></li>').join('');
+  $('wy-list').innerHTML=DS.OFFERS.map(([k,n,unit],i)=>{ const I=DS.OFFER_INFO[k], x=X[k], c=count(k);
+    return '<article class="wy-p" id="'+IDS[k]+'" aria-labelledby="wy-'+k+'">'+
+      '<img class="wy-ph" src="img/stock/'+x.img+'" alt="'+esc(x.alt)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">'+
+      '<div class="wy-t"><div class="wy-hd"><h2 id="wy-'+k+'">'+esc(n)+'</h2><p class="wy-line">'+esc(I.line)+'</p></div>'+
+      '<div class="wy-cols"><dl class="wy-f"><div><dt>For</dt><dd>'+esc(I.for)+'</dd></div><div><dt>How it runs</dt><dd>'+esc(I.shape)+'</dd></div><div><dt>What you get</dt><dd>'+esc(I.get)+'</dd></div><div><dt>Donation</dt><dd>Suggested '+esc(unit)+', set by each expert. All of it goes to their charity.</dd></div></dl>'+
+      '<div class="wy-side"><p class="wy-ex"><b>For example</b>'+esc(x.ex)+'</p><p class="wy-plus">'+esc(x.plus)+'</p>'+
+      '<div class="wy-rec"><h3>Recently on GiveWise</h3><ul>'+REC[k].map(r=>'<li><span class="wy-rw">'+esc(r[2])+'</span><p>'+esc(r[0])+'</p><span class="wy-rd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z" fill="currentColor"/></svg>'+esc(r[1])+'</span></li>').join('')+'</ul></div></div></div>'+
+      '<a class="hb" href="find.html?offer='+k+'">'+(c?'See '+c+' '+(c===1?'expert':'experts')+' who offer '+({call:'calls',workshop:'workshops'}[k]||n.toLowerCase()):'Find an expert')+'</a></div></article>'; }).join('');
+
+  // 8 Dec 2026 (Luke): on wide screens the five names sit on the left and stay put while you scroll; each one in turn
+  // opens its details on the right (the same pinned pattern as the homepage's four steps). Phones and short windows
+  // keep the five sections stacked. Clicking a name, or arriving with #advisory etc., scrolls to that one.
+  const sc=$('wy-sc'), pin=$('wy-pin'), names=[...document.querySelectorAll('#wy-names a')], panels=[...document.querySelectorAll('.wy-p')];
+  const WIDE=matchMedia('(min-width: 961px) and (min-height: 680px)'), N=panels.length;
+  let on=false, cur=-1;
+  const head=()=>(document.getElementById('site-head')||{offsetHeight:64}).offsetHeight;
+  const step=()=>innerHeight*.6;
+  function pick(i){ if(i===cur) return; cur=i;
+    names.forEach((a,k)=>{ a.classList.toggle('on',k===i); a.parentElement.classList.toggle('on',k===i); a.setAttribute('aria-current',k===i?'true':'false'); });
+    panels.forEach((p,k)=>{ p.classList.toggle('on',k===i); p.toggleAttribute('inert',on&&k!==i); }); }
+  function onScroll(){ if(!on) return; const y=head()+16-sc.getBoundingClientRect().top; pick(Math.max(0,Math.min(N-1,Math.round(y/step())))); }
+  function go(i){ if(!on){ panels[i].scrollIntoView({block:'start'}); return; }
+    scrollTo({top:scrollY+sc.getBoundingClientRect().top-head()-16+i*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+  function mode(){ on=WIDE.matches; sc.classList.toggle('pinned',on);
+    sc.style.setProperty('--wy-top',(head()+16)+'px'); sc.style.setProperty('--wy-tb',head()+'px'); sc.style.setProperty('--wy-run',(N-1)*step()+'px');
+    if(!on){ panels.forEach(p=>p.removeAttribute('inert')); names.forEach(a=>{ a.classList.remove('on'); a.parentElement.classList.remove('on'); }); cur=-1; } else { cur=-1; onScroll(); } }
+  names.forEach(a=>a.addEventListener('click',ev=>{ ev.preventDefault(); go(+a.dataset.i); history.replaceState(null,'',a.getAttribute('href')); }));
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',mode); WIDE.addEventListener&&WIDE.addEventListener('change',mode);
+  mode();
+  const h=location.hash.slice(1), hi=Object.values(IDS).indexOf(h); if(hi>=0) setTimeout(()=>go(hi),60);
+})();
+</script>
+</body></html>

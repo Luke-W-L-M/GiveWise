@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gw.css">
+<link rel="stylesheet" href="gw.css?v=9dec7">
 <link rel="stylesheet" href="forms.css">
-<link rel="stylesheet" href="signup.css">
+<link rel="stylesheet" href="signup.css?v=9dec1">
 </head><body class="home su">
 <!-- Create your profile, 3 steps (6 Dec 2026, Luke: shorter, simpler sections, like GLG and Intro: ask only what's needed to go live,
      draft the rest from a CV, and add the extras later from the dashboard). The earlier 8-step pages are create-profile-5dec.html
@@ -93,8 +93,8 @@
             <span class="err" id="off-e" hidden></span>
           </fieldset>
           <div class="su-tax"><p><b>A note on tax.</b> HMRC could treat a donation as your income, because you choose the charity. Under £1,000 a year is covered by the trading allowance.</p><p>Free help: Tax Help for Older People and TaxAid.</p></div>
-          <label class="tick"><input type="checkbox" id="d1" aria-describedby="d-e">I've read the note on tax.</label>
-          <label class="tick"><input type="checkbox" id="d2" aria-describedby="d-e">My details are true. I'll give my personal view, not professional advice, and won't share anyone's confidential information.</label>
+          <!-- 9 Dec 2026 (Luke): one tick box instead of two -->
+          <label class="tick"><input type="checkbox" id="d1" aria-describedby="d-e"><span><b>I agree.</b> I've read the note on tax, my details are true, and I'll give my personal view, not professional advice, without sharing anyone's confidential information.</span></label>
           <span class="err" id="d-e" hidden></span>
         </div>
       </section>
@@ -106,8 +106,12 @@
           <p class="lead">Firms can find you now. We'll also check your identity and LinkedIn within 48 hours.</p>
           <div class="su-share">
             <span class="lab">Tell your network on LinkedIn</span>
-            <textarea id="li-post" rows="3" aria-label="Ready-made LinkedIn post"></textarea>
-            <div class="acts"><button type="button" class="hb sm" id="li-copy">Copy</button><a class="hb ghost sm" id="li-open" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn ↗</a><span class="copied" id="li-ok" role="status"></span></div>
+            <p class="su-sh-h">Share your membership certificate. It shows what GiveWise is and invites others to join.</p>
+            <figure class="su-cert"><img id="jc-img" alt="Your GiveWise certificate of membership, with your name, your charity and a link for others to join" width="1200" height="627"></figure>
+            <label class="lab" for="li-post">Your post</label>
+            <textarea id="li-post" rows="5"></textarea>
+            <div class="acts"><button type="button" class="hb sm" id="jc-dl">Download certificate</button><button type="button" class="hb ghost sm" id="li-copy">Copy post</button><a class="hb ghost sm" id="li-open" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">Open LinkedIn ↗</a><span class="copied" id="li-ok" role="status"></span></div>
+            <small class="su-sh-n">On LinkedIn, add the certificate to your post as a photo. The link in the post is what people can click.</small>
           </div>
           <div class="su-more">
             <h3>Make your profile stronger</h3>
@@ -137,8 +141,9 @@
 </div></main>
 
 <footer id="site-foot"></footer>
-<script src="store.js"></script>
-<script src="site.js"></script>
+<script src="join-cert.js?v=9dec1"></script>
+<script src="store.js?v=9dec11"></script>
+<script src="site.js?v=9dec8"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id), esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -157,7 +162,7 @@ const CHARITIES=[['North East Sea Cadets Trust','OSCR','Gives young people in Ab
   ['Second Chance Reading','OSCR','Volunteers who help adults in Scotland learn to read.'],['Hospice at Home Teesside','Charity Commission','Nurses who care for people at the end of life in their own homes.']];
 // level sets the call figure; the other offers follow the guide (about 2–4 times the hourly figure per engagement)
 const LV=[['spec','Specialist',100,200,'Manager, practitioner, small business owner'],['senior','Senior',250,400,'Director, head of department, founder'],['exec','Executive',500,0,'CEO, board member, former senior official'],['open','Let the firm decide',0,0,'No suggested figure']];
-const OFF=[['call','A call','By phone or video',1],['advisory','Advisory','A few hours a month of ongoing advice',4],['mentorship','Mentorship','A programme of 4–6 sessions',4],['talk','A talk','At an event, panel or workshop',3]];
+const OFF=[['advisory','Advisory','A few hours a month of ongoing advice',4],['mentorship','Mentorship','A programme of 4–6 one-to-one sessions',4],['call','A call','By phone or video',1],['talk','Speaking','A talk, a panel or judging at an event',3],['workshop','A workshop','A hands-on half day with a team',3]];
 const gbp=n=>'£'+n.toLocaleString('en-GB');
 function amount(k,lv){ const L=LV.find(l=>l[0]===lv), m=(OFF.find(o=>o[0]===k)||[,,,1])[3]; if(!L||lv==='open') return 'Open';
   return L[3]?gbp(L[2]*m)+'–'+gbp(L[3]*m):gbp(L[2]*m)+'+'; }
@@ -255,7 +260,7 @@ function years(){ const ys=jobs().map(j=>(/\b(19|20)\d{2}\b/.exec(j[1])||[])[0])
 function save(){ try{ localStorage.setItem(SAVE,JSON.stringify({cur,reached,via,drafted,cvName,ch:ch&&ch[0],photo:photo.length<400000?photo:'',
   v:Object.fromEntries(['email','name','headline','town','spec','about'].map(id=>[id,$(id).value])),
   ind:[...$('inds').querySelectorAll('input:checked')].map(x=>x.value),lvl:lvl(),off:[...$('offs').querySelectorAll('input:checked')].map(x=>x.value),jobs:jobs(),
-  d:[$('d1').checked,$('d2').checked]})); }catch(e){} }
+  d:[$('d1').checked]})); }catch(e){} }
 function load(){ let s=null; try{ s=JSON.parse(localStorage.getItem(SAVE)||'null'); }catch(e){} if(!s) return 1;
   via=s.via||''; drafted=!!s.drafted; cvName=s.cvName||''; photo=s.photo||''; ch=CHARITIES.find(c=>c[0]===s.ch)||null; reached=s.reached||1;
   Object.entries(s.v||{}).forEach(([k,v])=>{ if($(k)) $(k).value=v; });
@@ -264,7 +269,7 @@ function load(){ let s=null; try{ s=JSON.parse(localStorage.getItem(SAVE)||'null
   const r=form.querySelector('input[name=lvl][value="'+(s.lvl||'senior')+'"]'); if(r) r.checked=true; offs();
   [...$('offs').querySelectorAll('input')].forEach(x=>x.checked=(s.off||['call']).includes(x.value));
   if(drafted){ $('jobs').innerHTML=''; (s.jobs||[]).forEach(j=>addJob(j)); $('drop').hidden=true; $('drafted').hidden=false; showDrafted(); }
-  (s.d||[]).forEach((v,i)=>$('d'+(i+1)).checked=v);
+  $('d1').checked=!!(s.d&&s.d.length&&s.d.every(Boolean)); // older saves had two ticks
   drawPhoto(); drawCh(); return Math.min(3,s.cur||1); }
 
 // checks
@@ -283,7 +288,7 @@ const CHECK={
     ok=say('about-e',V('about').length>=40?'':'Please write a few sentences about your career.')&&ok; return ok; },
   3(){ let ok=say('ch-e',ch?'':'Please choose your charity.');
     ok=say('off-e',$('offs').querySelector('input:checked')?'':'Please tick at least one thing you\'re happy to do.')&&ok;
-    ok=say('d-e',$('d1').checked&&$('d2').checked?'':'Please tick both boxes.')&&ok; return ok; }
+    ok=say('d-e',$('d1').checked?'':'Please tick "I agree".')&&ok; return ok; }
 };
 
 function show(n,user){
@@ -307,14 +312,14 @@ form.addEventListener('submit',e=>{ e.preventDefault(); if(cur>3) return;
   clearErr();
   if(cur===3){ publish(); try{ localStorage.removeItem(SAVE); }catch(e){} }
   show(cur+1,true); });
-['d1','d2'].forEach(id=>$(id).addEventListener('change',save));
+$('d1').addEventListener('change',save);
 
 // publishing creates the expert account and profile in the shared store and signs in
 function publish(){
   const lv=lvl(), offers={}; [...$('offs').querySelectorAll('input:checked')].forEach(x=>offers[x.value]=amount(x.value,lv));
   const first=offers.call?['call',offers.call]:(DS.offersOf({offers})[0]||['call','Open']);
   const spec=V('spec').split(',').map(x=>x.trim()).filter(Boolean);
-  const FM={call:'Phone or video call',talk:'Talk or presentation',mentorship:'Mentoring'};
+  const FM={call:'Phone or video call',talk:'Talk or presentation',mentorship:'Mentoring',workshop:'Workshop'};
   const d={n:V('name'),top:V('headline'),cur:V('headline'),senior:V('headline'),loc:V('town'),yrs:years(),linkedin:via==='li'?'linkedin.com/in/'+V('name').toLowerCase().replace(/[^a-z]+/g,'-'):'',
     ind:[...$('inds').querySelectorAll('input:checked')].map(x=>x.value),spec,skills:spec.slice(0,2).map(x=>x.charAt(0).toUpperCase()+x.slice(1)),about:V('about'),jobs:jobs(),
     edu:'',lang:'',ch:ch[0],chd:ch[2],why:'',offers,don:first[1],donk:first[1]==='Open'?'the firm decides':(first[0]==='call'?'per hour for calls':'suggested '+DS.offerUnit(first[0])),
@@ -324,9 +329,18 @@ function publish(){
     const user={id:'u-'+id,role:'expert',email:d.email,name:d.n,ref:id}; st.users.push(user); return user; });
   DS.signIn(u.id);
   const what=spec.length?spec.slice(0,2).join(' or ').toLowerCase():(d.ind[0]||'my field').toLowerCase();
-  $('li-post').value="I've joined GiveWise. If your organisation needs "+what+", ask me, and the donation goes to "+d.ch+".";
+  $('li-post').value="I've joined GiveWise. If your organisation needs "+what+", ask me, and the donation goes to "+d.ch+".\n\nHave experience to share? Join as an expert and put it to work for a charity you care about: "+JOIN_URL;
   $('li-open').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent($('li-post').value);
+  joinCert({n:d.n,cur:d.cur,ch:d.ch,photo,no:'GW-'+String(u.ref||'').replace(/\D/g,'').padStart(4,'0')}).then(c=>{ JC=c; $('jc-img').src=c.toDataURL('image/png'); });
 }
+
+// Certificate of membership (9 Dec 2026, Luke): an "I've joined GiveWise" certificate to post on LinkedIn, with a line inviting others to join.
+// Landscape 1200×627, LinkedIn's shared-image size. Drawn on a canvas with the page's own fonts, so the download is a PNG LinkedIn accepts.
+// It is deliberately a different shape from the portrait certificate of impact, which experts earn later when a donation is confirmed.
+const JOIN_URL='https://luke-w-l-m.github.io/GiveWise/join.html'; // the prototype link until the real domain is live
+let JC=null;
+const joinCert=window.GWJoinCert; // the drawing lives in join-cert.js (9 Dec), shared with the homepage films
+$('jc-dl').onclick=()=>{ if(!JC) return; JC.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='givewise-membership-certificate.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); mark(); },'image/png'); };
 function mark(){ const me=DS.me(); if(me) DS.update(st=>{ const ex=st.experts.find(x=>x.id===me.ref); if(ex){ ex.shared=ex.shared||{}; ex.shared.linkedin=true; } }); }
 $('li-copy').onclick=()=>{ const t=$('li-post'); t.select(); const ok=()=>{ $('li-ok').textContent='Copied'; mark(); };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok,()=>{ try{document.execCommand('copy');}catch(e){} ok(); }); else { try{document.execCommand('copy');}catch(e){} ok(); } };

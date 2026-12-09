@@ -192,3 +192,9 @@ body.home .tb-menubtn svg path{stroke:var(--mint)}
   .sd-foot{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){ .sd,.sd-bx,.sd-bx svg{transition:none;transform:none} }
+
+/* 9 Dec 2026 (Luke): the account and alerts drop-downs picked up the top bar's pale mint link colour on white; now dark ink */
+body.home .top nav .tb-menu a,body.home .tb-menu li>button,body.home .tb-menu .tb-who b,body.home .tb-mh b,body.home .tb-mh button{color:var(--ink)}
+body.home .tb-menu .tb-who span{color:var(--ink-2)}
+body.home .top nav .tb-menu a:hover,body.home .tb-menu li>button:hover{background:var(--mint);color:var(--ink)}
+body.home .tb-menu a:focus-visible,body.home .tb-menu li>button:focus-visible{outline-color:var(--ink)}

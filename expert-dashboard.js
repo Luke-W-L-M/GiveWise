@@ -164,11 +164,11 @@ function acceptPanel(r,f){
   return '<div class="d-card acc d-accept"><h3>Accept this request</h3>'+
     '<div class="f"><span class="lab">1. Pick a time</span><div class="d-times">'+r.times.map((t,i)=>'<label class="radio"><input type="radio" name="tm" value="'+esc(t)+'" '+(i===0?'checked':'')+'>'+esc(DS.when(t))+'</label>').join('')+'<label class="radio"><input type="radio" name="tm" value="other" data-other>Suggest a different time</label></div>'+
     '<div class="row other" hidden><div class="f"><label for="od">Date</label><input type="date" id="od"></div><div class="f"><label for="ot">Time</label><input type="time" id="ot" value="10:00"></div></div></div>'+
-    '<div class="f"><span class="lab">2. Tick your declarations and check the firm</span><div class="d-ticks">'+DECL.map(t=>'<label class="tick"><input type="checkbox" class="dc">'+t+'</label>').join('')+
-    '<label class="tick chk"><input type="checkbox" class="dc">I\'ve checked this organisation.</label></div></div>'+
+    '<div class="f"><span class="lab">2. Your declarations</span><ul class="d-decl">'+DECL.concat(['I\'ve checked this organisation.']).map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="d-ticks">'+ // 9 Dec 2026 (Luke): one tick box
+    '<label class="tick chk"><input type="checkbox" class="dc"><b>I agree</b></label></div></div>'+
     '<div class="f"><label for="an">3. A note to '+esc(f.name)+' <span class="opt">(optional)</span></label><textarea id="an" style="min-height:90px"></textarea></div>'+
     '<div class="d-note"><p><b>What happens next</b></p><p>We send you both a calendar invite and a video link, and share your contact details with '+esc(f.name)+'. After the meeting, you press Send and they donate '+gbp(r.amount)+' to '+esc(r.pledge.charity)+'.</p></div>'+
-    '<div class="acts"><button class="hb" data-conf="'+r.id+'" disabled>Confirm and accept</button><button class="hb ghost" data-cancel>Cancel</button></div><p class="hint" id="conf-h">Tick all six declarations, and confirm you\'ve checked this organisation, to accept.</p></div>';
+    '<div class="acts"><button class="hb" data-conf="'+r.id+'" disabled>Confirm and accept</button><button class="hb ghost" data-cancel>Cancel</button></div><p class="hint" id="conf-h">Tick "I agree" to accept.</p></div>';
 }
 function declinePanel(r,f){
   return '<div class="d-card acc"><h3>Decline this request</h3>'+

@@ -3,7 +3,7 @@
 // The stage is drawn at a fixed size and scaled to fit; narrow screens get a portrait stage. The camera is a transform on .cam;
 // the films have no cursor (removed 6 Dec 2026 at Luke's request; the CUR svg is kept below, unused). Reduced motion: no autoplay, the film rests on its end frame.
 (function(){
-  const DS=window.DS; if(!DS) return;
+  const DS=window.DS; if(!DS||DS.film) return; // 9 Dec: never inside a film frame
   const RM=matchMedia('(prefers-reduced-motion: reduce)');
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,p)=>a+(b-a)*p;
@@ -104,7 +104,7 @@
     return words.reduce((s,w)=>s+(ti.includes(w)?4:0)+(sk.includes(w)?2:0)+(h.includes(w)?1:0),0); };
   const found=E0.filter(e=>words.every(w=>hay(e).includes(w))).map((e,i)=>[e,score(e),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);
   const X=found.find(e=>e.featured)||found[Math.min(2,found.length-1)];
-  if(film1&&X){
+  if(film1&&X&&!film1.dataset.reel){
     const pi=found.indexOf(X), typeAt=[...Q].map((_,i)=>1700+i*82);
     const img=(n,c)=>'<img'+(c?' class="'+c+'"':'')+' src="images/experts/'+NCard.slug(n)+'.jpg" alt="">';
     const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z" fill="currentColor"/></svg>';
@@ -128,7 +128,7 @@
         '<div class="f1-s f1-b"><div class="f1-pg">'+bar+
           '<h4 class="f1-t">Find an expert</h4>'+
           '<div class="f1-q f1-q2">'+LENS+'<span class="qt">'+esc(Q)+'</span><span class="go">Search</span></div>'+
-          '<div class="f1-ch"><span>Call</span><span>Advisory</span><span>Mentorship</span><span>Talk</span></div>'+
+          '<div class="f1-ch"><span>Advisory</span><span>Mentorship</span><span>Call</span><span>Speaking</span></div>'+
           '<div class="f1-n">'+found.length+' experts for “'+esc(Q)+'”</div>'+
           '<div class="f1-l">'+found.map(e=>{ const o=NCard.pick(e,['call']);
             return '<div class="f1-c"><span class="f1-cp">'+img(e.n)+'</span><div class="f1-cb"><b>'+esc(e.n)+'</b><span class="r">'+esc(NCard.senior(e))+'</span>'+st(e)+'<span class="c">'+HEART+esc(e.ch)+'</span></div>'+
@@ -201,7 +201,7 @@
   }
   // ---------- Film 2: the booking ----------
   const film2=document.getElementById('film-book');
-  if(film2&&XB){ const X=XB;
+  if(film2&&XB&&!film2.dataset.reel){ const X=XB;
     const firm=(DS.get().firms||[])[0]||{name:'Harbourline Capital',team:[{name:'James Okafor',title:'Partner'}]};
     const per=firm.team[0], call=DS.offersOf(X).find(o=>o[0]==='call')||['call','£500'];
     const amt=DS.amountOf?DS.amountOf(call[1]):500;
@@ -306,7 +306,7 @@
 
   // Meet: the expert accepts and picks one of the three times, contact details are shared, and the video call opens
   const filmM=document.getElementById('film-meet');
-  if(filmM&&XB){
+  if(filmM&&XB&&!filmM.dataset.reel){
     const per=firm0.team[0];
     const TS=['Tue 8 Dec, 10:00','Wed 9 Dec, 14:00','Fri 11 Dec, 16:00'], pick=1;
     const I_MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="#F6FCF8" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="#F6FCF8" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -349,7 +349,7 @@
 
   // Donate: the expert presses Send, you donate on the charity's own page, and the tracker fills in
   const filmD=document.getElementById('film-donate');
-  if(filmD&&XB){
+  if(filmD&&XB&&!filmD.dataset.reel){
     const ref='GW-R7';
     window.NFilm5=Film(filmD,small({
       name:'donating to the charity', dur:9600, still:7200,

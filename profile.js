@@ -8,7 +8,7 @@
   if(!e||(e.status!=='live'&&!own)){
     root.innerHTML='<section class="pf-none gut"><div class="wrap"><h1>This profile isn\'t available</h1><p>The expert may have paused their profile.</p><a class="hb" href="find.html">Find an expert</a></div></section>'; return; }
   document.title=e.n+' · GiveWise';
-  const firm=DapperFirm.signedIn(), open=firm||own;
+  const firm=DapperFirm.signedIn(), open=firm||own||!!(me&&me.role==='expert'); // 9 Dec: experts can read other profiles; request links ask for a firm account (site.js)
   const req=k=>'request.html?expert='+encodeURIComponent(e.id)+(k?'&offer='+k:'');
   const btn=(href,label,cls)=>preview?'<span class="hb'+(cls?' '+cls:'')+'" aria-disabled="true" title="Firms see this button">'+label+'</span>':'<a class="hb'+(cls?' '+cls:'')+'" href="'+href+'">'+label+'</a>';
   const fromFind=/find\.html/.test(document.referrer);

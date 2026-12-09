@@ -140,3 +140,7 @@
 main.band{background-repeat:no-repeat;background-size:100% clamp(240px,26vw,340px);background-position:0 0}
 main.band-lemon{background-image:linear-gradient(var(--lemon),var(--lemon))}
 main.band-coral{background-image:linear-gradient(var(--coral),var(--coral))}
+/* request form, "Our agreement" (9 Dec 2026): the six points as a list with one tick under them */
+.rq-agl{margin:0;padding:0 0 4px 22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.45}
+.rq-agl li::marker{color:var(--ink-2)}
+

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catherine Lowe | LinkedIn (demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* 9 Dec 2026 (Luke): the end of the homepage "Donate" film shows an expert's GiveWise certificate on a LinkedIn-style profile.
+   A demo only, played inside the film frame (home-reel.js). It is drawn in the plain style of a social network, so it reads as
+   another website, but it is not a copy of LinkedIn and carries no LinkedIn logo. Open on its own it shows the sample expert. */
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EE;color:#1D1D1D;font:15px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #E0DFDC}
+.top .in{max-width:1128px;margin:0 auto;height:56px;display:flex;align-items:center;gap:20px;padding:0 16px}
+.srch{flex:0 0 280px;height:36px;border-radius:6px;background:#EDF3F8;display:flex;align-items:center;gap:8px;padding:0 12px;color:#666;font-size:14px}
+.srch svg{width:16px;height:16px}
+.nav{margin-left:auto;display:flex;gap:6px}
+.nav span{width:80px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#666}
+.nav span svg{width:24px;height:24px}
+.nav span.on{color:#1D1D1D;box-shadow:inset 0 -2px 0 #1D1D1D}
+.nav .me{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.wrap{max-width:1128px;margin:24px auto 60px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:0 16px}
+.card{background:#fff;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08);overflow:hidden}
+.card+.card{margin-top:8px}
+.pad{padding:24px}
+h2{margin:0 0 4px;font-size:20px;font-weight:600}
+.sub{margin:0;color:#666;font-size:14px}
+.banner{height:200px;background:linear-gradient(120deg,#9CB7C4 0%,#C9D9D3 55%,#E8E1CF 100%)}
+.ph{width:160px;height:160px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin:-112px 0 0 24px;display:block;background:#DDE6E2}
+.who{padding:12px 24px 24px}
+.who h1{margin:0;font-size:24px;font-weight:600;display:flex;align-items:center;gap:10px}
+.who .hl{margin:2px 0 0;font-size:16px}
+.who .loc{margin:8px 0 0;color:#666;font-size:14px}
+.who .loc b{color:#0A66C2;font-weight:600}
+.who .cn{margin:6px 0 0;color:#0A66C2;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btn{height:32px;padding:0 16px;border-radius:16px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
+.btn.p{background:#0A66C2;color:#fff}
+.btn.s{box-shadow:inset 0 0 0 1px #0A66C2;color:#0A66C2}
+.btn.g{box-shadow:inset 0 0 0 1px #666;color:#666}
+.badge{font-size:12px;font-weight:600;color:#0F2A20;background:#F7E26B;border-radius:4px;padding:2px 6px}
+.post{margin-top:16px;border:1px solid #E0DFDC;border-radius:8px;overflow:hidden;max-width:560px}
+.post .pt{padding:12px 14px;font-size:14px;line-height:1.45}
+.post .pt p{margin:0 0 8px}
+.post .pt a{color:#0A66C2;font-weight:600;text-decoration:none}
+.post img{display:block;width:100%;aspect-ratio:1200/627;background:#fff;border-top:1px solid #E0DFDC}
+.post .re{display:flex;gap:6px;align-items:center;padding:8px 14px;color:#666;font-size:12px;border-top:1px solid #E0DFDC}
+.post .re i{width:16px;height:16px;border-radius:50%;background:#378FE9;display:inline-block}
+.post .re i+i{background:#DF704D;margin-left:-8px;box-shadow:0 0 0 1.5px #fff}
+.lic{display:flex;gap:12px;margin-top:16px}
+.gw{width:48px;height:48px;flex:none;border-radius:4px;background:#0F2A20;color:#F7E26B;font:700 20px/48px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:.02em}
+.lic h3{margin:0;font-size:16px;font-weight:600}
+.lic p{margin:2px 0 0;font-size:14px}
+.lic .d{color:#666}
+.lic .btn{margin-top:10px;height:28px;font-size:14px}
+.side .row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.side .row i{width:48px;height:48px;border-radius:50%;background:#DDE6E2;flex:none}
+.side .row b{display:block;font-size:14px}
+.side .row span{color:#666;font-size:12px}
+</style></head>
+<body>
+<header class="top"><div class="in">
+  <div class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg>Search</div>
+  <nav class="nav" aria-label="Demo">
+    <span><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></svg>Home</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="currentColor"/><path d="M1 20c0-4 4-6 8-6s8 2 8 6z" fill="currentColor"/><circle cx="18" cy="9" r="3" fill="currentColor"/></svg>My network</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="currentColor"/><path d="M9 7V5h6v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Jobs</span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" fill="currentColor"/></svg>Messaging</span>
+    <span class="on"><img class="me" id="me" alt="">Me</span>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div>
+    <section class="card" id="profile">
+      <div class="banner"></div>
+      <img class="ph" id="ph" alt="">
+      <div class="who">
+        <h1><span id="nm"></span> <span class="badge">GiveWise expert</span></h1>
+        <p class="hl" id="hl"></p>
+        <p class="loc"><span id="loc"></span> · <b>Contact info</b></p>
+        <p class="cn">500+ connections</p>
+        <div class="btns"><span class="btn p">Open to</span><span class="btn s">Add profile section</span><span class="btn g">More</span></div>
+      </div>
+    </section>
+    <section class="card pad" id="featured">
+      <h2>Featured</h2>
+      <p class="sub">Post</p>
+      <div class="post">
+        <div class="pt" id="post"></div>
+        <img id="cert" alt="">
+        <div class="re"><i></i><i></i><span id="likes">148 · 23 comments · 11 reposts</span></div>
+      </div>
+    </section>
+    <section class="card pad" id="licences">
+      <h2>Licences &amp; certifications</h2>
+      <div class="lic">
+        <div class="gw" aria-hidden="true">GW</div>
+        <div><h3>Certificate of membership</h3><p>GiveWise</p><p class="d" id="iss"></p><span class="btn g">Show credential</span></div>
+      </div>
+    </section>
+  </div>
+  <aside class="side">
+    <section class="card pad"><h2 style="font-size:16px">People also viewed</h2>
+      <div class="row"><i></i><div><b>Port operations director</b><span>Thames Estuary</span></div></div>
+      <div class="row"><i></i><div><b>Board adviser</b><span>Freight and logistics</span></div></div>
+      <div class="row"><i></i><div><b>Head of strategy</b><span>Maritime services</span></div></div>
+    </section>
+  </aside>
+</main>
+<script src="store.js?v=9dec11"></script>
+<script src="join-cert.js?v=9dec1"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), DS=window.DS;
+const q=new URLSearchParams(location.search).get('id'), me=DS.me();
+const x=DS.expert(q||(me&&me.role==='expert'&&me.ref)||'')||DS.get().experts.find(e=>e.featured)||DS.get().experts[0];
+const slug=n=>String(n).replace(/^(The Hon\.|Dr\.?|Sir|Dame|Prof\.?)\s+/i,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const photo='images/experts/'+slug(x.n)+'.jpg';
+['ph','me'].forEach(id=>{ $(id).src=photo; $(id).onerror=function(){ this.removeAttribute('src'); }; });
+$('nm').textContent=x.n; $('hl').textContent=(x.cur||'')+(x.senior?' · '+x.senior:''); $('loc').textContent=x.loc||'';
+const what=(x.spec&&x.spec.length?x.spec.slice(0,2).join(' or '):(x.ind&&x.ind[0])||'my field').toLowerCase();
+$('post').innerHTML='<p>I\'ve joined GiveWise. If your organisation needs '+what.replace(/[<&]/g,'')+', ask me, and the donation goes to '+String(x.ch).replace(/[<&]/g,'')+'.</p><p>Have experience to share? Join as an expert and put it to work for a charity you care about: <a>givewise.org.uk/join</a></p>';
+const no='GW-'+String(x.id).replace(/\D/g,'').padStart(4,'0');
+$('iss').textContent='Issued '+new Date().toLocaleDateString('en-GB',{month:'short',year:'numeric'})+' · Member no. '+no;
+document.title=x.n+' | profile (demo)';
+if(window.GWJoinCert) GWJoinCert({n:x.n,cur:x.cur,ch:x.ch,photo,no}).then(c=>{ $('cert').src=c.toDataURL('image/png'); document.body.dataset.ready='1'; });
+})();
+</script>
+</body></html>

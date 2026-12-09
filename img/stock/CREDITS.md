@@ -21,3 +21,43 @@ Downloaded 4 Dec 2026 from Unsplash under the Unsplash licence (https://unsplash
 | ind-charities.jpg | Charities & Social Impact | Ismael Paramo | https://unsplash.com/photos/women-packing-food-bags-at-distribution-Cns0h4ypRyA |
 
 The files are full size (2400px wide, about 7 MB in total). Smaller web versions will be made when they go into the pages.
+
+## Offer and band photos
+
+Downloaded 8 Dec 2026 from Unsplash under the same free licence (no Unsplash+), 1600px wide. Luke approved the top picks from a shortlist.
+
+| File | Used for | Photographer | Photo page |
+|---|---|---|---|
+| off-advisory.jpg | Advisory | Centre for Ageing Better | https://unsplash.com/photos/three-men-talking-in-office-workspace-FfsyVKKlLnU |
+| off-mentorship.jpg | Mentorship | Sweet Life | https://unsplash.com/photos/a-couple-of-people-sitting-on-top-of-a-couch-rJrjWdH5GJk |
+| off-call.jpg | Call | Vitaly Gariev | https://unsplash.com/photos/a-man-sitting-at-a-desk-talking-on-a-cell-phone-yBiJPTkBZ1Q |
+| off-speaking.jpg | Speaking | Zac Bowling | https://unsplash.com/photos/a-group-of-people-sitting-on-a-stage-in-front-of-a-crowd-Gi-HOiLMx7o |
+| off-workshop.jpg | Workshop | Centre for Ageing Better | https://unsplash.com/photos/a-person-writing-on-a-white-board-wEcjmkYyeFI |
+| band-what.jpg | Homepage "what" band | Centre for Ageing Better | https://unsplash.com/photos/men-walking-in-modern-office-workspace-upiory-QQU4 |
+
+## Second round (8 Dec 2026, evening)
+
+Luke picked these from a preview page of options: a band photo that isn't an office, a mentorship photo without a stereotyped pairing, and different photos for the Ways to work page. Same free Unsplash licence.
+
+| File | Used for | Photographer | Photo page |
+|---|---|---|---|
+| band-coffee-farm.jpg | Homepage "what" band | David Maillard | https://unsplash.com/photos/adults-inspecting-coffee-plant-on-farm-Ft6VsaJYdBo |
+| off-mentorship-nurse.jpg | Mentorship (homepage tile) | Centre for Ageing Better | https://unsplash.com/photos/a-woman-talking-to-another-woman-in-a-hospital-hallway-PuCtm8SOqLo |
+| ways-advisory.jpg | Ways to work: Advisory | Age Cymru | https://unsplash.com/photos/a-woman-sitting-at-a-table-with-two-other-people-OasnhJq9it0 |
+| ways-mentorship.jpg | Ways to work: Mentorship | Yasin Onus | https://unsplash.com/photos/two-bakers-preparing-dough-near-a-brick-oven-wyFaSCTnPgg |
+| ways-call.jpg | Ways to work: Call | Centre for Ageing Better | https://unsplash.com/photos/a-woman-on-her-phone-while-sitting-at-a-table-with-a-laptop-gT6u3vEVSUg |
+| ways-speaking.jpg | Ways to work: Speaking | Centre for Ageing Better | https://unsplash.com/photos/a-woman-explaining-something-to-a-group-of-people-XH8chLuj02g |
+| ways-workshop.jpg | Ways to work: Workshop | Luba Glazunova | https://unsplash.com/photos/adults-and-children-crafting-at-tables-with-plants-ukTZrFNqCXU |
+
+## Ways to work tiles (9 Dec 2026)
+
+Luke picked these from a preview page of new options (A1, B3, C3, D1, E2). Same free Unsplash licence. The earlier ways-*.jpg files are kept but no longer used.
+
+| File | Used for | Photographer | Photo page |
+|---|---|---|---|
+| tile-advisory.jpg | Ways to work: Advisory | Portraits of Modern Dairy | https://unsplash.com/photos/u2gQLnYgQ-c |
+| tile-mentorship.jpg | Ways to work: Mentorship | Centre for Ageing Better | https://unsplash.com/photos/0kyNvW-Oa7o |
+| tile-call.jpg | Ways to work: Call | Vitaly Gariev | https://unsplash.com/photos/kk4J92iaSBk |
+| tile-speaking.jpg | Ways to work: Speaking | Evangeline Shaw | https://unsplash.com/photos/CiO3eBBxqJA (taken at the World Economic Forum 2019; the speaker may be a public figure) |
+| tile-workshop.jpg | Ways to work: Workshop | CET culinary school | https://unsplash.com/photos/4iLrM6S5mCI |
+

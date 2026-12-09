@@ -8,7 +8,7 @@
   const REPLY=['within a few hours','within a day','within a day','within 2 days'];
   const VIDEO=['Catherine Lowe','Helen Okonjo-Price','Siobhan Kerr','Tom Achterberg'];
   const PHOTO={Finance:'finance',Energy:'energy',Shipping:'shipping',Food:'food',Health:'health',Technology:'technology',Manufacturing:'manufacturing',Property:'property',Consumer:'retail',Media:'media',Environment:'environment',Government:'government',Law:'law',Education:'education',Charities:'charities'};
-  const LINE={call:'A conversation by phone or video',advisory:'A few hours a month of ongoing advice',mentorship:'A programme of 4–6 sessions over about 3 months',talk:'A talk, a panel or a workshop at your event'};
+  const LINE={call:'A conversation by phone or video',advisory:'A few hours a month of ongoing advice',mentorship:'A programme of 4–6 sessions over about 3 months',talk:'A talk, a panel or judging at your event',workshop:'A hands-on half day with your team'};
   const I={
     heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z" fill="currentColor"/></svg>',
     clock:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -50,7 +50,7 @@
         '<span class="fx-d">Suggested donation <b>'+esc(DS.donText(p[0],p[1]))+'</b></span></span></a>'; },
     // signed-out visitors see cards; clicking one opens the "create a firm account" prompt (approved 30 Oct)
     wireOpen(root){ (root||document).querySelectorAll('a[data-x]').forEach(a=>a.addEventListener('click',ev=>{
-      if(window.DapperFirm&&DapperFirm.signedIn()) return; ev.preventDefault(); window.NestorlyOpen&&NestorlyOpen(a.dataset.x,a); })); }
+      if(window.DapperFirm&&DapperFirm.canView()) return; ev.preventDefault(); window.NestorlyOpen&&NestorlyOpen(a.dataset.x,a); })); }
   };
   window.GX=X;
 })();

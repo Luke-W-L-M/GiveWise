@@ -153,17 +153,27 @@ function seed(){
   return {v:V,seq:100,session:null,experts,firms,users,requests,questions,saved:{f1:['e1','e5']},alerts,emails};
 }
 let mem=null;
+// Film mode (9 Dec 2026): the homepage films (home-reel.js) play the real pages inside frames named "gwfilm|<film>|<user id or out>".
+// The name stays with the frame when its page changes, so every page in a film frame is in film mode. Its data lives only in
+// memory on the homepage (window.parent.__GW_FILM[film]), shared by that film's frames, so a request sent on one page shows up
+// on the next. Nothing is read from or written to this browser's saved data.
+const FILM=(()=>{ try{ const m=/^gwfilm\|([^|]+)\|(.+)$/.exec(window.name||''), G=m&&window.parent!==window&&window.parent.__GW_FILM; if(!G) return null;
+  return {as:m[2],P:G[m[1]]||(G[m[1]]={json:null,v:0})}; }catch(e){ return null; } })();
+let fver=-1;
 function load(){
+  if(FILM){ const P=FILM.P;
+    if(!mem||fver!==P.v){ if(P.json){ mem=JSON.parse(P.json); fver=P.v; } else { mem=seed(); P.json=JSON.stringify(mem); P.v=(P.v||0)+1; fver=P.v; } }
+    mem.session=FILM.as==='out'?null:FILM.as; return mem; }
   if(mem) return mem;
   try{ const raw=localStorage.getItem(KEY); if(raw) mem=JSON.parse(raw); }catch(e){}
   if(!mem||mem.v!==V){ mem=seed(); save(); }
   return mem;
 }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
+function save(){ if(FILM){ FILM.P.json=JSON.stringify(mem); FILM.P.v++; fver=FILM.P.v; return; } try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
 // another tab changed the store: pick it up
-addEventListener('storage',e=>{ if(e.key===KEY){ try{ mem=e.newValue?JSON.parse(e.newValue):null; }catch(er){ mem=null; } } });
+addEventListener('storage',e=>{ if(!FILM&&e.key===KEY){ try{ mem=e.newValue?JSON.parse(e.newValue):null; }catch(er){ mem=null; } } });
 const DS={
-  get:load, save,
+  get:load, save, film:!!FILM, seed:()=>seed(), // seed: a fresh copy of the sample data, for the homepage films
   update(fn){ const s=load(); const r=fn(s); save(); return r; },
   reset(){ mem=seed(); save();
     try{ ['dapper-profile-step'].forEach(k=>localStorage.removeItem(k)); ['dapper-firm','dapper-expert','dapper-lastreq','dapper-signup-expert'].forEach(k=>sessionStorage.removeItem(k)); }catch(e){} },
@@ -220,8 +230,15 @@ const DS={
     return changed; },
   myAlerts(){ const u=DS.me(); return u?load().alerts.filter(a=>a.to===u.id):[]; }
 };
-// Offers (28 Nov): Call per hour, Advisory per month, Mentorship per programme, Talk per engagement
-DS.OFFERS=[['call','Call','per hour'],['advisory','Advisory','per month'],['mentorship','Mentorship','per programme'],['talk','Talk','per engagement']];
+// Offers (28 Nov; 8 Dec 2026: advisory leads, Talk is shown as Speaking (key stays 'talk' so saved data still works), Workshop added)
+DS.OFFERS=[['advisory','Advisory','per month'],['mentorship','Mentorship','per programme'],['call','Call','per hour'],['talk','Speaking','per engagement'],['workshop','Workshop','per workshop']];
+// what each offer is: who it's for, how it runs, what you get. The same words on every page (Ways to work, sign-up, request).
+DS.OFFER_INFO={
+  advisory:{for:'Your organisation',shape:'A few hours a month, for 3 to 6 months',get:'Better decisions, with someone senior on your side',line:'Ongoing advice for your organisation, a few hours a month.'},
+  mentorship:{for:'One person in your team',shape:'4 to 6 one-to-one sessions over about 3 months',get:'Someone in your team grows, and the expert learns too',line:'One-to-one sessions that help one person grow.'},
+  call:{for:'One question',shape:'One call, usually an hour, by phone or video',get:'A straight answer from someone who has done it',line:'One call for one question, by phone or video.'},
+  talk:{for:'An audience',shape:'A talk, a panel, a fireside chat or judging, at your event',get:'Insight and credibility for your event',line:'A talk, a panel or judging at your event.'},
+  workshop:{for:'A team',shape:'A hands-on half day with your team',get:'A team that can do it themselves',line:'A hands-on half day with your team.'}};
 DS.offerName=k=>(DS.OFFERS.find(o=>o[0]===k)||[k,k])[1];
 DS.offerUnit=k=>(DS.OFFERS.find(o=>o[0]===k)||[k,k,''])[2];
 // the expert's offers in the fixed order, e.g. [['call','£250–£400'],['talk','£800']]; older profiles without offers count as Call
@@ -229,6 +246,17 @@ DS.offersOf=e=>{ const o=(e&&e.offers)||{call:(e&&e.don)||'Open'}; return DS.OFF
 DS.donText=(k,v)=>(!v||v==='Open')?'Open: the firm decides':v+' '+DS.offerUnit(k);
 DS.amountOf=v=>{ const m=String(v||'').match(/\d[\d,]*/); return m?+m[0].replace(/,/g,''):null; };
 window.DS=DS;
+// Film frames (9 Dec 2026): nothing inside a film may touch the homepage around it. No downloads, pop-ups or dialogs, no moving
+// the keyboard focus, no scrolling the homepage (scrollIntoView would), and links only change the page when the film says so.
+if(FILM&&typeof document!=='undefined'){
+  DS.download=()=>{}; window.alert=()=>{}; window.confirm=()=>true; window.prompt=()=>null; window.open=()=>null;
+  HTMLElement.prototype.focus=function(){};
+  Element.prototype.scrollIntoView=function(o){ const r=this.getBoundingClientRect(), b=(o&&o.block)||(o===false?'end':'start');
+    let y=scrollY+r.top; if(b==='center') y-=(innerHeight-r.height)/2; else if(b==='end') y-=innerHeight-r.height; else if(b==='nearest'&&r.top>=0&&r.bottom<=innerHeight) return;
+    scrollTo(0,Math.max(0,y)); };
+  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(a&&!/^#/.test(a.getAttribute('href'))) e.preventDefault(); },true);
+  document.addEventListener('submit',e=>{ const f=e.target; if(f&&f.getAttribute('action')) e.preventDefault(); },true);
+}
 if(typeof setInterval==='function'&&typeof document!=='undefined'){ DS.tick(); setInterval(()=>DS.tick(),1000); }
 // another tab changed the store: let the page redraw
 addEventListener('storage',e=>{ if(e.key===KEY) setTimeout(()=>dispatchEvent(new Event('dapper-change')),0); });

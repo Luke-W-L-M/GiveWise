@@ -9,7 +9,7 @@
 <script>
 (function(){
   var o=new URLSearchParams(location.search).get('offer');
-  if(['call','advisory','mentorship','talk'].indexOf(o)<0) o='mentorship';
+  if(['call','advisory','mentorship','talk','workshop'].indexOf(o)<0) o='mentorship';
   location.replace('find.html?offer='+o);
 })();
 </script>
