@@ -4,22 +4,22 @@
 <meta property="og:description" content="Book calls, advisory, mentorship and talks with senior experts. Your organisation donates 100% to the expert’s chosen charity.">
 <meta property="og:url" content="https://luke-w-l-m.github.io/GiveWise/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=6">
+<meta property="og:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Specialise for charity: three people talking over coffee at a round table">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GiveWise: senior expertise, every donation to charity">
 <meta name="twitter:description" content="Book calls, advisory, mentorship and talks with senior experts. Your organisation donates 100% to the expert’s chosen charity.">
-<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=6">
+<meta name="twitter:image" content="https://luke-w-l-m.github.io/GiveWise/og-image.png?v=7">
 <meta name="twitter:image:alt" content="Specialise for charity: three people talking over coffee at a round table"><title>GiveWise · Senior expertise, every donation to charity</title>
 <meta name="description" content="Book calls, advisory, mentorship and talks with senior experts. Your organisation donates to the charity each expert has chosen.">
 <meta name="theme-color" content="#CDEBDC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gw.css?v=9dec8">
-<link rel="stylesheet" href="home.css?v=9dec18">
+<link rel="stylesheet" href="gw.css?v=10dec5">
+<link rel="stylesheet" href="home.css?v=10dec5">
 </head><body class="home">
 <!-- Homepage, mint world (4 Dec 2026). Direction contract: .impeccable/surfaces/index-html.md. The 28 Nov homepage is kept as home-28nov.html. -->
 <header id="site-head"></header>
@@ -102,12 +102,12 @@
 <footer id="site-foot"></footer>
 <script src="store.js?v=9dec11"></script>
 <script src="site.js?v=9dec8"></script>
-<script src="home-reel.js?v=9dec13"></script>
-<script src="home-film.js?v=9dec10"></script>
+<script src="home-reel.js?v=10dec5"></script>
+<script src="home-film.js?v=10dec5"></script>
 <script src="home-how.js?v=9dec6"></script>
 <script src="gw-search.js?v=9dec6"></script>
 <script src="home-book.js?v=9dec6"></script>
-<script src="home-hero.js?v=9dec6"></script>
+<script src="home-hero.js?v=10dec5"></script>
 <script src="home-spice.js?v=9dec6"></script>
 <script>
 // Homepage (4 Dec): everything below comes from the shared store, so new experts and offers appear here too
@@ -133,7 +133,7 @@
   // offers (8 Dec 2026): 2×2 photo tiles, advisory first; the line comes from DS.OFFER_INFO. Workshop is on the Ways to work page.
   const PH={advisory:['off-advisory.jpg','Three men laughing round a laptop in a bright office'],mentorship:['off-mentorship-nurse.jpg','A senior nurse laughing with a junior colleague in a hospital corridor'],
     call:['off-call.jpg','A man in a blazer on the phone at his desk'],talk:['off-speaking.jpg','A speaker and a panel on stage in front of an audience']};
-  const AR='<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#0F2A20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  const AR='<span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   // 9 Dec (Luke): no donation figures here; each expert sets their own, so a single "from" figure would mislead
   $('offers').innerHTML=DS.OFFERS.filter(([k])=>PH[k]).map(([k,name])=>
     '<li><a href="ways.html#'+({talk:'speaking',call:'calls'}[k]||k)+'"><img src="img/stock/'+PH[k][0]+'" alt="'+PH[k][1]+'" loading="lazy" decoding="async"><h3>'+name+'</h3><p>'+DS.OFFER_INFO[k].line+'</p>'+AR+'</a></li>').join('');

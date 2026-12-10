@@ -1,7 +1,7 @@
 /* Sign-up pages (6 Dec 2026, Luke: shorter, simpler, a soft colour of their own with strong colours on top).
    Create your profile (3 steps) and Create a firm account (1 screen). Load after gw.css and forms.css on <body class="home su">.
-   A soft sky page; each step is a white card with a thick ink outline and a bold coloured head (yellow, green, orange-red). */
-body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;background:var(--sky)}
+   A soft sky page; each step is a white card with a thick ink outline and a bold coloured head (orange, green, orange-red). */
+body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#D9480F;--b2:#22C766;--b3:#FF5A2C;background:var(--sky)}
 .su main{background:var(--sky)}
 .su-wrap{padding-top:clamp(26px,3.2vw,44px);padding-bottom:clamp(64px,8vw,112px)}
 .su-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap}
@@ -41,7 +41,7 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 /* sign in with LinkedIn or Google, or an email address */
 .su-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .su-social button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font:700 16.5px/1 var(--txt);color:var(--ink);transition:background-color .15s ease,transform .15s var(--ease-out)}
-.su-social button:hover{background:var(--b1)}
+.su-social button:hover{background:#FFE6DC}
 .su-social button:active{transform:scale(.98)}
 .su-social button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .su-social button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -57,7 +57,7 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 .su-av img{width:100%;height:100%;object-fit:cover}
 .su-av svg{width:56px;height:56px}
 .small{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font:700 15.5px/1 var(--txt);color:var(--ink);transition:background-color .15s ease}
-.small:hover{background:var(--b1)}
+.small:hover{background:var(--b1);color:#fff}
 .small:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* CV upload, then the drafted career */
@@ -84,7 +84,7 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 .su-cs{position:relative}
 .su-cl{list-style:none;margin:8px 0 0;padding:6px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);display:flex;flex-direction:column;gap:2px}
 .su-cl button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px}
-.su-cl button:hover,.su-cl button:focus-visible{background:var(--b1)}
+.su-cl button:hover,.su-cl button:focus-visible{background:var(--b1);color:#fff}
 .su-cl b{font-weight:700;font-size:16.5px}
 .su-cl small{font-size:14px;color:var(--ink-2)}
 .su-ch{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--b3);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
@@ -97,18 +97,18 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 /* level and offers: chunky tick tiles */
 .su-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .su-tile{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px 14px 50px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background-color .15s ease}
-.su-tile:hover{background:#FFF6C4}
+.su-tile:hover{background:#FFE6DC}
 .su-tile input{position:absolute;opacity:0;width:1px;height:1px}
 .su-tile::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .su-tile.r::before{border-radius:50%}
-.su-tile:has(input:checked){background:var(--b1);box-shadow:inset 0 0 0 2.5px var(--ink)}
-.su-tile:has(input:checked)::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23FFD000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.su-tile:has(input:checked){background:var(--b1);box-shadow:inset 0 0 0 2.5px var(--ink);color:#fff}
+.su-tile:has(input:checked)::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .su-tile.r:has(input:checked)::before{background:var(--ink);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 8px var(--ink)}
 .su-tile:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .su-tile b{font-size:17px}
 .su-tile .amt{font:700 26px/1.1 var(--disp)}
 .su-tile small{font-size:14.5px;line-height:1.35;color:var(--ink-2)}
-.su-tile:has(input:checked) small{color:var(--ink)}
+.su-tile:has(input:checked) small{color:#fff}
 .su-fs{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:10px}
 .su-fs legend{padding:0;margin-bottom:10px}
 
@@ -141,7 +141,7 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 .su-done .lead{margin:0}
 .su-share{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;border-radius:16px;background:var(--sky);padding:18px 20px}
 .su-share textarea{min-height:0!important;font-size:16.5px!important}
-.su-more{width:100%;box-sizing:border-box;border-radius:16px;background:var(--b1);box-shadow:inset 0 0 0 2px var(--ink);padding:18px 20px}
+.su-more{width:100%;box-sizing:border-box;border-radius:16px;background:var(--b1);box-shadow:inset 0 0 0 2px var(--ink);padding:18px 20px;color:#fff}
 .su-more h3{margin:0 0 8px;font-size:24px}
 .su-more ul{margin:0;padding-left:20px;font-size:16.5px;line-height:1.6}
 .copied{font-weight:700;font-size:15.5px}
@@ -170,3 +170,9 @@ body.su{--sky:#DCEAF6;--sky-2:#BFD8EE;--b1:#FFD000;--b2:#22C766;--b3:#FF5A2C;bac
 .su-cert{margin:4px 0 6px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 24px 44px -30px rgba(15,42,32,.55)}
 .su-cert img{display:block;width:100%;height:auto;aspect-ratio:1200/627}
 .su-sh-n{color:var(--ink-2);font-size:15px}
+
+/* 10 Dec 2026 (Luke): orange instead of yellow, with white words on it */
+.su-steps li:nth-child(1) [aria-current="step"]{color:#fff}
+.su-steps li:nth-child(1) [aria-current="step"] .n{color:var(--ink)}
+.su-h,.home .su-h h2,.home .su-more h3{color:#fff}
+.home .su-card [data-step="2"] .su-h h2,.home .su-card [data-step="3"] .su-h h2{color:var(--ink)}

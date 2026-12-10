@@ -83,7 +83,7 @@ The account decides where you land: experts go to the expert dashboard, firms to
 ## Design
 
 - **Typefaces:** Barlow Condensed (headings and figures), Barlow (body)
-- **Colours:** mint `#CDEBDC` · ink `#0F2A20` · lemon `#F7E26B` · coral `#FFB7A1` · orange `#D9480F` · hero pistachio `#E3F1D2`; sign-up pages use sky `#DCEAF6`
+- **Colours:** mint `#CDEBDC` · ink `#0F2A20` · orange `#D9480F` (replaced lemon, 10 Dec) · light orange `#FF7A45` on dark · coral `#FFB7A1` · hero pistachio `#E3F1D2`; sign-up pages use sky `#DCEAF6`
 - **Style:** bold ink outlines, flat colour blocks and large, readable text.
 
 ## Built with

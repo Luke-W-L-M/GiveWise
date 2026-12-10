@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gw.css?v=9dec8">
-<link rel="stylesheet" href="forms.css">
+<link rel="stylesheet" href="gw.css?v=10dec5">
+<link rel="stylesheet" href="forms.css?v=10dec5">
 <style>
 /* Request a conversation (6 Dec 2026, second pass): five coloured sections instead of one white form card.
-   1 You and your organisation (lemon) · 2 What you'd like (dark) · 3 Your letter (green, on paper) · 4 Times and donation (coral) · 5 Before you send (white).
+   1 You and your organisation (orange) · 2 What you'd like (dark) · 3 Your letter (green, on paper) · 4 Times and donation (coral) · 5 Before you send (white).
    The chosen expert stays in a card on the right. */
 .rq-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:clamp(24px,3vw,40px);align-items:start}
 .rq-form{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -30,8 +30,11 @@
 .rq-h{display:flex;align-items:baseline;gap:16px;margin:0}
 .rq-h i{font:700 clamp(46px,4.6vw,68px)/.8 var(--disp);font-style:normal;letter-spacing:-.01em}
 .rq-h h2{margin:0!important;font-size:clamp(28px,2.6vw,38px)!important;line-height:1!important}
-.rq-s1{background:var(--lemon)}
-.rq-s1 .rq-h i{color:#A8360B}
+.rq-s1{background:var(--lemon);color:#fff}
+.rq-s1 .rq-h i{color:var(--ink)}
+.home .rq-s1 h2,.home .rq-s1 h3,.home .rq-s1 .f label{color:#fff}
+.home .rq-form .rq-s1 input[readonly]{background:rgba(255,255,255,.82)}
+.home .rq-s1 input:focus-visible,.home .rq-s1 textarea:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 4px #fff}
 .rq-two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,2.6vw,36px)}
 .rq-two>div{display:flex;flex-direction:column;gap:16px;min-width:0}
 .rq-two h3{margin:0;font:700 21px/1.1 var(--disp)}
@@ -39,7 +42,7 @@
 .home .rq-form input[readonly]{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1.5px rgba(15,42,32,.35)}
 
 .rq-s2{background:var(--ink);color:var(--mint)}
-.rq-s2 .rq-h i{color:var(--lemon)}
+.rq-s2 .rq-h i{color:var(--pop-2)}
 .rq-s2 .rq-h h2{color:var(--field)!important}
 .rq-s2 .f label,.rq-s2 .lab{color:var(--mint)}
 .rq-fmt{border:0;margin:0;padding:0;min-width:0}
@@ -53,9 +56,10 @@
 .rq-tile b{font:700 19px/1.1 var(--disp)}
 .rq-tile small{font-size:14px;line-height:1.35;color:var(--ink-2)}
 .rq-tile em{font-style:normal;font-size:13.5px;font-weight:700;color:#9C3B22}
-.rq-tile:has(input:checked){background:var(--lemon)}
+.rq-tile:has(input:checked){background:var(--lemon);color:#fff}
 .rq-tile:has(input:checked) .bx{background:var(--ink)}
 .rq-tile:has(input:checked) .bx svg{opacity:1}
+.rq-tile:has(input:checked) em,.rq-tile:has(input:checked) small{color:#fff}
 .rq-tile:has(input:focus-visible){outline:3px solid var(--lemon);outline-offset:3px}
 .rq-s2 .row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 
@@ -65,8 +69,8 @@
 .rq-ph-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--rule)}
 .rq-ph-h span{font-weight:700;font-size:15.5px;color:var(--ink-2)}
 .rq-ph-h span b{color:var(--ink)}
-.rq-draft{background:var(--lemon)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;color:var(--ink)!important}
-.rq-draft:hover{background:#fff!important}
+.rq-draft{background:var(--lemon)!important;box-shadow:inset 0 0 0 2px var(--ink)!important;color:#fff!important}
+.rq-draft:hover{background:#fff!important;color:var(--ink)!important}
 .rq-draft svg{width:18px;height:18px}
 .home textarea.rq-letter{display:block;width:100%;min-height:380px;border:0;border-radius:0;box-shadow:none;background:#fff;padding:22px 24px 26px;font-size:17.5px;line-height:1.65;resize:none}
 .home textarea.rq-letter:focus-visible{box-shadow:inset 0 0 0 3px var(--lemon)}
@@ -124,7 +128,7 @@
 .rq-next h2{font-size:21px!important;margin-bottom:10px!important;color:var(--field)!important}
 .rq-next ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
 .rq-next li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.4;counter-increment:s}
-.rq-next li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lemon);color:var(--ink);font:700 14px/1 var(--txt)}
+.rq-next li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--lemon);color:#fff;font:700 14px/1 var(--txt)}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sent{display:flex;flex-direction:column;gap:18px;align-items:flex-start;max-width:860px}
@@ -188,13 +192,13 @@
         <div class="rq-h"><i aria-hidden="true">2</i><h2 id="s2-h">What you'd like</h2></div>
         <fieldset class="rq-fmt"><legend>Tick as many as you need.</legend>
         <div class="rq-tiles">
-          <label class="rq-tile" id="c-f6"><input type="checkbox" name="fmt" id="f6" value="Advisory"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Advisory</b><small>A few hours a month of ongoing advice</small><em data-don="advisory"></em></label>
-          <label class="rq-tile" id="c-f5"><input type="checkbox" name="fmt" id="f5" value="Mentorship"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Mentorship</b><small>4–6 sessions over about 3 months</small><em data-don="mentorship"></em></label>
-          <label class="rq-tile" id="c-f1"><input type="checkbox" name="fmt" id="f1" value="Phone or video call" checked><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Phone or video call</b><small>A conversation to test an idea or a decision</small><em data-don="call"></em></label>
-          <label class="rq-tile" id="c-f2"><input type="checkbox" name="fmt" id="f2" value="Written advice"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Written advice</b><small>Their view in writing on a plan or a document</small><em data-don=""></em></label>
-          <label class="rq-tile" id="c-f3"><input type="checkbox" name="fmt" id="f3" value="Site visit"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Site visit</b><small>They come and see your site, project or team</small><em data-don=""></em></label>
-          <label class="rq-tile" id="c-f4"><input type="checkbox" name="fmt" id="f4" value="Talk or presentation"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Speaking</b><small>A talk, a panel or judging at your event</small><em data-don="talk"></em></label>
-          <label class="rq-tile" id="c-f7"><input type="checkbox" name="fmt" id="f7" value="Workshop"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F7E26B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Workshop</b><small>A hands-on half day with your team</small><em data-don="workshop"></em></label>
+          <label class="rq-tile" id="c-f6"><input type="checkbox" name="fmt" id="f6" value="Advisory"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Advisory</b><small>A few hours a month of ongoing advice</small><em data-don="advisory"></em></label>
+          <label class="rq-tile" id="c-f5"><input type="checkbox" name="fmt" id="f5" value="Mentorship"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Mentorship</b><small>4–6 sessions over about 3 months</small><em data-don="mentorship"></em></label>
+          <label class="rq-tile" id="c-f1"><input type="checkbox" name="fmt" id="f1" value="Phone or video call" checked><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Phone or video call</b><small>A conversation to test an idea or a decision</small><em data-don="call"></em></label>
+          <label class="rq-tile" id="c-f2"><input type="checkbox" name="fmt" id="f2" value="Written advice"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Written advice</b><small>Their view in writing on a plan or a document</small><em data-don=""></em></label>
+          <label class="rq-tile" id="c-f3"><input type="checkbox" name="fmt" id="f3" value="Site visit"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Site visit</b><small>They come and see your site, project or team</small><em data-don=""></em></label>
+          <label class="rq-tile" id="c-f4"><input type="checkbox" name="fmt" id="f4" value="Talk or presentation"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Speaking</b><small>A talk, a panel or judging at your event</small><em data-don="talk"></em></label>
+          <label class="rq-tile" id="c-f7"><input type="checkbox" name="fmt" id="f7" value="Workshop"><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Workshop</b><small>A hands-on half day with your team</small><em data-don="workshop"></em></label>
         </div></fieldset>
         <div class="row">
           <div class="f"><label for="topic">In a few words</label><input type="text" id="topic" placeholder="e.g. Choosing a site for a new seaweed farm"></div>

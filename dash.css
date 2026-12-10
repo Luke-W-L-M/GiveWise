@@ -12,10 +12,10 @@
 /* side menu */
 .d-nav{position:sticky;top:calc(var(--topbar,80px) + 20px);display:flex;flex-direction:column;gap:2px}
 .d-nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;font:700 16px/1.2 var(--txt);color:var(--ink);text-decoration:none;transition:background-color .2s ease}
-.d-nav a:hover{background:var(--lemon)}
+.d-nav a:hover{background:var(--lemon);color:#fff}
 .d-nav a[aria-current="page"]{background:var(--ink);color:var(--mint)}
 .d-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:var(--ink);color:var(--mint);font:700 13px/1 var(--txt)}
-.d-nav a[aria-current="page"] .d-n{background:var(--lemon);color:var(--ink)}
+.d-nav a[aria-current="page"] .d-n{background:var(--lemon);color:#fff}
 
 /* the view */
 .d-panel{display:flex;flex-direction:column;gap:26px;min-width:0}
@@ -51,7 +51,7 @@
 .hb.sm{min-height:46px;padding:0 18px;border-radius:12px;font-size:15.5px}
 .hb[disabled]{opacity:.38;cursor:default;transform:none;box-shadow:none}
 .hb.ghost[disabled]:hover{background:transparent}
-.hb.lem{background:var(--lemon);color:var(--ink)}
+.hb.lem{background:var(--lemon);color:#fff}
 .d-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 16px var(--txt);color:var(--ink);background:none;border:0;padding:0;cursor:pointer;align-self:flex-start}
 .d-back svg{width:20px;height:20px;transition:transform .2s var(--ease-out)}
 .d-back:hover svg{transform:translateX(-3px)}
@@ -69,8 +69,8 @@
 /* status pills */
 .d-st{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:700 13.5px/1 var(--txt);color:var(--ink);white-space:nowrap}
 .d-st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
-.d-st.go{background:var(--lemon);box-shadow:none}
-.d-st.go::before{background:var(--ink)}
+.d-st.go{background:var(--lemon);box-shadow:none;color:#fff}
+.d-st.go::before{background:#fff}
 .d-st.ok{background:var(--mint-2);box-shadow:none}
 .d-st.ok::before{background:#1F9D55}
 .d-st.no{background:#FFE6DC;box-shadow:none}
@@ -96,7 +96,7 @@
 /* segmented filter: pills with an ink outline */
 .d-seg{display:flex;flex-wrap:wrap;gap:8px}
 .d-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15px/1 var(--txt);color:var(--ink);transition:background-color .2s ease}
-.d-seg button:hover{background:var(--lemon)}
+.d-seg button:hover{background:var(--lemon);color:#fff}
 .d-seg button[aria-pressed="true"]{background:var(--ink);color:var(--mint)}
 .d-seg button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
@@ -165,7 +165,7 @@
 .d-note p+p{margin-top:4px}
 .d-upload{border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);padding:16px;display:flex;flex-direction:column;gap:10px}
 .d-sample{all:unset;cursor:pointer;align-self:flex-start;font:700 14px var(--txt);color:var(--ink);padding:6px 12px;border-radius:10px;box-shadow:inset 0 0 0 1.5px rgba(15,42,32,.3)}
-.d-sample:hover{background:var(--lemon)}
+.d-sample:hover{background:var(--lemon);color:#fff}
 .d-sample:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .d-steps{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
 .d-ref{display:inline-block;padding:3px 10px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15px/1.4 var(--txt);letter-spacing:.04em}
@@ -179,12 +179,12 @@
 /* chips in the profile form */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 label.chip{position:relative;border:0;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 14.5px/1.2 var(--txt);color:var(--ink);background:#fff;transition:background-color .2s ease}
-label.chip:hover{background:var(--lemon)}
+label.chip:hover{background:var(--lemon);color:#fff}
 label.chip input{position:absolute;opacity:0;width:1px;height:1px}
 label.chip:has(input:checked){background:var(--ink);color:var(--mint)}
 label.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 label.chip.off{opacity:.4;cursor:not-allowed}
-label.chip.off:hover{background:#fff}
+label.chip.off:hover{background:#fff;color:var(--ink)}
 .jobrow{display:grid;grid-template-columns:2fr 1fr;gap:10px;border-top:1px solid var(--rule);padding-top:14px}
 .jobrow textarea{grid-column:1/-1;min-height:70px}
 .jobrow:first-child{border-top:0;padding-top:0}

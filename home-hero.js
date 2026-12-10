@@ -19,7 +19,7 @@
   const M=80, S=9;                    // main square and small square, as % of the stage's width (9 Dec, Luke: small square much smaller; was 18.5)
   const D0=.08, D1=.42;                 // how far the small square is pushed into the corner (share of its side) while drifting
   // brand colours, picked at random; the small square and its overlap are always different, and nothing repeats back to back
-  const COL=['#F7E26B','#FFB7A1','#D9480F','#0F2A20','#9CCFB4'];
+  const COL=['#FFB7A1','#D9480F','#0F2A20','#9CCFB4'];
   const rnd=not=>{ let c; do c=COL[Math.floor(Math.random()*COL.length)]; while(not.includes(c)); return c; };
   const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';

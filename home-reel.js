@@ -25,7 +25,7 @@
   const LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   // what each frame shows on top of the page: no scroll bars, no smooth scrolling (the film scrolls), and the site's own focus look on the field being typed in
   const FRAME_CSS='html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}'+
-    '.rl-f{outline:none!important;box-shadow:inset 0 0 0 1.5px #0F2A20,0 0 0 5px #F7E26B!important}';
+    '.rl-f{outline:none!important;box-shadow:inset 0 0 0 1.5px #0F2A20,0 0 0 5px #D9480F!important}';
 
   function Reel(root,spec){
     root.dataset.reel='1'; root.classList.add('reel'); root.style.aspectRatio='16 / 11'; // a desktop browser window

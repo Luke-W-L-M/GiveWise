@@ -89,7 +89,7 @@
   // expert avatars show the sample portrait when it exists (6 Dec); the initials stay underneath as the fallback
   const pic=n=>(window.NCard?'<img src="images/experts/'+NCard.slug(n)+'.jpg" alt="" onerror="this.remove()">':'');
   const senior=e=>e.senior||String(e.top||'').replace(/\s·\s.*$/,'');
-  const TINT=['#FF5A2C','#FFD000','#FFFFFF','#22C766']; // 6 Dec: bold colours in the films
+  const TINT=['#FF5A2C','#FFB7A1','#FFFFFF','#22C766']; // 6 Dec: bold colours in the films
   const XB=E0.find(e=>e.featured)||E0[0]; // the booking film keeps Catherine Lowe from the sample data
   const film1=document.getElementById('film-search');
 
@@ -178,13 +178,13 @@
         const B=g('.f1-b'); B.style.opacity=ab*(1-seg(t,7600,7950)); B.style.transform='translateY('+((1-ab)*14).toFixed(1)+'px)';
         const C3=g('.f1-c3'); C3.style.opacity=bc; C3.style.transform='translateY('+((1-bc)*10).toFixed(1)+'px)';
         B.style.visibility=t<3000||t>8000?'hidden':''; C3.style.visibility=t<7600?'hidden':'';
-        // B: the list arrives, scrolls and slows on her card; the card lifts and View profile turns lemon before the click
+        // B: the list arrives, scrolls and slows on her card; the card lifts and View profile turns orange before the click
         const lv=seg(t,3350,3950,E.out); g('.f1-l').style.opacity=lv; g('.f1-l').style.transform='translateY('+((1-lv)*12).toFixed(1)+'px)';
         g('.f1-b .f1-pg').style.transform='translateY('+(-M.scB(t)).toFixed(1)+'px)';
         const hv=seg(t,6800,7050,E.out), card=M.cards[pi], vb=card.querySelector('.v');
         card.style.transform='translateY('+(-3*hv).toFixed(1)+'px)';
         card.style.boxShadow='0 1px 0 rgba(15,42,32,.16),0 '+(14+10*hv).toFixed(0)+'px 26px -18px rgba(15,42,32,'+(.3+.3*hv).toFixed(2)+')';
-        const on=t>=7050&&t<7700; vb.style.background=on?'#FFD000':''; vb.style.color=on?'#0F2A20':''; vb.style.boxShadow=on?'inset 0 0 0 2px #0F2A20':'';
+        const on=t>=7050&&t<7700; vb.style.background=on?'#D9480F':''; vb.style.color=on?'#fff':''; vb.style.boxShadow=on?'inset 0 0 0 2px #0F2A20':'';
         vb.style.transform='scale('+press(t,7450)+')';
         // her photo carries over from the card to the profile
         const mo=g('.f1-mo'), mp=seg(t,7600,8250,E.cam);
@@ -195,7 +195,7 @@
         // C: the profile scrolls down to her charity and her offers; the cursor rests on the call request
         g('.f1-c3 .f1-pg').style.transform='translateY('+(-M.scC(t)).toFixed(1)+'px)';
         const rq=g('.f1-ok .f1-ob')||g('.f1-o .f1-ob'), h2=t>=12250;
-        rq.style.background=h2?'#FFD000':''; rq.style.boxShadow=h2?'inset 0 0 0 2px #0F2A20':'';
+        rq.style.background=h2?'#D9480F':''; rq.style.color=h2?'#fff':''; rq.style.boxShadow=h2?'inset 0 0 0 2px #0F2A20':'';
       }
     });
   }
@@ -298,7 +298,7 @@
         filmF.querySelectorAll('.fd-c').forEach((el,i)=>{ const p=seg(t,1450+i*70,1900+i*60,E.out); el.style.opacity=p; el.style.transform='translateY('+((1-p)*10).toFixed(1)+'px)'; });
         const x=g('.fd-c.x'), hp=seg(t,3150,3550,E.out), xd=x.querySelector('.xd');
         xd.style.height=(hp*24).toFixed(1)+'px'; xd.style.opacity=seg(t,3300,3600);
-        x.style.background=t>=3150?'#FFD000':'#fff';
+        x.style.background=t>=3150?'#D9480F':'#fff'; x.style.color=t>=3150?'#fff':'';
         x.style.boxShadow='inset 0 0 0 2px #0F2A20'+(hp?',0 14px 22px -14px rgba(15,42,32,'+(.5*hp).toFixed(2)+')':'');
       }
     }));
@@ -332,7 +332,7 @@
       clicks:[3100],
       draw(t,M){ const g=s=>filmM.querySelector(s);
         const pk=seg(t,900,1200,E.out);
-        filmM.querySelectorAll('.mt-ts li').forEach((li,i)=>{ if(i===pick){ li.style.background=pk>.5?'#FFD000':''; li.style.boxShadow='inset 0 0 0 2px '+(pk>.5?'#0F2A20':'rgba(15,42,32,.16)'); li.style.transform='scale('+(1+Math.sin(Math.PI*pk)*.03).toFixed(4)+')'; li.querySelector('em').style.opacity=pk; }
+        filmM.querySelectorAll('.mt-ts li').forEach((li,i)=>{ if(i===pick){ li.style.background=pk>.5?'#D9480F':''; li.style.color=pk>.5?'#fff':''; li.style.boxShadow='inset 0 0 0 2px '+(pk>.5?'#0F2A20':'rgba(15,42,32,.16)'); li.style.transform='scale('+(1+Math.sin(Math.PI*pk)*.03).toFixed(4)+')'; li.querySelector('em').style.opacity=pk; }
           else li.style.opacity=(1-.55*pk).toFixed(2); });
         g('.mt-cd').style.opacity=seg(t,1600,1900);
         g('.mt-go').style.transform='scale('+press(t,3100)+')';
@@ -382,7 +382,7 @@
         g('.ty').style.opacity=seg(t,3700,3950,E.out);
         const cp=seg(t,4700,5100,E.out); const c=g('.dn-c'); c.style.opacity=cp; c.style.transform='translateY('+((1-cp)*8).toFixed(1)+'px)';
         [5200,5550,5900].forEach((a,i)=>{ const li=g('.dn-tr .s'+i), p=seg(t,a,a+260,E.out); li.querySelector('svg').style.opacity=p;
-          li.querySelector('i').style.background=p>.5?'#FFD000':'#fff'; li.querySelector('i').style.transform='scale('+(1+Math.sin(Math.PI*p)*.12).toFixed(3)+')'; });
+          li.querySelector('i').style.background=p>.5?'#D9480F':'#fff'; li.querySelector('i').style.color=p>.5?'#fff':''; li.querySelector('i').style.transform='scale('+(1+Math.sin(Math.PI*p)*.12).toFixed(3)+')'; });
         g('.dn-c .rc').style.opacity=seg(t,6250,6600);
       }
     }));

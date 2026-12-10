@@ -34,7 +34,7 @@
 .home input:focus-visible,.home textarea:focus-visible,.home select:focus-visible{outline:none;box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 5px var(--lemon)}
 .home input[type=file]{font:400 16px var(--txt);color:var(--ink-2);max-width:100%}
 .home input[type=file]::file-selector-button{font:700 15px var(--txt);color:var(--ink);background:#fff;border:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ink);padding:10px 14px;margin-right:12px;cursor:pointer}
-.home input[type=file]::file-selector-button:hover{background:var(--lemon)}
+.home input[type=file]::file-selector-button:hover{background:var(--lemon);color:#fff}
 .home [aria-invalid="true"]{box-shadow:inset 0 0 0 2px #A3202F!important}
 .home .err,.home .terr{color:#A3202F;font-weight:700;font-size:15.5px}
 .fm-err{margin:0;padding:12px 16px;border-radius:12px;background:#FBE3E1;color:#8E1B28;font-weight:700;font-size:16px}
@@ -42,12 +42,12 @@
 /* chips: pill with a thin ink outline, filled ink when chosen */
 .home .chips{display:flex;flex-wrap:wrap;gap:8px}
 .home label.chip{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15.5px/1.2 var(--txt);color:var(--ink);transition:background-color .2s ease}
-.home label.chip:hover{background:var(--lemon)}
+.home label.chip:hover{background:var(--lemon);color:#fff}
 .home label.chip input{position:absolute;opacity:0;width:1px;height:1px}
 .home label.chip:has(input:checked){background:var(--ink);color:var(--mint)}
 .home label.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .home label.chip.off{opacity:.4;cursor:not-allowed}
-.home label.chip.off:hover{background:#fff}
+.home label.chip.off:hover{background:#fff;color:var(--ink)}
 
 /* ticks: a white row per statement */
 .home .tick{display:flex;gap:14px;align-items:flex-start;cursor:pointer;margin:0;padding:14px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font-size:16.5px;line-height:1.45;font-weight:400;color:var(--ink);transition:box-shadow .15s ease}
@@ -77,7 +77,7 @@
 
 /* a prototype-only helper: quiet and dashed, so it never reads as part of the real page */
 .fm-proto{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;display:inline-flex;flex-direction:column;gap:2px;min-height:44px;justify-content:center;padding:8px 14px;border-radius:12px;border:1.5px dashed rgba(15,42,32,.45);font:700 15px/1.3 var(--txt);color:var(--ink);transition:background-color .2s ease}
-.fm-proto:hover{background:var(--lemon)}
+.fm-proto:hover{background:var(--lemon);color:#fff}
 .fm-proto:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .fm-proto small{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-2)}
 
@@ -144,3 +144,6 @@ main.band-coral{background-image:linear-gradient(var(--coral),var(--coral))}
 .rq-agl{margin:0;padding:0 0 4px 22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.45}
 .rq-agl li::marker{color:var(--ink-2)}
 
+
+/* 10 Dec 2026 (Luke): the sign-in band is orange now, so the words on it are white */
+main.band-lemon .fm-h1,main.band-lemon .fm-h1~.lead,main.band-lemon .ctx{color:#fff}

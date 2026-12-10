@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gw.css?v=9dec8">
-<link rel="stylesheet" href="forms.css">
+<link rel="stylesheet" href="gw.css?v=10dec5">
+<link rel="stylesheet" href="forms.css?v=10dec5">
 <style>
 /* Sign in (6 Dec 2026), mint world: one centred column, one field card. */
 .si{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(72px,9vw,128px)}
@@ -30,7 +30,7 @@
 .si-card{display:flex;flex-direction:column;gap:20px}
 .social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .social .hb{min-height:54px;padding:0 16px;font-size:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);border-radius:14px}
-.social .hb:hover{background:var(--lemon)}
+.social .hb:hover{background:var(--lemon);color:#fff}
 .social .hb svg{width:22px;height:22px}
 .or{display:flex;align-items:center;gap:14px;color:var(--ink-2);font-weight:600;font-size:15px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--rule)}
@@ -51,7 +51,7 @@
 .samples ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .samples li{overflow-wrap:anywhere}
 .samples button{all:unset;cursor:pointer;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;padding:4px 0}
-.samples button:hover{background:var(--lemon)}
+.samples button:hover{background:var(--lemon);color:#fff}
 .samples button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* mock Google / LinkedIn account picker */
 .pick{padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible}
@@ -61,7 +61,8 @@
 .pickbox p{margin:0;font-size:15.5px;color:var(--ink-2)}
 .pickbox ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:50svh;overflow:auto}
 .pickbox li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
-.pickbox li button:hover,.pickbox li button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--lemon);outline:none}
+.pickbox li button:hover,.pickbox li button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--lemon);outline:none;color:#fff}
+.pickbox li button:hover .who span,.pickbox li button:focus-visible .who span{color:#fff}
 .pickbox .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;font:700 14px var(--txt)}
 .pickbox .who{display:flex;flex-direction:column;min-width:0}
 .pickbox .who b{font-size:16px}
@@ -81,7 +82,7 @@
   <form class="fm-card si-card" id="form" novalidate>
     <div id="step1" style="display:flex;flex-direction:column;gap:20px">
       <div class="social">
-        <button type="button" class="hb ghost" data-pick="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#0F2A20" stroke-width="2.4"/><path d="M12 11h8" stroke="#0F2A20" stroke-width="2.4"/></svg>Continue with Google</button>
+        <button type="button" class="hb ghost" data-pick="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11h8" stroke="currentColor" stroke-width="2.4"/></svg>Continue with Google</button>
         <button type="button" class="hb ghost" data-pick="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0F2A20"/><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Continue with LinkedIn</button>
       </div>
       <div class="or">or</div>
