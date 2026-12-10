@@ -4,7 +4,7 @@
 const KEY='dapper-store-v1'; const V=3; // v2 (28 Nov): offers, skill tags, most senior role, 16 experts; v3 (6 Dec): 22 experts with the six film marketers
 const D=86400000, H=3600000;
 const EX=[
- {n:'The Hon. Inglebert Montgomery-Smythe',top:'Founder, Broom Bay Seaweed',cur:'Founder, Broom Bay Seaweed',loc:'Ullapool, Scotland',yrs:27,ind:['Food, Agriculture & Fisheries','Environment & Sustainability'],spec:['Seaweed farming','Marine licensing','Aquaculture','Coastal communities'],
+ {n:'Ewan Sinclair',top:'Founder, Broom Bay Seaweed',cur:'Founder, Broom Bay Seaweed',loc:'Ullapool, Scotland',yrs:27,ind:['Food, Agriculture & Fisheries','Environment & Sustainability'],spec:['Seaweed farming','Marine licensing','Aquaculture','Coastal communities'],
   about:"I spent ten years as a site manager at Summer Isles Salmon, where I learned how marine licensing, water quality and coastal communities really work. Before that, five years as a deckhand and then mate on fisheries survey vessels taught me to read the sea and the weather. In 2012 I founded Broom Bay Seaweed, growing sugar kelp and dulse on longlines in Loch Broom; it now supplies food, cosmetics and fertiliser makers across the UK.",
   jobs:[['Founder, Broom Bay Seaweed','2012 – now · 14 years','Sugar kelp and dulse on longlines in Loch Broom; supplies food, cosmetics and fertiliser makers.'],['Site manager, Summer Isles Salmon','2002 – 2012 · 10 years','Daily operations, marine licensing, water quality, community relations.'],['Deckhand, then mate, fisheries survey vessels','1997 – 2002 · 5 years','Survey work at sea.']],
   edu:'BSc Marine Biology, University of Aberdeen',lang:'English, Scottish Gaelic',senior:'Founder, Broom Bay Seaweed',skills:['Seaweed farming','Marine licensing'],offers:{call:'£250–£400',talk:'£800'},ch:'Loch Broom Lifeboat Fund',chd:'Funds the volunteer lifeboat crew serving Loch Broom and the Summer Isles.',why:"The crew came out for our boat in a winter gale in 2004. I've supported them ever since.",don:'£250–£400',donk:'per hour for calls'},
@@ -95,7 +95,7 @@ const EX=[
   jobs:[['Marketing Partner, Redfern Consulting','2020 – now · 6 years','B2B marketing and go-to-market for engineering and software firms.'],['Marketing Director, Strathmore Instruments','2011 – 2020 · 9 years','Industrial sensors sold in 40 countries.'],['Product Marketing Manager, Cairn Software','2004 – 2011 · 7 years','Accounting software for small firms.']],
   edu:'MA Business Studies, University of Edinburgh',lang:'English',senior:'Marketing Partner, Redfern Consulting',skills:['B2B marketing','Go-to-market'],offers:{call:'£400'},ch:'Highland Mountain Rescue Fund',chd:'Supports the volunteer mountain rescue teams of the Highlands.',why:'',don:'£400',donk:'per hour for calls'}
 ];
-const EMAILS=['inglebert@example.co.uk','alejandro.ruiz@example.mx','aino.vaisanen@example.fi','isla@kelpwell.example.com','priya.raman@example.co.uk','tom.achterberg@example.co.uk',
+const EMAILS=['ewan@example.co.uk','alejandro.ruiz@example.mx','aino.vaisanen@example.fi','isla@kelpwell.example.com','priya.raman@example.co.uk','tom.achterberg@example.co.uk',
   'callum.fraser@example.co.uk','helen.okonjo-price@example.co.uk','siobhan.kerr@example.co.uk','richard.ashworth@example.co.uk','anand.mehta@example.co.uk','fiona.macleod@example.co.uk','gareth.pryce@example.co.uk','oliver.brandt@example.co.uk','catherine.lowe@example.co.uk','daniel.osei@example.co.uk','martin.hale@example.co.uk','sofia.marchetti@example.co.uk','kwame.boateng@example.co.uk','eleanor.price@example.co.uk','nadia.brennan@example.co.uk','gavin.moore@example.co.uk'];
 const FMTS=['Phone or video call','Written advice','Site visit','Talk or presentation','Mentoring'];
 const EMAIL={request:['A firm would like your knowledge','Read the request'],reply:['An update on your request','Open the request'],message:['You have a new message','Read and reply'],
@@ -145,9 +145,9 @@ function seed(){
     {id:'a1',to:'u-e1',kind:'request',text:'New request from Northgate Foods: Adding seaweed to our ready-meals range',link:'expert-dashboard.html#requests',at:at(-5*H),read:false},
     {id:'a2',to:'u-e1',kind:'message',text:'Sarah Lindqvist sent you a message',link:'expert-dashboard.html#requests',at:at(-5*H),read:false},
     {id:'a3',to:'u-e1',kind:'meeting',text:'Reminder: Harbourline Capital, Thursday',link:'expert-dashboard.html#meetings',at:at(-1*D),read:true},
-    {id:'a4',to:'u-f1',kind:'reply',text:'Inglebert marked "Marine licensing for a new site" as done',link:'firm-dashboard.html#donations',at:at(-2*D),read:false},
+    {id:'a4',to:'u-f1',kind:'reply',text:'Ewan marked "Marine licensing for a new site" as done',link:'firm-dashboard.html#donations',at:at(-2*D),read:false},
     {id:'a5',to:'u-f2',kind:'hand',text:'Isla Morrow raised her hand on "Which seaweeds suit UK ready meals?"',link:'firm-dashboard.html#questions',at:at(-2*D),read:false},
-    {id:'a6',to:'u-f2',kind:'donation',text:'Inglebert sent your £250 donation to Loch Broom Lifeboat Fund',link:'firm-dashboard.html#donations',at:at(-7*D),read:true}
+    {id:'a6',to:'u-f2',kind:'donation',text:'Ewan sent your £250 donation to Loch Broom Lifeboat Fund',link:'firm-dashboard.html#donations',at:at(-7*D),read:true}
   ];
   const emails=alerts.map((a,i)=>{ const u=users.find(x=>x.id===a.to), M=EMAIL[a.kind]||EMAIL.other; return {id:'m'+(i+1),to:u.email,toName:u.name,role:u.role,kind:a.kind,subject:a.text,heading:M[0],body:a.text+'.',button:M[1],link:a.link,at:a.at}; });
   return {v:V,seq:100,session:null,experts,firms,users,requests,questions,saved:{f1:['e1','e5']},alerts,emails};
@@ -165,7 +165,9 @@ function load(){
     if(!mem||fver!==P.v){ if(P.json){ mem=JSON.parse(P.json); fver=P.v; } else { mem=seed(); P.json=JSON.stringify(mem); P.v=(P.v||0)+1; fver=P.v; } }
     mem.session=FILM.as==='out'?null:FILM.as; return mem; }
   if(mem) return mem;
-  try{ const raw=localStorage.getItem(KEY); if(raw) mem=JSON.parse(raw); }catch(e){}
+  // 10 Dec 2026: the seaweed farmer is now Ewan Sinclair. Browsers that saved the old name get it swapped once, with nothing else lost.
+  try{ const raw=localStorage.getItem(KEY); if(raw){ const was=/(The Hon\. )?Inglebert( Montgomery-Smythe)?/g, now=raw.replace(was,(m,t,s)=>s?'Ewan Sinclair':'Ewan').replace(/inglebert@/g,'ewan@');
+    mem=JSON.parse(now); if(now!==raw) localStorage.setItem(KEY,now); } }catch(e){}
   if(!mem||mem.v!==V){ mem=seed(); save(); }
   return mem;
 }

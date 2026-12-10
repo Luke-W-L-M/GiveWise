@@ -118,7 +118,7 @@
 </main>
 
 <footer id="site-foot"></footer>
-<script src="store.js?v=9dec11"></script>
+<script src="store.js?v=10dec1"></script>
 <script src="site.js?v=9dec8"></script>
 <script src="gw-experts.js"></script>
 <script>
@@ -128,7 +128,7 @@
   const byName=n=>E.find(e=>e.n===n);
 
   // hero: four sample experts and the charity each one supports
-  const picks=['The Hon. Inglebert Montgomery-Smythe','Catherine Lowe','Priya Raman','Tom Achterberg'].map(byName).filter(Boolean);
+  const picks=['Ewan Sinclair','Catherine Lowe','Priya Raman','Tom Achterberg'].map(byName).filter(Boolean);
   E.forEach(e=>{ if(picks.length<4&&!picks.includes(e)) picks.push(e); });
   $('faces').innerHTML=picks.slice(0,4).map(e=>'<li class="j-face">'+NCard.photo(e)+'<span class="j-fc"><b>'+esc(e.n)+'</b><span>'+I.heart+'<span><span class="sr">Supports </span>'+esc(e.ch)+'</span></span></span></li>').join('');
 
@@ -138,8 +138,8 @@
   const row=l=>'<ul>'+l.map(w=>'<li><i aria-hidden="true">'+w[0]+'</i>'+esc(w)+'</li>').join('')+'</ul><ul aria-hidden="true">'+l.map(w=>'<li><i>'+w[0]+'</i>'+esc(w)+'</li>').join('')+'</ul>';
   $('azA').innerHTML=row(A); $('azB').innerHTML=row(B);
 
-  // the example: a real sample expert (Inglebert, e1), as firms see them in search and on the full profile
-  const e=(DS.expert('e1')&&DS.expert('e1').status==='live'?DS.expert('e1'):null)||byName('The Hon. Inglebert Montgomery-Smythe')||E[0];
+  // the example: a real sample expert (Ewan, e1), as firms see them in search and on the full profile
+  const e=(DS.expert('e1')&&DS.expert('e1').status==='live'?DS.expert('e1'):null)||byName('Ewan Sinclair')||E[0];
   if(!e) return;
   const href=GX.href(e), of=DS.offersOf(e), pk=NCard.pick(e), tags=[...new Set((e.skills||[]).concat(e.spec))].slice(0,4);
   // the same card as Find an expert (results.js); here it simply opens the profile page

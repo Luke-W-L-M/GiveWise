@@ -12,7 +12,7 @@ Realistic professional headshot photograph, head and shoulders, looking at the c
 | File | Prompt |
 |---|---|
 | catherine-lowe.jpg | Woman, about 58, white English, chin-length silver hair, pearl stud earrings, tailored navy jacket over a white blouse, blurred river and port cranes behind |
-| inglebert-montgomery-smythe.jpg | Man, about 52, white Scottish, ruddy weathered face, short greying sandy hair and trimmed beard, navy wool jumper over a checked shirt, blurred Highland sea loch behind |
+| ewan-sinclair.jpg | Man, about 52, white Scottish, ruddy weathered face, short greying sandy hair and trimmed beard, navy wool jumper over a checked shirt, blurred Highland sea loch behind |
 | alejandro-ruiz-cardenas.jpg | Man, about 55, Mexican, tanned skin, salt-and-pepper hair swept back, neat moustache, light blue open-collar shirt under a charcoal blazer, blurred bright office behind |
 | aino-vaisanen.jpg | Woman, about 50, Finnish, fair skin, straight ash-blonde shoulder-length hair, minimal make-up, forest-green merino jumper, blurred birch forest behind |
 | isla-morrow.jpg | Woman, about 38, white Scottish, freckles, wavy auburn hair, denim shirt, blurred bright kitchen behind |

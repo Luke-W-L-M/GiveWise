@@ -40,7 +40,7 @@ The prototype works like the real site: everything you do is saved in your brows
 
 | Who | Email | Role |
 |---|---|---|
-| Inglebert Montgomery-Smythe | `inglebert@example.co.uk` | Expert, with past meetings, donations and certificates |
+| Ewan Sinclair | `ewan@example.co.uk` | Expert, with past meetings, donations and certificates |
 | James Okafor, Harbourline Capital | `james.okafor@harbourline.example.com` | Firm (investor, Reliable donor) |
 | Sarah Lindqvist, Northgate Foods | `sarah.lindqvist@northgatefoods.example.com` | Firm (company) |
 | Tom Reyes, Fenwick Events | `tom.reyes@fenwickevents.example.com` | Firm (event organiser) |

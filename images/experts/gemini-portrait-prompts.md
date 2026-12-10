@@ -36,8 +36,8 @@ Catherine Lowe, about 58, white English woman. Former chief executive of a group
 Chin-length silver hair, pearl stud earrings, tailored navy jacket over a white silk blouse.
 She looks like the person who has chaired a hundred board meetings: calm, direct, slightly amused.
 
-2. inglebert-montgomery-smythe.jpg (ON LOCATION)
-Inglebert Montgomery-Smythe, about 52, white Scottish man from an old landed family who now runs a seaweed farm in a Highland sea loch.
+2. ewan-sinclair.jpg (ON LOCATION)
+Ewan Sinclair, about 52, white Scottish man who runs a seaweed farm in a Highland sea loch.
 Ruddy, weathered face, short greying sandy hair, trimmed beard. Worn waxed jacket over a navy fisherman's jumper, a little sea spray on his shoulders.
 He stands on the deck of a small work boat, holding up a rope heavy with fresh brown kelp beside him at chest height. The grey-blue loch and low hills are softly blurred behind.
 
@@ -116,13 +116,13 @@ He stands beside the tracks in a rail freight yard. Behind him, softly blurred, 
 
 ## Version 2 for the 9 on-location portraits (6 Dec 2026)
 
-Luke kept the 7 studio headshots (they read as an office photo shoot) but wanted the on-location ones less samey: not all straight-on with a creamy blurred background. These replaced Inglebert, Aino, Isla, Tom, Callum, Siobhan, Fiona, Gareth and Daniel. Each was sent as its own message: the rules below, then "PERSON AND SHOT:" and the line for that person. The first versions are backed up outside the project, not in this folder.
+Luke kept the 7 studio headshots (they read as an office photo shoot) but wanted the on-location ones less samey: not all straight-on with a creamy blurred background. These replaced Ewan, Aino, Isla, Tom, Callum, Siobhan, Fiona, Gareth and Daniel. Each was sent as its own message: the rules below, then "PERSON AND SHOT:" and the line for that person. The first versions are backed up outside the project, not in this folder.
 
 ```text
 Make ONE photorealistic photo, like a real editorial portrait by a professional photographer, not an illustration, render or stock-photo look. The person is invented: do not make them resemble any real or famous person. Vertical 4:5 frame. Real skin texture, pores, fine lines and grey hairs that fit their age; no smoothing or beauty filter. Natural daylight and believable, slightly muted colour. No text, letters, logos, badges, flags or numbers anywhere. No sunglasses. The face must be clearly visible, sharp and in the upper half of the frame so the photo still works cropped to a square. IMPORTANT: this is NOT a straight-on headshot with a creamy blurred background. Follow the camera angle, framing and depth of field below exactly.
 ```
 
-- **Inglebert:** waist-up, camera slightly low and to his left, body turned three-quarters away, head turned back to camera, gloved hand gripping a rope of kelp; f/5.6 so the deck, loch and hills stay fairly sharp; overcast light.
+- **Ewan:** waist-up, camera slightly low and to his left, body turned three-quarters away, head turned back to camera, gloved hand gripping a rope of kelp; f/5.6 so the deck, loch and hills stay fairly sharp; overcast light.
 - **Aino:** waist-up, leaning one shoulder on a pine trunk, arms loosely folded, calm and direct; forest visible and only gently soft (f/4); dappled autumn light.
 - **Isla:** candid, waist-up from the side, leaning on a steel worktop mid-laugh; tanks and unlabelled bottles clearly visible (f/4); side window light.
 - **Tom:** three-quarter view, waist-up beside a corridor window, closed folder at his side; corridor in moderate focus (f/4).
