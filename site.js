@@ -1,7 +1,7 @@
 // Shared header and footer for every GiveWise prototype page.
 (function(){
   // GiveWise wordmark (5 Dec 2026, interim): the name set in Barlow Condensed until the new logo is designed (PENDING).
-  // The old Nestorly owl files stay in images/ but are no longer used. Navy on light backgrounds, cream on dark ones.
+  // Navy on light backgrounds, cream on dark ones.
   const LOGO = function(tone){ return '<span class="logo wm'+(tone==='cream'?' wm-cream':'')+'" role="img" aria-label="GiveWise">GiveWise</span>'; };
   window.DAPPER_LOGO = LOGO;
   // the same wordmark for downloaded certificate SVG files (centre x, top y, height in the file's units)

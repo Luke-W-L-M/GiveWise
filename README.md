@@ -65,7 +65,7 @@ The account decides where you land: experts go to the expert dashboard, firms to
 
 | Page | File | Purpose |
 |---|---|---|
-| Homepage | [`index.html`](index.html) | Finder-first homepage: search by sector, speciality or keyword, four headline figures, how it works, featured experts, offers and trust points. Earlier homepages are kept, unlinked, as [`home-2nov.html`](home-2nov.html) and [`home-28nov.html`](home-28nov.html) |
+| Homepage | [`index.html`](index.html) | Finder-first homepage: search by sector, speciality or keyword, four headline figures, how it works, featured experts, offers and trust points. |
 | Mentorship and advisory | [`mentorship.html`](mentorship.html) | Experts who offer mentorship or advisory, in the Find an expert layout |
 | Join as an expert | [`join.html`](join.html) | Who it's for, how firms find you, what you'll need, an example and FAQs |
 | Create your profile | [`create-profile.html`](create-profile.html) | Three-step expert sign-up on one page (You, Your career, Your charity), then *You're live!* |
